@@ -7,7 +7,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: read
+  contents: write # the job commits the queue of test questions to queue/
 
 jobs:
   forecast:
@@ -44,3 +44,15 @@ jobs:
           FB_AGENT_CONCURRENCY: ${{ vars.FB_AGENT_CONCURRENCY || '3' }}
           FB_RUN_MINIBENCH: ${{ vars.FB_RUN_MINIBENCH || 'true' }}
           AIB_TOURNAMENT_ID: ${{ vars.AIB_TOURNAMENT_ID }}
+      - name: Save the question queue
+        run: |
+          git config user.name "forecast-bot"
+          git config user.email "noreply@users.noreply.github.com"
+          git add -A queue
+          if git diff --cached --quiet; then
+            echo "Queue unchanged."
+          else
+            git commit -q -m "Update question queue"
+            git pull -q --rebase origin main
+            git push -q origin HEAD:main
+          fi

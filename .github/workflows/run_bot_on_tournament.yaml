@@ -4,13 +4,16 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "7,27,47 * * * *" # every 20 minutes; each question is open for 3 hours
+  push:
+    branches: [main]
+    paths: ["forecasts/**"] # a research session committed new forecasts: post them now
 
 concurrency:
   group: forecast
   cancel-in-progress: false
 
 permissions:
-  contents: read
+  contents: write # the job commits the queue of open questions to queue/
 
 jobs:
   forecast:
@@ -27,11 +30,11 @@ jobs:
           if [ -z "$METACULUS_TOKEN" ]; then
             echo "ready=false" >> "$GITHUB_OUTPUT"
             echo "METACULUS_TOKEN is not set yet. Skipping this run."
-          elif [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ] && [ -z "$OPENROUTER_API_KEY" ]; then
-            echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "No forecaster credential yet (CLAUDE_CODE_OAUTH_TOKEN or OPENROUTER_API_KEY). Skipping this run."
           else
             echo "ready=true" >> "$GITHUB_OUTPUT"
+            if [ -z "$CLAUDE_CODE_OAUTH_TOKEN" ] && [ -z "$OPENROUTER_API_KEY" ]; then
+              echo "No model credential here: posting forecasts committed to forecasts/ and updating queue/."
+            fi
           fi
       - uses: actions/checkout@v4
         if: steps.setup.outputs.ready == 'true'
@@ -70,3 +73,16 @@ jobs:
           FB_AGENT_CONCURRENCY: ${{ vars.FB_AGENT_CONCURRENCY || '3' }}
           FB_RUN_MINIBENCH: ${{ vars.FB_RUN_MINIBENCH || 'true' }}
           AIB_TOURNAMENT_ID: ${{ vars.AIB_TOURNAMENT_ID }}
+      - name: Save the question queue
+        if: steps.setup.outputs.ready == 'true'
+        run: |
+          git config user.name "forecast-bot"
+          git config user.email "noreply@users.noreply.github.com"
+          git add -A queue
+          if git diff --cached --quiet; then
+            echo "Queue unchanged."
+          else
+            git commit -q -m "Update question queue"
+            git pull -q --rebase origin main
+            git push -q origin HEAD:main
+          fi

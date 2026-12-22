@@ -43,7 +43,7 @@ from forecasting_tools import (  # noqa: E402
 )
 from forecasting_tools.data_models.multiple_choice_report import PredictedOption  # noqa: E402
 
-from forecaster import prompts  # noqa: E402
+from forecaster import committed, prompts  # noqa: E402
 from forecaster.agent import AgentConfig, AgentUnavailable, agent_credentials_present, run_agent  # noqa: E402
 from forecaster.aggregation import aggregate_binary, clamp, clean_percentiles, normalize_options  # noqa: E402
 from forecaster.season import current_tournaments  # noqa: E402
@@ -61,6 +61,14 @@ OPTION_FLOOR = float(os.getenv("FB_OPTION_FLOOR", "0.005"))
 
 def has_fallback_llm() -> bool:
     return any(os.getenv(k) for k in ("OPENROUTER_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY"))
+
+
+def backend() -> str:
+    """'agent': this job calls a model itself. 'committed': it posts forecasts a research session wrote to the repo."""
+    chosen = os.getenv("FB_BACKEND", "").strip().lower()
+    if chosen in ("agent", "committed"):
+        return chosen
+    return "agent" if (agent_credentials_present() or has_fallback_llm()) else "committed"
 
 
 class AgentForecaster(FallTemplateBot2026):
@@ -98,6 +106,14 @@ class AgentForecaster(FallTemplateBot2026):
         result.reasoning = f"[fallback path: {reason}]\n\n{result.reasoning}"
         return result
 
+    async def _pass(self, question: MetaculusQuestion, prompt: str, schema: dict[str, Any]) -> dict[str, Any]:
+        if backend() == "committed":
+            try:
+                return committed.next_pass(int(question.id_of_question or 0))
+            except committed.NoCommittedForecast as e:
+                raise AgentUnavailable(str(e)) from e
+        return await run_agent(prompt, schema, self._agent_cfg)
+
     @staticmethod
     def _explain(headline: str, out: dict[str, Any]) -> str:
         parts = [f"**{headline}**", str(out.get("rationale") or "").strip()]
@@ -112,7 +128,7 @@ class AgentForecaster(FallTemplateBot2026):
     # ------------------------------------------------------------------ binary
     async def _run_forecast_on_binary(self, question: BinaryQuestion, research: str) -> ReasonedPrediction[float]:
         try:
-            res = await run_agent(prompts.binary_prompt(question), prompts.BINARY_SCHEMA, self._agent_cfg)
+            res = await self._pass(question, prompts.binary_prompt(question), prompts.BINARY_SCHEMA)
         except AgentUnavailable as e:
             return await self._fallback(question, e, super()._run_forecast_on_binary)
         p = clamp(float(res["output"]["probability_yes_percent"]) / 100.0, MIN_P, MAX_P)
@@ -124,7 +140,7 @@ class AgentForecaster(FallTemplateBot2026):
         self, question: MultipleChoiceQuestion, research: str
     ) -> ReasonedPrediction[PredictedOptionList]:
         try:
-            res = await run_agent(prompts.multiple_choice_prompt(question), prompts.MULTIPLE_CHOICE_SCHEMA, self._agent_cfg)
+            res = await self._pass(question, prompts.multiple_choice_prompt(question), prompts.MULTIPLE_CHOICE_SCHEMA)
         except AgentUnavailable as e:
             return await self._fallback(question, e, super()._run_forecast_on_multiple_choice)
         raw = {str(o.get("option")): float(o.get("probability_percent") or 0.0) for o in res["output"].get("options", [])}
@@ -140,7 +156,7 @@ class AgentForecaster(FallTemplateBot2026):
         self, question: NumericQuestion, research: str
     ) -> ReasonedPrediction[NumericDistribution]:
         try:
-            res = await run_agent(prompts.numeric_prompt(question), prompts.NUMERIC_SCHEMA, self._agent_cfg)
+            res = await self._pass(question, prompts.numeric_prompt(question), prompts.NUMERIC_SCHEMA)
         except AgentUnavailable as e:
             return await self._fallback(question, e, super()._run_forecast_on_numeric)
         pairs = clean_percentiles((r.get("percentile"), r.get("value")) for r in res["output"].get("percentiles", []))
@@ -151,7 +167,7 @@ class AgentForecaster(FallTemplateBot2026):
     # ------------------------------------------------------------------ date
     async def _run_forecast_on_date(self, question: DateQuestion, research: str) -> ReasonedPrediction[NumericDistribution]:
         try:
-            res = await run_agent(prompts.date_prompt(question), prompts.DATE_SCHEMA, self._agent_cfg)
+            res = await self._pass(question, prompts.date_prompt(question), prompts.DATE_SCHEMA)
         except AgentUnavailable as e:
             return await self._fallback(question, e, super()._run_forecast_on_date)
         rows = []
@@ -203,11 +219,69 @@ def build_bot(publish: bool) -> AgentForecaster:
     )
 
 
+def describe(question: MetaculusQuestion) -> tuple[str, str, dict[str, Any]] | None:
+    """Question type, research prompt and answer schema for one question."""
+    if isinstance(question, BinaryQuestion):
+        return "binary", prompts.binary_prompt(question), prompts.BINARY_SCHEMA
+    if isinstance(question, MultipleChoiceQuestion):
+        return "multiple_choice", prompts.multiple_choice_prompt(question), prompts.MULTIPLE_CHOICE_SCHEMA
+    if isinstance(question, DateQuestion):
+        return "date", prompts.date_prompt(question), prompts.DATE_SCHEMA
+    if isinstance(question, NumericQuestion):
+        return "numeric", prompts.numeric_prompt(question), prompts.NUMERIC_SCHEMA
+    return None
+
+
+def run_committed(bot: "AgentForecaster", client: MetaculusClient, tournaments: list[Any], test: bool) -> list[Any]:
+    """Post forecasts that a research session committed, then rewrite the queue of questions still waiting."""
+    scope = "test" if test else "tournament"
+    open_questions: list[tuple[Any, MetaculusQuestion]] = []
+    for tournament_id in tournaments:
+        for q in client.get_all_open_questions_from_tournament(tournament_id):
+            if q.id_of_question is not None and (test or not q.already_forecasted):
+                open_questions.append((tournament_id, q))
+    if test:  # a few questions, one per type where possible
+        limit = int(os.getenv("FB_TEST_QUEUE_LIMIT", "3"))
+        seen: set[str] = set()
+        open_questions.sort(key=lambda tq: (type(tq[1]).__name__ in seen or seen.add(type(tq[1]).__name__) or False, tq[1].id_of_question))
+        with_forecast = [tq for tq in open_questions if committed.has_forecast(tq[1].id_of_question)]
+        open_questions = (with_forecast + [tq for tq in open_questions if tq not in with_forecast])[: max(limit, len(with_forecast))]
+
+    targets = [q for _, q in open_questions if committed.has_forecast(q.id_of_question)]
+    print(f"Committed forecasts ready to post: {len(targets)} of {len(open_questions)} open questions")
+    reports: list[Any] = asyncio.run(bot.forecast_questions(targets, return_exceptions=True)) if targets else []
+    posted = {int(r.question.id_of_question) for r in reports if not isinstance(r, BaseException) and r.question.id_of_question}
+
+    entries: dict[int, dict[str, Any]] = {}
+    for tournament_id, q in open_questions:
+        qid = int(q.id_of_question)  # type: ignore[arg-type]
+        described = describe(q)
+        if described is None or (qid in posted and not test):
+            continue
+        kind, prompt, schema = described
+        entries[qid] = {
+            "question_id": qid,
+            "post_id": q.id_of_post,
+            "page_url": q.page_url,
+            "tournament": str(tournament_id),
+            "scope": scope,
+            "type": kind,
+            "title": q.question_text,
+            "close_time": q.close_time.isoformat() if q.close_time else None,
+            "passes_wanted": RUNS_PER_QUESTION,
+            "prompt": committed.strip_clock(prompt),
+            "schema": schema,
+        }
+    written, removed = committed.write_queue(entries, scope)
+    print(f"Queue ({scope}): {len(entries)} waiting, {written} files written, {removed} removed")
+    return reports
+
+
 def check_setup() -> None:
     problems = []
     if not os.getenv("METACULUS_TOKEN"):
         problems.append("METACULUS_TOKEN is not set.")
-    if not agent_credentials_present() and not has_fallback_llm():
+    if backend() == "agent" and not agent_credentials_present() and not has_fallback_llm():
         problems.append("Set CLAUDE_CODE_OAUTH_TOKEN (preferred) or OPENROUTER_API_KEY.")
     if problems:
         raise SystemExit("Setup problems:\n  - " + "\n  - ".join(problems))
@@ -227,14 +301,25 @@ if __name__ == "__main__":
     client = MetaculusClient()
 
     reports: list[Any] = []
+    use_committed = backend() == "committed"
+    print(f"Forecast source: {'forecasts committed by a research session' if use_committed else 'model calls from this job'}")
     if args.mode == "tournament":
         targets = current_tournaments(client.CURRENT_AI_COMPETITION_ID)
         print(f"Forecasting on: {targets}")
-        for tournament_id in targets:
-            reports += asyncio.run(bot.forecast_on_tournament(tournament_id, return_exceptions=True))
+        if use_committed:
+            reports = run_committed(bot, client, targets, test=False)
+        else:
+            for tournament_id in targets:
+                reports += asyncio.run(bot.forecast_on_tournament(tournament_id, return_exceptions=True))
     else:
         bot.skip_previously_forecasted_questions = False
-        reports = asyncio.run(bot.forecast_on_tournament("bot-testing-area", return_exceptions=True))
+        if use_committed:
+            reports = run_committed(bot, client, ["bot-testing-area"], test=True)
+        else:
+            reports = asyncio.run(bot.forecast_on_tournament("bot-testing-area", return_exceptions=True))
 
-    bot.log_report_summary(reports)
+    for r in reports:
+        if isinstance(r, BaseException):
+            print(f"Question failed: {type(r).__name__}: {str(r)[:300]}")
+    bot.log_report_summary(reports, raise_errors=not use_committed)
     print_run_summary_banner(reports, will_publish=publish, tournament_url="https://www.metaculus.com/futureeval/")
