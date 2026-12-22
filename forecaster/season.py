@@ -47,6 +47,26 @@ def pick_season_ids(projects: list[dict[str, Any]], now: datetime) -> list[int]:
     return [pid for _, pid in sorted(picked, reverse=True)]
 
 
+def pick_market_pulse_ids(projects: list[dict[str, Any]], now: datetime) -> list[int]:
+    """Market Pulse rounds that are accepting forecasts at `now`.
+
+    Bots can win prizes there, and a forecast has to be kept up to date for as long
+    as its question is open, so these rounds get refreshed forecasts.
+    """
+    picked: list[tuple[datetime, int]] = []
+    for p in projects:
+        name = (p.get("name") or "").lower()
+        slug = (p.get("slug") or "").lower()
+        if "market-pulse" not in slug and "market pulse" not in name:
+            continue
+        start = _parse(p.get("start_date"))
+        end = _parse(p.get("forecasting_end_date")) or _parse(p.get("close_date"))
+        if start is None or end is None or not (start <= now <= end):
+            continue
+        picked.append((start, int(p["id"])))
+    return [pid for _, pid in sorted(picked, reverse=True)]
+
+
 def fetch_projects(token: str | None, timeout: int = 30) -> list[dict[str, Any]]:
     headers = {"User-Agent": "forecast-bot/1.0", "Accept": "application/json"}
     if token:
@@ -72,3 +92,17 @@ def current_tournaments(fallback_season_id: int | str | None) -> list[int | str]
     if os.getenv("FB_RUN_MINIBENCH", "true").lower() != "false" and MINIBENCH_ID not in ids:
         ids.append(MINIBENCH_ID)
     return ids
+
+
+def refresh_tournaments() -> list[int | str]:
+    """Tournaments whose standing forecasts are refreshed. Order: env override, live lookup."""
+    if os.getenv("FB_RUN_MARKET_PULSE", "true").lower() == "false":
+        return []
+    override = os.getenv("FB_REFRESH_TOURNAMENT_ID", "").strip()
+    if override:
+        return [int(x) if x.strip().isdigit() else x.strip() for x in override.split(",") if x.strip()]
+    try:
+        return list(pick_market_pulse_ids(fetch_projects(os.getenv("METACULUS_TOKEN")), datetime.now(timezone.utc)))
+    except Exception as e:  # never crash the run over an optional tournament
+        logger.warning(f"Market Pulse lookup failed ({e}); skipping it this run.")
+        return []

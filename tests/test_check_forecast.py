@@ -10,7 +10,7 @@ _spec.loader.exec_module(cf)
 def _write(root: Path, qid: int, kind: str, passes, prompt: str = "") -> None:
     (root / "forecasts").mkdir(exist_ok=True)
     (root / "queue").mkdir(exist_ok=True)
-    (root / "forecasts" / f"{qid}.json").write_text(json.dumps({"question_id": qid, "type": kind, "passes": passes}))
+    (root / "forecasts" / f"{qid}.json").write_text(json.dumps({"question_id": qid, "type": kind, "created_at": "2026-12-22T21:00:00Z", "passes": passes}))
     (root / "queue" / f"{qid}.json").write_text(json.dumps({"question_id": qid, "type": kind, "prompt": prompt}))
 
 
@@ -38,3 +38,12 @@ def test_bad_files_are_reported(tmp_path):
     _write(tmp_path, 4, "date", [])
     assert any("non-empty" in e for e in cf.check(4, tmp_path))
     assert cf.check(5, tmp_path)  # no file at all
+
+
+def test_created_at_is_required(tmp_path):
+    _write(tmp_path, 1, "binary", [{"probability_yes_percent": 12, "rationale": "r"}])
+    path = tmp_path / "forecasts" / "1.json"
+    data = json.loads(path.read_text())
+    del data["created_at"]
+    path.write_text(json.dumps(data))
+    assert any("created_at" in e for e in cf.check(1, tmp_path))

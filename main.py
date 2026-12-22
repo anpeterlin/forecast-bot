@@ -46,7 +46,7 @@ from forecasting_tools.data_models.multiple_choice_report import PredictedOption
 from forecaster import committed, prompts  # noqa: E402
 from forecaster.agent import AgentConfig, AgentUnavailable, agent_credentials_present, run_agent  # noqa: E402
 from forecaster.aggregation import aggregate_binary, clamp, clean_percentiles, normalize_options  # noqa: E402
-from forecaster.season import current_tournaments  # noqa: E402
+from forecaster.season import current_tournaments, refresh_tournaments  # noqa: E402
 from template_bot import FallTemplateBot2026  # noqa: E402
 
 dotenv.load_dotenv()
@@ -57,6 +57,8 @@ MAX_P = float(os.getenv("FB_MAX_PROB", "0.99"))
 EXTREMIZE = float(os.getenv("FB_EXTREMIZE", "1.0"))
 RUNS_PER_QUESTION = int(os.getenv("FB_RUNS_PER_QUESTION", "3"))
 OPTION_FLOOR = float(os.getenv("FB_OPTION_FLOOR", "0.005"))
+REFRESH_HOURS = float(os.getenv("FB_REFRESH_HOURS", "24"))
+REFRESH_LIMIT = int(os.getenv("FB_REFRESH_LIMIT", "0") or 0)  # most questions to take on per refreshed tournament; 0 = all
 
 
 def has_fallback_llm() -> bool:
@@ -232,14 +234,71 @@ def describe(question: MetaculusQuestion) -> tuple[str, str, dict[str, Any]] | N
     return None
 
 
-def run_committed(bot: "AgentForecaster", client: MetaculusClient, tournaments: list[Any], test: bool) -> list[Any]:
-    """Post forecasts that a research session committed, then rewrite the queue of questions still waiting."""
+def refresh_due(question: MetaculusQuestion, now: datetime, hours: float) -> datetime | None:
+    """Time of this bot's standing forecast if it is old enough to refresh, otherwise None."""
+    if not question.already_forecasted:
+        return None
+    try:
+        last = question.timestamp_of_my_last_forecast
+    except Exception:
+        last = None
+    if last is None:
+        return None
+    last = last if last.tzinfo else last.replace(tzinfo=timezone.utc)
+    return last if (now - last).total_seconds() >= hours * 3600 else None
+
+
+def forecast_ready(question_id: int, stale_since: datetime | None) -> bool:
+    """A committed forecast exists and, for a refresh, was written after the standing forecast."""
+    if not committed.has_forecast(question_id):
+        return False
+    if stale_since is None:
+        return True
+    made = committed.created_at(question_id)
+    return made is not None and made > stale_since
+
+
+def run_committed(
+    bot: "AgentForecaster",
+    client: MetaculusClient,
+    tournaments: list[Any],
+    test: bool,
+    refresh_ids: list[Any] | None = None,
+) -> list[Any]:
+    """Post forecasts that a research session committed, then rewrite the queue of questions still waiting.
+
+    Questions in `refresh_ids` tournaments come back into the queue once their standing forecast is
+    REFRESH_HOURS old. The used-up forecast file is removed here, so a research session sees the
+    question as waiting and writes a new file; that file is posted because it is newer than the
+    standing forecast.
+    """
     scope = "test" if test else "tournament"
-    open_questions: list[tuple[Any, MetaculusQuestion]] = []
+    refresh = set(refresh_ids or [])
+    now = datetime.now(timezone.utc)
+    open_questions: list[tuple[Any, MetaculusQuestion, datetime | None]] = []
+    seen_ids: set[int] = set()
     for tournament_id in tournaments:
-        for q in client.get_all_open_questions_from_tournament(tournament_id):
-            if q.id_of_question is not None and (test or not q.already_forecasted):
-                open_questions.append((tournament_id, q))
+        try:
+            found = client.get_all_open_questions_from_tournament(tournament_id)
+        except Exception as e:
+            if tournament_id not in refresh:
+                raise
+            print(f"Could not list tournament {tournament_id}: {type(e).__name__}: {str(e)[:200]}")
+            continue
+        if tournament_id in refresh and REFRESH_LIMIT > 0:  # keep the ones already answered, then the soonest to close
+            far = datetime.max.replace(tzinfo=timezone.utc)
+            found = sorted(found, key=lambda q: (not q.already_forecasted, q.close_time or far, q.id_of_question or 0))[:REFRESH_LIMIT]
+        for q in found:
+            if q.id_of_question is None or int(q.id_of_question) in seen_ids:
+                continue
+            if test or not q.already_forecasted:
+                stale_since = None
+            elif tournament_id in refresh and (stale_since := refresh_due(q, now, REFRESH_HOURS)) is not None:
+                pass
+            else:
+                continue
+            seen_ids.add(int(q.id_of_question))
+            open_questions.append((tournament_id, q, stale_since))
     if test:  # a few questions, one per type where possible
         limit = int(os.getenv("FB_TEST_QUEUE_LIMIT", "3"))
         seen: set[str] = set()
@@ -247,18 +306,40 @@ def run_committed(bot: "AgentForecaster", client: MetaculusClient, tournaments: 
         with_forecast = [tq for tq in open_questions if committed.has_forecast(tq[1].id_of_question)]
         open_questions = (with_forecast + [tq for tq in open_questions if tq not in with_forecast])[: max(limit, len(with_forecast))]
 
-    targets = [q for _, q in open_questions if committed.has_forecast(q.id_of_question)]
-    print(f"Committed forecasts ready to post: {len(targets)} of {len(open_questions)} open questions")
+    targets = [q for _, q, stale_since in open_questions if forecast_ready(int(q.id_of_question), stale_since)]  # type: ignore[arg-type]
+    refreshes = retired = 0
+    for _, q, stale_since in open_questions:
+        if stale_since is None:
+            continue
+        refreshes += 1
+        path = committed.forecast_path(int(q.id_of_question))  # type: ignore[arg-type]
+        if path.exists() and not forecast_ready(int(q.id_of_question), stale_since):  # type: ignore[arg-type]
+            path.unlink()  # the old forecast is used up; a research session writes the next one
+            retired += 1
+    print(
+        f"Committed forecasts ready to post: {len(targets)} of {len(open_questions)} open questions "
+        f"({refreshes} due a refresh, {retired} old forecast files removed)"
+    )
+    bot.skip_previously_forecasted_questions = False  # the list above is already filtered
     reports: list[Any] = asyncio.run(bot.forecast_questions(targets, return_exceptions=True)) if targets else []
     posted = {int(r.question.id_of_question) for r in reports if not isinstance(r, BaseException) and r.question.id_of_question}
 
     entries: dict[int, dict[str, Any]] = {}
-    for tournament_id, q in open_questions:
+    for tournament_id, q, stale_since in open_questions:
         qid = int(q.id_of_question)  # type: ignore[arg-type]
         described = describe(q)
         if described is None or (qid in posted and not test):
             continue
         kind, prompt, schema = described
+        prompt = committed.strip_clock(prompt)
+        label = getattr(q, "group_question_option", None)
+        if label:
+            prompt += f"\n\nThis question is one part of a group of related questions. This part: {label}."
+        if stale_since is not None:
+            prompt += (
+                f"\n\nThis is an update. The bot last forecast this question at {stale_since.isoformat(timespec='minutes')}. "
+                "Find the latest published value and what has changed since then before you forecast."
+            )
         entries[qid] = {
             "question_id": qid,
             "post_id": q.id_of_post,
@@ -267,9 +348,12 @@ def run_committed(bot: "AgentForecaster", client: MetaculusClient, tournaments: 
             "scope": scope,
             "type": kind,
             "title": q.question_text,
+            "group_label": getattr(q, "group_question_option", None),
             "close_time": q.close_time.isoformat() if q.close_time else None,
-            "passes_wanted": RUNS_PER_QUESTION,
-            "prompt": committed.strip_clock(prompt),
+            "passes_wanted": 1 if stale_since is not None else RUNS_PER_QUESTION,
+            "refresh": stale_since is not None,
+            "last_forecast_time": stale_since.isoformat() if stale_since is not None else None,
+            "prompt": prompt,
             "schema": schema,
         }
     written, removed = committed.write_queue(entries, scope)
@@ -305,9 +389,10 @@ if __name__ == "__main__":
     print(f"Forecast source: {'forecasts committed by a research session' if use_committed else 'model calls from this job'}")
     if args.mode == "tournament":
         targets = current_tournaments(client.CURRENT_AI_COMPETITION_ID)
-        print(f"Forecasting on: {targets}")
+        kept_fresh = [t for t in refresh_tournaments() if t not in targets] if use_committed else []
+        print(f"Forecasting on: {targets + kept_fresh}" + (f" (kept up to date: {kept_fresh})" if kept_fresh else ""))
         if use_committed:
-            reports = run_committed(bot, client, targets, test=False)
+            reports = run_committed(bot, client, targets + kept_fresh, test=False, refresh_ids=kept_fresh)
         else:
             for tournament_id in targets:
                 reports += asyncio.run(bot.forecast_on_tournament(tournament_id, return_exceptions=True))

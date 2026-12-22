@@ -3,12 +3,18 @@
 Used when the scheduled job has no model credential of its own. The job writes one
 file per open question to queue/. A research session reads those files, does the
 research, and writes forecasts/<question id>.json. The job then posts what it finds.
+
+Some tournaments need a forecast kept up to date while its question stays open. For those
+the job puts a question back in the queue, marked "refresh", once its standing forecast is
+old enough, and removes the used-up forecast file. A research session writes a new file,
+and the job posts it because it is newer than the standing forecast.
 """
 from __future__ import annotations
 
 import json
 import os
 import re
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -60,6 +66,18 @@ def has_forecast(question_id: int | None) -> bool:
     except NoCommittedForecast:
         return False
     return True
+
+
+def created_at(question_id: int | None) -> datetime | None:
+    """When the committed forecast for a question was written, or None if unknown."""
+    if question_id is None:
+        return None
+    try:
+        data = json.loads(forecast_path(question_id).read_text(encoding="utf-8"))
+        made = datetime.fromisoformat(str(data["created_at"]).strip().replace("Z", "+00:00"))
+    except (OSError, ValueError, KeyError, TypeError):
+        return None
+    return made if made.tzinfo else made.replace(tzinfo=timezone.utc)
 
 
 def next_pass(question_id: int) -> dict[str, Any]:

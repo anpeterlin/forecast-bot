@@ -27,7 +27,12 @@ An autonomous forecasting bot for the Metaculus FutureEval bot tournaments
    forecasts are converted to 201-point distributions and averaged.
 5. **Posting.** The pooled forecast is submitted with a comment containing every pass's reasoning
    and sources.
-6. **Fallback.** If the agent cannot run and an OpenRouter key is present, the official Metaculus
+6. **Keeping forecasts current (Market Pulse).** In the Market Pulse rounds a forecast counts for as
+   long as its question is open. For those rounds, once the bot's standing forecast is 24 hours old,
+   the job removes the used-up forecast file and puts the question back in the queue, marked
+   `refresh`. A research session writes a new forecast file and the job posts it. This runs only
+   with the research-session source.
+7. **Fallback.** If the agent cannot run and an OpenRouter key is present, the official Metaculus
    template forecaster answers instead, so coverage is not lost.
 
 No person sees or edits a forecast before it is submitted. The bot does not read or copy the
@@ -39,7 +44,8 @@ Metaculus community prediction.
   its own Claude credential and nothing else.
 - A research session never holds the Metaculus token. It can only add files under `forecasts/`
   and `status/`; the job reads those files as data and posts through its own token.
-- The forecasting workflows can write to the repository for one purpose: committing `queue/`.
+- The forecasting workflows can write to the repository for two purposes: committing `queue/` and
+  removing used-up files from `forecasts/`.
   The unit-test and setup-check workflows are read-only. Workflows run only on a schedule, a
   manual trigger or a push.
 
@@ -64,6 +70,10 @@ Variables (same page → Variables tab), all optional:
 | `FB_RUNS_PER_QUESTION` | `3` | Independent passes per question |
 | `FB_AGENT_CONCURRENCY` | `3` | Passes running at once |
 | `FB_RUN_MINIBENCH` | `true` | Also forecast on MiniBench |
+| `FB_RUN_MARKET_PULSE` | `true` | Also forecast on the open Market Pulse round and keep those forecasts current |
+| `FB_REFRESH_HOURS` | `24` | Age at which a Market Pulse forecast is refreshed |
+| `FB_REFRESH_LIMIT` | `10` in the workflow | Most Market Pulse questions to take on at once (`0` = all) |
+| `FB_REFRESH_TOURNAMENT_ID` | (auto) | Force the refreshed tournament ids, comma-separated |
 | `AIB_TOURNAMENT_ID` | (auto) | Force specific tournament ids, comma-separated |
 
 ## Run and test
