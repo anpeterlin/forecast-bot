@@ -72,6 +72,10 @@ jobs:
           FB_RUNS_PER_QUESTION: ${{ vars.FB_RUNS_PER_QUESTION || '3' }}
           FB_AGENT_CONCURRENCY: ${{ vars.FB_AGENT_CONCURRENCY || '3' }}
           FB_RUN_MINIBENCH: ${{ vars.FB_RUN_MINIBENCH || 'true' }}
+          FB_RUN_MARKET_PULSE: ${{ vars.FB_RUN_MARKET_PULSE || 'true' }}
+          FB_REFRESH_HOURS: ${{ vars.FB_REFRESH_HOURS || '24' }}
+          FB_REFRESH_LIMIT: ${{ vars.FB_REFRESH_LIMIT || '10' }} # trial size for the round ending 31 Dec 2026; raise for the next round
+          FB_REFRESH_TOURNAMENT_ID: ${{ vars.FB_REFRESH_TOURNAMENT_ID }}
           AIB_TOURNAMENT_ID: ${{ vars.AIB_TOURNAMENT_ID }}
       - name: Save the question queue
         if: steps.setup.outputs.ready == 'true'
