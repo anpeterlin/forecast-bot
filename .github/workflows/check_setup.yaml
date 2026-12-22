@@ -1,0 +1,35 @@
+name: Check setup
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Report which secrets are set and test the Metaculus token
+        env:
+          METACULUS_TOKEN: ${{ secrets.METACULUS_TOKEN }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          for name in METACULUS_TOKEN CLAUDE_CODE_OAUTH_TOKEN OPENROUTER_API_KEY; do
+            if [ -n "${!name}" ]; then echo "$name: set"; else echo "$name: not set"; fi
+          done
+          if [ -z "$METACULUS_TOKEN" ]; then
+            echo "Cannot test Metaculus: the token is not set."
+            exit 1
+          fi
+          status=$(curl -sS -L -o me.json -w "%{http_code}" \
+            -H "Authorization: Token $METACULUS_TOKEN" -H "Accept-Language: en" \
+            https://www.metaculus.com/api/users/me)
+          echo "Metaculus answered HTTP $status"
+          if [ "$status" != "200" ]; then
+            echo "Metaculus did not accept the token."
+            exit 1
+          fi
+          python3 -c "import json; d=json.load(open('me.json')); print('Token belongs to:', d.get('username'), '| is_bot:', d.get('is_bot'))"
