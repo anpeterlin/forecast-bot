@@ -85,6 +85,8 @@ def test_old_forecasts_are_queued_for_refresh_and_newer_files_are_posted(dirs, m
     monkeypatch.setattr(main, "REFRESH_LIMIT", 1)   # only the first answered question of the refreshed tournament
     main.run_committed(bot, client, ["season", "pulse"], test=False, refresh_ids=["pulse"])
     assert sorted(posted_ids) == [1] and [p.stem for p in committed.QUEUE_DIR.glob("*.json")] == ["2"]
+    assert not committed.forecast_path(2).exists()   # the used-up forecast was removed, so a session sees the question as waiting
+    assert committed.forecast_path(3).exists()
 
     posted_ids.clear()
     committed._counters.clear()
@@ -97,4 +99,4 @@ def test_old_forecasts_are_queued_for_refresh_and_newer_files_are_posted(dirs, m
     assert list(queued) == ["2"]
     entry = queued["2"]
     assert entry["refresh"] is True and entry["passes_wanted"] == 1 and entry["scope"] == "tournament"
-    assert datetime.fromisoformat(entry["last_forecast_time"]) > committed.created_at(2)
+    assert "This is an update." in entry["prompt"] and entry["last_forecast_time"]

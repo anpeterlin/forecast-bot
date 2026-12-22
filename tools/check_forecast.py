@@ -97,6 +97,10 @@ def check(qid: int, root: Path = ROOT) -> list[str]:
         errors.append(f"type must be one of {TYPES}")
     if data.get("question_id") != qid:
         errors.append(f"question_id must be {qid}")
+    try:
+        _parse_date(data.get("created_at"))
+    except (TypeError, ValueError, AttributeError):
+        errors.append("created_at must be the UTC time the file was written, in ISO 8601 form")
     options: list[str] = []
     if qpath.exists():
         try:

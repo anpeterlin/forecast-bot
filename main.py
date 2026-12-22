@@ -268,7 +268,9 @@ def run_committed(
     """Post forecasts that a research session committed, then rewrite the queue of questions still waiting.
 
     Questions in `refresh_ids` tournaments come back into the queue once their standing forecast is
-    REFRESH_HOURS old, so a research session can replace it.
+    REFRESH_HOURS old. The used-up forecast file is removed here, so a research session sees the
+    question as waiting and writes a new file; that file is posted because it is newer than the
+    standing forecast.
     """
     scope = "test" if test else "tournament"
     refresh = set(refresh_ids or [])
@@ -305,8 +307,19 @@ def run_committed(
         open_questions = (with_forecast + [tq for tq in open_questions if tq not in with_forecast])[: max(limit, len(with_forecast))]
 
     targets = [q for _, q, stale_since in open_questions if forecast_ready(int(q.id_of_question), stale_since)]  # type: ignore[arg-type]
-    refreshes = sum(1 for _, _, stale_since in open_questions if stale_since is not None)
-    print(f"Committed forecasts ready to post: {len(targets)} of {len(open_questions)} open questions ({refreshes} due a refresh)")
+    refreshes = retired = 0
+    for _, q, stale_since in open_questions:
+        if stale_since is None:
+            continue
+        refreshes += 1
+        path = committed.forecast_path(int(q.id_of_question))  # type: ignore[arg-type]
+        if path.exists() and not forecast_ready(int(q.id_of_question), stale_since):  # type: ignore[arg-type]
+            path.unlink()  # the old forecast is used up; a research session writes the next one
+            retired += 1
+    print(
+        f"Committed forecasts ready to post: {len(targets)} of {len(open_questions)} open questions "
+        f"({refreshes} due a refresh, {retired} old forecast files removed)"
+    )
     bot.skip_previously_forecasted_questions = False  # the list above is already filtered
     reports: list[Any] = asyncio.run(bot.forecast_questions(targets, return_exceptions=True)) if targets else []
     posted = {int(r.question.id_of_question) for r in reports if not isinstance(r, BaseException) and r.question.id_of_question}
@@ -318,6 +331,15 @@ def run_committed(
         if described is None or (qid in posted and not test):
             continue
         kind, prompt, schema = described
+        prompt = committed.strip_clock(prompt)
+        label = getattr(q, "group_question_option", None)
+        if label:
+            prompt += f"\n\nThis question is one part of a group of related questions. This part: {label}."
+        if stale_since is not None:
+            prompt += (
+                f"\n\nThis is an update. The bot last forecast this question at {stale_since.isoformat(timespec='minutes')}. "
+                "Find the latest published value and what has changed since then before you forecast."
+            )
         entries[qid] = {
             "question_id": qid,
             "post_id": q.id_of_post,
@@ -331,7 +353,7 @@ def run_committed(
             "passes_wanted": 1 if stale_since is not None else RUNS_PER_QUESTION,
             "refresh": stale_since is not None,
             "last_forecast_time": stale_since.isoformat() if stale_since is not None else None,
-            "prompt": committed.strip_clock(prompt),
+            "prompt": prompt,
             "schema": schema,
         }
     written, removed = committed.write_queue(entries, scope)

@@ -6,8 +6,8 @@ research, and writes forecasts/<question id>.json. The job then posts what it fi
 
 Some tournaments need a forecast kept up to date while its question stays open. For those
 the job puts a question back in the queue, marked "refresh", once its standing forecast is
-old enough; the research session replaces the forecast file, and the job posts the file
-because it is newer than the standing forecast.
+old enough, and removes the used-up forecast file. A research session writes a new file,
+and the job posts it because it is newer than the standing forecast.
 """
 from __future__ import annotations
 
