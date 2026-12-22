@@ -33,3 +33,23 @@ jobs:
             exit 1
           fi
           python3 -c "import json; d=json.load(open('me.json')); print('Token belongs to:', d.get('username'), '| is_bot:', d.get('is_bot'))"
+      - name: Test the Metaculus model proxy
+        env:
+          METACULUS_TOKEN: ${{ secrets.METACULUS_TOKEN }}
+        run: |
+          base=https://llm-proxy.metaculus.com/proxy/anthropic/v1/messages
+          for model in claude-fable-5-2 claude-opus-5-5 claude-sonnet-5-5 claude-haiku-5-5; do
+            body=$(printf '{"model":"%s","max_tokens":32,"messages":[{"role":"user","content":"Reply with the single word: ok"}]}' "$model")
+            status=$(curl -sS -o out.json -w "%{http_code}" -X POST "$base" \
+              -H "Authorization: Token $METACULUS_TOKEN" -H "content-type: application/json" \
+              -H "anthropic-version: 2023-06-01" -d "$body")
+            echo "proxy model=$model HTTP $status"
+            python3 -c "import json,sys; d=json.load(open('out.json')); e=d.get('error') or {}; print('  reply:', ''.join(b.get('text','') for b in d.get('content',[]) if isinstance(b,dict))[:60] if 'content' in d else ('  error: ' + str(e.get('type') if isinstance(e,dict) else e)[:80] + ' | ' + str((e.get('message') if isinstance(e,dict) else d.get('detail') or d.get('message') or ''))[:200]))" 2>/dev/null || { echo "  body (first 200 chars):"; head -c 200 out.json; echo; }
+          done
+          echo "--- web search tool through the proxy"
+          body='{"model":"claude-sonnet-5-5","max_tokens":300,"tools":[{"type":"web_search_20250305","name":"web_search","max_uses":1}],"messages":[{"role":"user","content":"Use web search once to find today'"'"'s date, then answer in one short sentence."}]}'
+          status=$(curl -sS -o out.json -w "%{http_code}" -X POST "$base" \
+            -H "Authorization: Token $METACULUS_TOKEN" -H "content-type: application/json" \
+            -H "anthropic-version: 2023-06-01" -d "$body")
+          echo "proxy web_search HTTP $status"
+          python3 -c "import json; d=json.load(open('out.json')); print('  block types:', [b.get('type') for b in d.get('content',[])] if 'content' in d else d.get('error') or str(d)[:200])" 2>/dev/null || { head -c 200 out.json; echo; }
