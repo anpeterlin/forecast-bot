@@ -2,6 +2,7 @@ name: Unit tests
 
 on:
   push:
+    paths-ignore: ["queue/**", "forecasts/**"]
   workflow_dispatch:
 
 permissions:
