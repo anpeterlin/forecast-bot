@@ -1,0 +1,36 @@
+{
+  "question_id": 46450,
+  "type": "multiple_choice",
+  "created_at": "2026-12-22T21:13:58Z",
+  "written_by": "research session",
+  "passes": [
+    {
+      "options": [
+        {
+          "option": "Democratic Party",
+          "probability_percent": 63
+        },
+        {
+          "option": "Republican Party",
+          "probability_percent": 36
+        },
+        {
+          "option": "Other",
+          "probability_percent": 1
+        }
+      ],
+      "rationale": "Real-money markets price the Democratic nominee at about 67 to 69% and the Republican nominee at about 32 to 33% as of mid to late December 2026. The election is almost two years away, neither nominee is known, and long-dated political markets tend to overstate the favourite, so I shade a few points back toward even. No candidate outside the two major parties has won since 1848, so Other gets a token 1%.",
+      "key_evidence": [
+        "22 Dec 2026: Kalshi shows Democrats at 69% to win the presidency in 2028.",
+        "19 Dec 2026: a five-market average shows Democratic 67.6%, Republican 32.4%.",
+        "17 Nov 2026: Kalshi and Polymarket both priced the Democratic Party at 68%.",
+        "Both nominations are open; the leading candidates in each party are priced well under 40% for their nominations."
+      ],
+      "sources": [
+        "https://kalshi.com/category/elections/2028/president",
+        "https://predictionmarketodds.com/",
+        "https://nextpredict.io/prediction-markets/politics/2028-presidential-election/"
+      ]
+    }
+  ]
+}
