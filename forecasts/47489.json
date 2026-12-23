@@ -1,0 +1,109 @@
+{
+ "question_id": 47489,
+ "type": "binary",
+ "created_at": "2026-12-23T12:56:24Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "probability_yes_percent": 90,
+   "rationale": "Mechanics: YES needs a Democrat to appear on the Kentucky SOS Attorney General filings page with a Date Filed between Dec 23, 2026 and 4 p.m. Jan 8, 2027. A filing before Dec 23 annuls the question. I could not open the resolving page itself (https://web.sos.ky.gov/CandidateFilings/Default.aspx?id=7 was blocked by a permission timeout). The SOS filings index, cached Dec 21, shows Attorney General: 1 filing, consistent with Coleman only. So no Democrat had filed as of Dec 21, and I found no report of one on Dec 22-23.\n\nBase rate: Kentucky Democrats have contested Attorney General in every modern cycle (2015, 2019, 2023 and earlier). The closest analogue is 2023. In early December 2022, auditor, secretary of state, treasurer and agriculture commissioner had no announced Democrat (one had only raised money for auditor), yet all five down-ballot offices had a Democrat by the Jan 6 deadline. Bowman announced for treasurer on Jan 5 and Enlow's agriculture filing was reported Jan 3. Late filing is normal, and the $500 fee and two signatures are a low bar.\n\nThis cycle: the party is stronger than in 2022. In November 2026 Democrats flipped a congressional seat (Zach Dembo) and several legislative seats, out-turned Republicans in a midterm for the first time since 2006, and are gaining in registration. There is a competitive governor primary, and Democrats already have candidates for secretary of state and treasurer. Attorney General is the most prominent down-ballot office, so leaving it empty would be a visible failure.\n\nAgainst: in the last three cycles the Democratic AG candidate had announced by late November, and this time nobody has surfaced by Dec 23 in Kentucky Lantern's weekly roundups (Dec 7, 14, 21), Wikipedia, Politics1 or Ballotpedia. The office requires an attorney with eight years of practice, Coleman is well funded, and the window spans the holidays. Parties in red states do sometimes skip AG races (South Carolina, Oklahoma and Nebraska in 2022, from memory).\n\nI weight the unbroken Kentucky record and the 2023 last-week pattern above the absence of an announcement. What would lower this: reporting in early January that the party has conceded the race, or still no name by Jan 6.",
+   "key_evidence": [
+    "Dec 21, 2026: the SOS candidate filings index (cached copy) shows Attorney General with 1 filing for the 2027 primary, consistent with Coleman only; Treasurer also shows 1, so announced Democrat Erin Petrey had not filed either.",
+    "Dec 7, 14 and 21, 2026: Kentucky Lantern 'Capitol Notes' roundups name Democrats for governor, secretary of state and treasurer but none for attorney general.",
+    "Early Dec 2022: four of five down-ballot offices had no announced Democrat; by the Jan 6, 2023 deadline all five had one (Bowman announced Jan 5, Enlow's filing reported Jan 3).",
+    "Kentucky Democrats fielded an Attorney General candidate in 2015 (Beshear), 2019 (Stumbo) and 2023 (Stevenson); each had announced by late November of the prior year, unlike this cycle.",
+    "Dec 15, 2026 (WEKU): Democrats flipped a congressional seat and several legislative districts in November 2026, out-turned Republicans in a midterm for the first time since 2006, and are gaining in voter registration.",
+    "Filing needs only Form SBE 66, $500 and two signatures, and a filing counts even if the candidate later withdraws or is disqualified."
+   ],
+   "sources": [
+    "https://web.sos.ky.gov/CandidateFilings/default.aspx",
+    "https://web.sos.ky.gov/candidatefilings/default.aspx",
+    "https://web.sos.ky.gov/CandidateFilings/Default.aspx?id=13",
+    "https://www.newsfromthestates.com/node/441241",
+    "https://www.newsfromthestates.com/node/442270",
+    "https://kentuckylantern.com/2026/12/21/capitol-notes-mcconnells-friends-continue-to-have-his-back-as-he-leaves-the-senate/",
+    "https://kentuckylantern.com/",
+    "https://www.yahoo.com/news/politics/articles/comer-ky-republicans-push-unity-192600557.html",
+    "https://www.yahoo.com/news/politics/articles/capitol-notes-stars-candidates-start-103043011.html",
+    "https://www.aol.com/aside-beshear-ky-dems-running-165746132.html",
+    "https://forwardky.com/the-deadline-has-passed-whos-in-for-2023",
+    "https://www.klc.org/News/11851/32-candidates-file-for-kentuckys-constitutional-offices",
+    "https://en.wikipedia.org/wiki/2023_Kentucky_elections",
+    "https://en.wikipedia.org/wiki/2027_Kentucky_elections",
+    "https://en.wikipedia.org/wiki/2027_United_States_attorney_general_elections",
+    "https://ballotpedia.org/Kentucky_Attorney_General_election,_2027",
+    "https://politics1.com/ky.htm",
+    "https://www.newsbreak.com/weku-1588671/5071652175234-after-decades-of-decline-kentucky-democrats-make-historic-gains-in-voter-registration",
+    "https://hellbendernewsroom.com/",
+    "https://hellbendernewsroom.com/news/elections/kentucky-governor-race-2027/",
+    "https://hoptownchronicle.org/?p=95823"
+   ]
+  },
+  {
+   "probability_yes_percent": 84,
+   "rationale": "Mechanics: YES needs any Democrat's filing to appear on the Kentucky SoS Attorney General filings page with a Date Filed between Dec 23, 2026 and 4 p.m. Jan 8, 2027. The bar is low ($500, two signatures), and a filing counts even if later withdrawn or disqualified. I could not load the resolving page itself (https://web.sos.ky.gov/CandidateFilings/Default.aspx?id=7 was blocked by a permission timeout), so the current state rests on secondary sources.\n\nCurrent state: no Democrat has announced or filed for AG. Politics1 (updated Dec 21) lists only Russell Coleman; Kentucky Lantern's Capitol Notes of Dec 7 and Dec 14 name Democrats only for governor, Secretary of State (Adam Moore) and Treasurer (Erin Petrey). I found no names being floated for AG and no news from the last two days.\n\nBase rate: Kentucky Democrats have fielded an AG candidate in 2015, 2019 and 2023. The closest analog is December 2022: about a month before the deadline, four of five down-ballot offices had no filed Democrat, party leaders promised a full ticket, and every office had a Democrat by the Jan 6, 2023 deadline. Late filing is normal there, so silence 16 days out is only weak evidence.\n\nAgainst (from memory, not checked this session): Democrats left AG races uncontested in several deep-red states in 2022 (Oklahoma, South Carolina, South Dakota, Nebraska), and Kentucky Republicans did the same in 1999. In 2027 there is no incumbent Democratic governor on the ballot recruiting a slate, Coleman is well funded, and the office requires eight years of law practice. The holidays shorten the working window.\n\nNet: Kentucky's party still holds the governorship, has two serious gubernatorial candidates and is visibly building a slate, and one lawyer willing to pay $500 is enough. I put it at about 84%.\n\nWhat would change my mind: a party statement that it will not contest AG would push this well down; any named recruit or KREF registration would push it above 95%.",
+   "key_evidence": [
+    "Dec 21, 2026: Politics1's Kentucky page lists only Russell Coleman (R) for Attorney General, with no Democrat declared or potential.",
+    "Dec 14, 2026: Kentucky Lantern Capitol Notes names no Democratic AG candidate and confirms the Jan 8 deadline for statewide filings.",
+    "Dec 7, 2026: Kentucky Lantern reports Democrats Adam Moore (Secretary of State) and Erin Petrey (Treasurer) entering down-ballot races, so a slate is forming, but none for AG.",
+    "Nov 30, 2026: Courier-Journal (via Yahoo) reports no Democrat or other Republican registered with KREF for AG, auditor, treasurer or agriculture commissioner.",
+    "Early Dec 2022 analog: four down-ballot offices had no filed Democrat a month before the deadline; Beshear expected 'a full down ticket' and all were filled by Jan 6, 2023.",
+    "The resolving SoS page for Attorney General could not be fetched this session; other pages on the same site loaded."
+   ],
+   "sources": [
+    "https://politics1.com/ky.htm",
+    "https://www.newsfromthestates.com/node/441241",
+    "https://www.newsfromthestates.com/node/442270",
+    "https://www.yahoo.com/news/politics/articles/comer-ky-republicans-push-unity-192600557.html",
+    "https://gsmglobalnews.com/article/d20261130-sub9012-comerky1.html",
+    "https://mountain-topmedia.com/whats-next-a-look-ahead-to-2027-election-in-kentucky/",
+    "https://www.aol.com/aside-beshear-ky-dems-running-165746132.html",
+    "https://forwardky.com/the-deadline-has-passed-whos-in-for-2023",
+    "https://en.wikipedia.org/wiki/2023_Kentucky_Attorney_General_election",
+    "https://en.wikipedia.org/wiki/2027_Kentucky_elections",
+    "https://en.wikipedia.org/wiki/2027_United_States_attorney_general_elections",
+    "https://ballotpedia.org/Kentucky_Attorney_General_election,_2027",
+    "https://www.kentuckytoday.com/news/making-it-official-comer-other-gop-candidates-file-for-2027-election/article_3a9fb772-8fc0-4041-aeb8-411a08fa1071.html",
+    "https://web.sos.ky.gov/CandidateFilings/Default.aspx?id=13",
+    "https://web.sos.ky.gov/CandidateFilings/Default.aspx?id=4"
+   ]
+  },
+  {
+   "probability_yes_percent": 78,
+   "rationale": "Mechanics: YES needs a Democrat's SOS filing for Attorney General dated Dec 23, 2026 through 4 p.m. Jan 8, 2027. KREF registration or an announcement alone does not count. A filing dated before Dec 23 annuls the question.\n\nCurrent state: I could not open the resolving page itself (https://web.sos.ky.gov/CandidateFilings/Default.aspx?id=7 was blocked by a permission timeout). The SOS index page, in a copy stored Dec 21, shows Attorney General with 1 filing, which matches Coleman alone. Auditor, Treasurer and Agriculture also show 1 each. I found no announced or rumoured Democratic AG candidate in any source, including Kentucky Lantern (Dec 7), the Courier-Journal (Nov 30), Wikipedia and Politics1.\n\nBase rate: Democrats have fielded an AG candidate in every recent cycle. In 2023 they filled every statewide office. As of Dec 1, 2022 they had no declared candidate for four of those offices, and one eventual nominee said he planned to file in the first week of January. Late filing is normal in Kentucky, and the first week of January is still ahead. The bar is low ($500 and two signatures), and legislators get a free shot in odd years. The 2026 environment was good for Democrats: Zach Dembo flipped KY-6. The party also has a contested governor primary and announced candidates for Secretary of State and Treasurer, so it has reason to want a full slate.\n\nAgainst: by this point in 2022 Stevenson had already announced (Nov 28). This time no name has surfaced with 16 days left. Coleman is a well-funded incumbent, whereas the seat was open in 2023. Candidates must have practised law for eight years (from memory, not checked), which shrinks the pool and removes most vanity filers. Weaker parties in red states do sometimes concede AG races to strong incumbents; I recall Democrats skipping several in 2022 and the Kentucky GOP doing so in 1999, but did not verify these.\n\nI start near 90% for Kentucky Democrats contesting AG and discount for the absence of any visible candidate this late, landing at 78%.\n\nWhat would change my mind: a party statement that it is conceding the race, or the first days of January passing with no name floated, would push this down sharply. Any announcement or KREF registration would push it above 95%.",
+   "key_evidence": [
+    "Dec 21, 2026 (stored copy of the SOS candidate-filings index): Attorney General shows 1 filing, consistent with only Coleman (R). Auditor, Treasurer and Agriculture Commissioner also show 1 each.",
+    "Dec 1, 2026 (Courier-Journal via Yahoo, ByteWire): no Democrat had registered with KREF for attorney general, auditor, treasurer or agriculture commissioner. The filing deadline is Jan 8.",
+    "Dec 7, 2026 (Kentucky Lantern, Capitol Notes): Democrats named for governor (J. Coleman, Adkins), treasurer (Petrey) and secretary of state (Moore). No Democrat is named or rumoured for attorney general.",
+    "2023 cycle: as of Dec 1, 2022 Democrats had no declared candidate for auditor, secretary of state, agriculture or treasurer, yet had one for every statewide office by the Jan 6, 2023 deadline. Stevenson had announced for AG on Nov 28, 2022.",
+    "Nov 2026: Democrat Zach Dembo flipped KY-6, and Kentucky Lantern described a 'mild blue splash'. The KDP executive director said on Nov 19 that work was under way for 2027.",
+    "No Democratic AG candidate appears on Wikipedia (stored Dec 14 and Dec 21), Ballotpedia or Politics1. The resolving SOS page itself could not be fetched."
+   ],
+   "sources": [
+    "https://web.sos.ky.gov/CandidateFilings/default.aspx",
+    "https://web.sos.ky.gov/CandidateFilings/default.aspx?id=8",
+    "https://web.sos.ky.gov/CandidateFilings/Default.aspx?id=13",
+    "https://www.newsfromthestates.com/node/441241",
+    "https://kentuckylantern.com/2026/12/07/capitol-notes-the-stars-and-candidates-start-aligning-for-2027/",
+    "https://www.newsfromthestates.com/node/439142",
+    "https://www.yahoo.com/news/politics/articles/comer-ky-republicans-push-unity-192600557.html",
+    "https://bytewire.news/comer-files-for-kentucky-governor-as-united-gop-ticket-declares-post-beshear-era/",
+    "https://www.wpsdlocal6.com/newsletter_stories/comer-files-for-governor-alongside-strongest-republican-ticket/article_01fc8d31-4252-44bf-9e5c-30ef7f5d022d.html",
+    "https://www.aol.com/aside-beshear-ky-dems-running-165746132.html",
+    "https://forwardky.com/the-deadline-has-passed-whos-in-for-2023",
+    "https://politics1.com/KY.htm",
+    "https://en.wikipedia.org/wiki/2027_Kentucky_elections",
+    "https://en.wikipedia.org/wiki/2027_United_States_attorney_general_elections",
+    "https://en.wikipedia.org/wiki/2023_Kentucky_Attorney_General_election",
+    "https://en.wikipedia.org/wiki/Zach_Dembo",
+    "https://ballotpedia.org/Kentucky_Attorney_General_election,_2027",
+    "https://ballotpedia.org/Kentucky_state_executive_official_elections,_2027",
+    "https://mountain-topmedia.com/whats-next-a-look-ahead-to-2027-election-in-kentucky/",
+    "https://hellbendernewsroom.com/news/elections/kentucky-governor-race-2027/",
+    "https://hoptownchronicle.org/?p=95823",
+    "https://www.news-expressky.com/news/opinion/shaping-up/article_0e4afc91-d132-4c4f-a5a3-1fbc9d2c4aee.html",
+    "https://grokipedia.com/page/2027_kentucky_elections"
+   ]
+  }
+ ]
+}
