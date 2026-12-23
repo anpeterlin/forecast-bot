@@ -76,6 +76,7 @@ jobs:
           FB_REFRESH_HOURS: ${{ vars.FB_REFRESH_HOURS || '24' }}
           FB_REFRESH_LIMIT: ${{ vars.FB_REFRESH_LIMIT || '10' }} # trial size for the round ending 31 Dec 2026; raise for the next round
           FB_REFRESH_TOURNAMENT_ID: ${{ vars.FB_REFRESH_TOURNAMENT_ID }}
+          FB_EXTRA_TOURNAMENT_ID: ${{ vars.FB_EXTRA_TOURNAMENT_ID }} # one-off contests that pay bots, e.g. the ACX yearly contest once it opens
           AIB_TOURNAMENT_ID: ${{ vars.AIB_TOURNAMENT_ID }}
       - name: Save the question queue
         if: steps.setup.outputs.ready == 'true'

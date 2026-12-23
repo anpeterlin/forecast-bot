@@ -46,7 +46,7 @@ from forecasting_tools.data_models.multiple_choice_report import PredictedOption
 from forecaster import committed, prompts  # noqa: E402
 from forecaster.agent import AgentConfig, AgentUnavailable, agent_credentials_present, run_agent  # noqa: E402
 from forecaster.aggregation import aggregate_binary, clamp, clean_percentiles, normalize_options  # noqa: E402
-from forecaster.season import current_tournaments, refresh_tournaments  # noqa: E402
+from forecaster.season import current_tournaments, extra_tournaments, refresh_tournaments  # noqa: E402
 from template_bot import FallTemplateBot2026  # noqa: E402
 
 dotenv.load_dotenv()
@@ -264,6 +264,7 @@ def run_committed(
     tournaments: list[Any],
     test: bool,
     refresh_ids: list[Any] | None = None,
+    optional_ids: list[Any] | None = None,
 ) -> list[Any]:
     """Post forecasts that a research session committed, then rewrite the queue of questions still waiting.
 
@@ -274,6 +275,7 @@ def run_committed(
     """
     scope = "test" if test else "tournament"
     refresh = set(refresh_ids or [])
+    optional = refresh | set(optional_ids or [])  # a tournament that fails to list is skipped, not fatal
     now = datetime.now(timezone.utc)
     open_questions: list[tuple[Any, MetaculusQuestion, datetime | None]] = []
     seen_ids: set[int] = set()
@@ -281,7 +283,7 @@ def run_committed(
         try:
             found = client.get_all_open_questions_from_tournament(tournament_id)
         except Exception as e:
-            if tournament_id not in refresh:
+            if tournament_id not in optional:
                 raise
             print(f"Could not list tournament {tournament_id}: {type(e).__name__}: {str(e)[:200]}")
             continue
@@ -389,10 +391,12 @@ if __name__ == "__main__":
     print(f"Forecast source: {'forecasts committed by a research session' if use_committed else 'model calls from this job'}")
     if args.mode == "tournament":
         targets = current_tournaments(client.CURRENT_AI_COMPETITION_ID)
+        extras = [t for t in extra_tournaments() if t not in targets]
+        targets = targets + extras
         kept_fresh = [t for t in refresh_tournaments() if t not in targets] if use_committed else []
         print(f"Forecasting on: {targets + kept_fresh}" + (f" (kept up to date: {kept_fresh})" if kept_fresh else ""))
         if use_committed:
-            reports = run_committed(bot, client, targets + kept_fresh, test=False, refresh_ids=kept_fresh)
+            reports = run_committed(bot, client, targets + kept_fresh, test=False, refresh_ids=kept_fresh, optional_ids=extras)
         else:
             for tournament_id in targets:
                 reports += asyncio.run(bot.forecast_on_tournament(tournament_id, return_exceptions=True))

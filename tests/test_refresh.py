@@ -100,3 +100,11 @@ def test_old_forecasts_are_queued_for_refresh_and_newer_files_are_posted(dirs, m
     entry = queued["2"]
     assert entry["refresh"] is True and entry["passes_wanted"] == 1 and entry["scope"] == "tournament"
     assert "This is an update." in entry["prompt"] and entry["last_forecast_time"]
+
+
+def test_extra_tournaments_are_read_from_the_setting(monkeypatch):
+    from forecaster.season import extra_tournaments
+    monkeypatch.delenv("FB_EXTRA_TOURNAMENT_ID", raising=False)
+    assert extra_tournaments() == []
+    monkeypatch.setenv("FB_EXTRA_TOURNAMENT_ID", " ACX2027 , 12345 ,")
+    assert extra_tournaments() == ["ACX2027", 12345]

@@ -106,3 +106,9 @@ def refresh_tournaments() -> list[int | str]:
     except Exception as e:  # never crash the run over an optional tournament
         logger.warning(f"Market Pulse lookup failed ({e}); skipping it this run.")
         return []
+
+
+def extra_tournaments() -> list[int | str]:
+    """One-off tournaments to forecast on once, named in FB_EXTRA_TOURNAMENT_ID (comma-separated ids or slugs)."""
+    raw = os.getenv("FB_EXTRA_TOURNAMENT_ID", "").strip()
+    return [int(x) if x.strip().isdigit() else x.strip() for x in raw.split(",") if x.strip()]
