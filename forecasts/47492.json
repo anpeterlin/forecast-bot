@@ -1,0 +1,111 @@
+{
+ "question_id": 47492,
+ "type": "binary",
+ "created_at": "2026-12-23T21:55:09Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "probability_yes_percent": 2.5,
+   "rationale": "Resolution needs an official Lean FRO and/or Mathlib Initiative statement, published Dec 24 2026 to Jan 7 2027 UTC, affirming that OpenAI's family 384 proof establishes ERH for Dedekind zeta functions of all number fields. Kernel-acceptance reports, third-party checks, personal views, RH/GRH-only endorsements, or a statement leaving statement fidelity open do not count.\n\nCurrent state (checked Dec 23): the Lean community blog's newest post is still Dec 9 (cache infrastructure); the only RH post is the Nov 21 joint statement on Alpöge's proof. The Mathlib Initiative homepage banner endorses only Alpöge's proof. No tracker or news article I read reports any FRO/Initiative comment, plan or timeline on family 384.\n\nBase rate: the two organizations have issued exactly one such certification, about 18 hours after Alpöge's release. Since then several headline Lean proofs have appeared (compact GRH, abc/Vojta, Schanuel, Beal, BSD rank, OpenAI ERH) with no statement on any. Eleven days of silence on ERH, against a one-day precedent, indicates they are not acting as a standing certifier; the hazard for a late statement is low and the window is the holiday fortnight.\n\nSpecific obstacle: the Nov 21 statement rested on the theorem being Mathlib's own expert-vetted `RiemannHypothesis`. The ERH challenge instead uses a custom `IsDedekindZeta` predicate (modified from Formal Conjectures) because Mathlib's `dedekindZeta` is only the series; the theorem quantifies over all continuations, and one commentator notes it would be vacuous without an unformalized existence fact. Affirming it would require the organizations to vet a non-Mathlib definition, and the criteria exclude hedged language.\n\nOther side: Rubinstein read the statements by hand and judged them correct, Sutherland bridged the ERH statement to Formal Conjectures by `Iff.rfl`, and a year-end FRO post could mention ERH affirmatively. That keeps this above 1%.\n\nWould change my mind: a Zulip/X signal from FRO or Initiative leadership that a statement is being drafted, or a Mathlib PR formalizing the continuation with maintainers' sign-off.\n\nNot read: lean-lang.org/fro/ (fetch blocked) and the Wikipedia article on Alpöge's proof (fetch failed). I found no prediction market on this event.",
+   "key_evidence": [
+    "Dec 23 2026: Lean community blog front page lists newest post as Dec 9 2026 (mathlib cache infrastructure); nothing on OpenAI, ERH or Dedekind zeta.",
+    "Nov 21 2026 13:55 UTC: joint Lean FRO / Mathlib Initiative statement certified Alpöge's RH proof about 18 hours after its Nov 20 release, relying on the theorem being Mathlib's own expert-vetted RiemannHypothesis definition.",
+    "Dec 12-23 2026: 11 days after OpenAI's family 384 release, no FRO/Initiative statement; riemann.wiki (updated Dec 23), riemannhypothesissolved.com (Dec 15), postcutoff.com (Dec 23 snapshot) and a dev.to comparison ('Community endorsement: None') all record none.",
+    "Mathlib Initiative homepage (fetched Dec 23) carries a banner endorsing only the Alpöge RH verification; no mention of OpenAI or ERH.",
+    "ERH challenge uses custom IsDedekindZeta predicate (modified Formal Conjectures), universal over continuations because Mathlib's dedekindZeta is only the series; MIT page (updated Dec 14) says statement fidelity is 'a separate question, not settled by these checks'.",
+    "No FRO/Initiative statement has followed any other post-Nov 21 Lean claim (compact GRH Nov 25-26, abc/Vojta Dec 7, OpenAI abc/Schanuel Dec 12, Beal Dec 14, family 386 Dec 20)."
+   ],
+   "sources": [
+    "https://leanprover-community.github.io/blog/",
+    "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+    "https://math.mit.edu/~drew/erh/",
+    "https://mrubinst.github.io/openai-erh-lean-check/",
+    "https://mathlib-initiative.org/",
+    "https://riemann.wiki/",
+    "https://riemannhypothesissolved.com/status/",
+    "https://postcutoff.com/e/2026-11-20-alpoge-claude-riemann-hypothesis-proof-claim/",
+    "https://thenextweb.com/news/lean-mathlib-certify-riemann-hypothesis-proof-alpoge-claude",
+    "https://the-decoder.com/lean-and-mathlib-community-officially-confirms-levent-alpoges-proof-of-the-riemann-hypothesis-is-correct/?ref=posthumain.com",
+    "https://www.samcodeman.com/writing/openai-erh-proof-lean-replay-statement-question",
+    "https://dev.to/huang_stephen/openai-says-it-proved-abc-and-the-riemann-hypothesis-what-did-the-lean-check-actually-cover-44bj",
+    "https://www.techtimes.com/articles/332545/20261214/openai-riemann-hypothesis-claim-passes-lean-proof-checker-seven-results-sit-outside-its-scope.htm",
+    "https://www.quantumrun.com/mathematicians-question-openais-ai-generated-extended-riemann-hypothesis-proof/",
+    "https://munderdiffl.in/blog/openai-extended-riemann-hypothesis-lean/",
+    "https://onthewire.ai/article/openai-says-it-has-proved-the-extended-riemann-hypothesis-and-two-independent-ru",
+    "https://cellcog.ai/blog/openai-abc-riemann-proofs/",
+    "https://kingy.ai/blog/openai-extended-riemann-hypothesis/",
+    "https://en.wikipedia.org/wiki/Lean_(proof_assistant)",
+    "https://letsdatascience.com/news/openais-lean-formalization-of-extended-riemann-hypothesis-pa-2bcc45d5",
+    "https://magica.com/news/openai-extended-riemann-proof-independent-lean-checks",
+    "https://www.idlen.io/news/openai-riemann-hypothesis-proof-lean-independent-checks/",
+    "https://forklog.com/hub/en/ai/openai-posts-12-math-preprints-a-lean-proof-passes-independent-checks/",
+    "https://toaruossan.substack.com/p/the-riemann-hypothesis-proof-what",
+    "https://mariasmith732266.substack.com/p/when-messaging-replaces-proof-source",
+    "https://redreamality.com/blog/ai-math-verification-lean-faithfulness/"
+   ]
+  },
+  {
+   "probability_yes_percent": 2,
+   "rationale": "Resolution needs an official Lean FRO and/or Mathlib Initiative statement, published Dec 24 2026 to Jan 7 2027 UTC, affirming that OpenAI's family 384 proof establishes ERH for all Dedekind zeta functions. Kernel/compilation reports, third-party checks, RH-only endorsements, or statements leaving statement fidelity open do not count.\n\nCurrent state (checked Dec 23): the Lean community blog's newest post is still the Dec 9 cache post; the Mathlib Initiative homepage carries only its endorsement of Alpöge's RH proof. No source I found reports any statement, plan, or hint of one from either body about OpenAI's files. I could not load lean-lang.org/fro or the MIT page directly (fetch blocked), so those are covered only via secondary reports.\n\nBase rate: the two organisations have issued exactly one such certification, for Alpöge's RH proof, one day after release. Its stated basis was that the theorem matched Mathlib's own `RiemannHypothesis` definition. They reportedly did not address the GRH theorems in that same release. OpenAI's ERH statement is a custom challenge definition quantifying over analytic continuations, because Mathlib's `dedekindZeta` is only the Dirichlet series. Endorsing it would mean vouching for a non-Mathlib definition, which is the step they have avoided. Eleven days of silence versus a one-day turnaround last time, silence on OpenAI's Dec 19 BSD batch too, and OpenAI's own catalogue listing review status as 'unchecked', all point the same way. The window is the Christmas/New Year period.\n\nOther side: the ERH challenge file is short, commentators judge the continuation-based statement to look correct, and a quick expert read plus a short joint note is feasible; public pressure is high. But nothing indicates anyone at either organisation is doing this, and a hedged note would not qualify.\n\nNo matching market or bookmaker line found. I would move up sharply on any Zulip or social-media signal from FRO or Initiative leadership that a review of the ERH definitions is under way, or a Mathlib PR adding an ERH definition matched to OpenAI's.",
+   "key_evidence": [
+    "2026-11-21: Lean FRO and Mathlib Initiative jointly certified Alpöge's RH proof one day after release, explicitly because the statement matched Mathlib's own RiemannHypothesis definition.",
+    "2026-12-12: OpenAI released family 384; Sutherland (MIT) and Rubinstein (Waterloo) checks all passed, but both say the checks do not settle whether the formal statements express the intended claims.",
+    "2026-12-13 (wpnews analysis): the ERH challenge statement is custom, quantifying over analytic continuations because Mathlib's dedekindZeta is only the Dirichlet series; OpenAI's catalogue lists review status as 'unchecked'.",
+    "2026-12-23: Lean community blog's newest post is still Dec 9 (cache infrastructure); Mathlib Initiative homepage shows only the Alpöge RH endorsement; no statement on OpenAI's files after 11 days.",
+    "2026-12-19: OpenAI posted four more manuscripts including BSD rank; no Lean FRO or Mathlib Initiative statement on those either, per a Dec 22 write-up.",
+    "riemannhypothesisclaude.org (retrieved 2026-12-23): the Nov 21 joint statement certified only RH and did not address the GRH theorems, suggesting the organisations limit certification to Mathlib-defined statements."
+   ],
+   "sources": [
+    "https://leanprover-community.github.io/blog/",
+    "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+    "https://mathlib-initiative.org/",
+    "https://www.vlsi.kr/en/extended-riemann-hypothesis-proof-lean-verification-en/",
+    "https://www.quantumrun.com/mathematicians-question-openais-ai-generated-extended-riemann-hypothesis-proof/",
+    "https://letsdatascience.com/news/openais-lean-formalization-of-extended-riemann-hypothesis-pa-2bcc45d5",
+    "https://wpnews.pro/news/five-kernels-accepted-openais-riemann-hypothesis-proof-all-five-read-the-same",
+    "https://www.samcodeman.com/writing/openai-erh-proof-lean-replay-statement-question",
+    "https://riemannhypothesissolved.com/status/",
+    "https://riemannhypothesisclaude.org/",
+    "https://liviutudor.com/2026/12/22/of-machine-checked-proofs-and-who-writes-the-question/",
+    "https://cellcog.ai/blog/openai-abc-riemann-proofs/",
+    "https://leanprover-community.github.io/archive/stream/113488-general/topic/Standards.20for.20Lean.20proofs.20of.20unsolved.20problems.html",
+    "https://leanprover.zulipchat.com/user_uploads/3121/dAZEfE9dCczTF5qxWVF7QZKk/openai-math-lean-statements.pdf",
+    "https://www.quantamagazine.org/update/169609/",
+    "https://news.ycombinator.com/item?id=50867964"
+   ]
+  },
+  {
+   "probability_yes_percent": 3,
+   "rationale": "Resolution needs an official Lean FRO and/or Mathlib Initiative statement, published Dec 24 2026 to Jan 7 2027 UTC, affirming that OpenAI's family 384 Lean proof establishes ERH for Dedekind zeta functions of all number fields. Kernel/compilation reports, third-party checks, RH-only or Dirichlet-GRH-only endorsements, and statements leaving statement fidelity open do not count.\n\nCurrent state: the Lean community blog index (read Dec 23) shows the newest post is Dec 9 (cache infrastructure). The only related post is the Nov 21 joint statement certifying Alpöge's RH proof. Nothing on OpenAI. No news article I found reports any Lean FRO or Mathlib Initiative statement, or plan for one, on OpenAI's ERH proof.\n\nReference class: the single precedent came within about one day of release, for the first RH proof, and rested on Mathlib's own vetted RH definition. Since then a flood of AI claims (Alpöge's 41 results on Dec 7; OpenAI's ERH, abc, Schanuel on Dec 12; Beal on Dec 14) has drawn no further statement from either organization. Eleven days of silence after a release, when the prior response took one day, implies a low hazard rate, and the window falls over Christmas and New Year.\n\nThe ERH statement uses custom predicates (IsDedekindZeta, ExtendedRiemannHypothesis) quantifying over any holomorphic continuation of Mathlib's series-only dedekindZeta. That is exactly the fidelity question the organizations would have to settle and affirm explicitly.\n\nOther side: the definitions are short, adapted from Formal Conjectures, and Rubinstein's human reading judged them correct. Johan Commelin (Mathlib Initiative) spoke favourably to Quanta about OpenAI's statements being taken from Mathlib. A broader 'status of AI proofs' post could appear, but it would still need to affirm ERH for all number fields specifically, within two holiday weeks.\n\nI found no prediction market on this. I could not fetch the Lean FRO site, the Mathlib Initiative site, the MIT verification page or the OpenAI 384.md page directly (fetches blocked), so their absence of a statement rests on secondary coverage and the blog index.\n\nWhat would change my mind: a Zulip or social-media signal from Lean FRO or Mathlib Initiative leadership that a statement on OpenAI's ERH is being drafted.",
+   "key_evidence": [
+    "Dec 23 2026: Lean community blog index shows newest post dated Dec 9 2026 (mathlib cache infrastructure); no post on OpenAI, ERH or family 384.",
+    "Nov 21 2026: Lean FRO and Mathlib Initiative jointly certified Alpöge's RH proof one day after its Nov 20 release, relying on Mathlib's own RH definition; the post covers RH only and says nothing about certifying future proofs.",
+    "Dec 12 2026: OpenAI released family 384; Sutherland (MIT) and Rubinstein (Waterloo) reported all checks passed the same day. Eleven days later there is still no Lean FRO or Mathlib Initiative statement.",
+    "Rubinstein's check page (Dec 12 2026): ERH uses custom predicates IsDedekindZeta and ExtendedRiemannHypothesis, quantifying over any holomorphic continuation because Mathlib's dedekindZeta is only the series; adapted from a Formal Conjectures file.",
+    "Dec 15-16 2026: a dev.to comparison lists community endorsement as 'None' for both Alpöge's Dec 7 results and OpenAI's Dec 12 release; Tech Times (Dec 14) says no published fidelity review of the ERH statements had surfaced.",
+    "Mid-Dec 2026 (Quanta): Johan Commelin of the Mathlib Initiative commented individually on the AI proofs, noting OpenAI's statements were taken from Mathlib, but no organizational statement or plan for one was reported."
+   ],
+   "sources": [
+    "https://leanprover-community.github.io/blog/",
+    "https://leanprover-community.github.io/blog/posts/riemann-hypothesis/",
+    "https://www.math.uwaterloo.ca/~mrubinst/openai_erh/",
+    "https://mrubinst.github.io/openai-erh-lean-check/",
+    "https://officechai.com/ai/lean-community-certifies-levent-alpoges-claude-assisted-proof-of-the-riemann-hypothesis-as-correct/",
+    "https://cryptobriefing.com/openai-proposed-proof-extended-riemann-hypothesis/",
+    "https://www.quantumrun.com/mathematicians-question-openais-ai-generated-extended-riemann-hypothesis-proof/",
+    "https://codesource.io/blog/openai-extended-riemann-hypothesis-lean-4-verification-audit",
+    "https://www.vlsi.kr/en/extended-riemann-hypothesis-proof-lean-verification-en/",
+    "https://www.samcodeman.com/writing/openai-erh-proof-lean-replay-statement-question",
+    "https://www.techtimes.com/articles/332545/20261214/openai-riemann-hypothesis-claim-passes-lean-proof-checker-seven-results-sit-outside-its-scope.htm",
+    "https://dev.to/huang_stephen/openai-says-it-proved-abc-and-the-riemann-hypothesis-what-did-the-lean-check-actually-cover-44bj",
+    "https://www.quantamagazine.org/updates/transformation/among-a-new-set-of-huge-ai-generated-proofs-evidence-of-intentional-obfuscation/",
+    "https://the-decoder.com/lean-and-mathlib-community-officially-confirms-levent-alpoges-proof-of-the-riemann-hypothesis-is-correct/?ref=posthumain.com",
+    "https://the-decoder.com/math-professor-calls-openais-new-extended-riemann-hypothesis-proof-a-psychedelic-dream-conjured-up-by-a-superhuman-ai/",
+    "https://www.nacionale.com/en/articles/who-verified-riemann-hypothesis-proof-lean-fro-mathlib-initiative-who-runs-them",
+    "https://digialps.com/openai-math-manuscripts-riemann-hypothesis-claim-what-is-checked/",
+    "https://en.wikipedia.org/wiki/Lean_(proof_assistant)",
+    "https://bushdrum.com/bsky/lean-lang.org"
+   ]
+  }
+ ]
+}
