@@ -1,0 +1,110 @@
+{
+ "question_id": 47306,
+ "type": "binary",
+ "created_at": "2026-12-23T03:53:36Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "probability_yes_percent": 4,
+   "rationale": "Resolution: Yes only if Nvidia itself publicly announces a desktop GeForce RTX 50-series card with \"SUPER\" in the official name before Jan 7, 2027 Las Vegas time. A 24GB RTX 5080 named \"RTX 5080 24GB\" or \"5080 Ti\" would not count. About two weeks remain, and CES (Jan 5-6) is the only plausible venue.\n\nBase rate: Nvidia used CES for the RTX 40 SUPER (Jan 2024) and RTX 50 (Jan 2025), but announced no new GPUs at CES 2026. The RTX 50 SUPER has slipped repeatedly since late 2025 (CES 2026, then Q3 2026, then \"early 2027\") because of 3GB GDDR7 cost and supply.\n\nDecisive evidence: On Nov 10-11, 2026, Board Channels (relayed by VideoCardz, TechPowerUp, HotHardware) reported Nvidia told partners the January 2027 launch of the 24GB RTX 5080 was cancelled with no new schedule. BenchLife had said partners had no design kits by end of October. I found no reversal in December. Nvidia's own CES 2027 page lists no keynote, no GeForce session and no SUPER product. Jensen Huang is reportedly only a \"featured guest\" speaking on open-source and physical AI to invited guests on Jan 5. Mid-December previews (TechPowerUp, TechRadar, PC Guide, fpsgen) all say there is little sign of a Super refresh, and there are none of the box, retailer or partner leaks that normally precede a launch by weeks. Even the bullish early-November leak (Moore's Law Is Dead) described a paper-launched \"RTX 5080 24GB\" without the SUPER suffix, and another report suggested \"5080 Ti\", so naming cuts the odds further.\n\nOther side: ASUS's Dec 14 press release promises \"next-generation graphics cards\" at its Jan 5 ROG event, which is unexplained. MLID claimed in early November that four SUPER cards could appear at CES. Nvidia has not issued a \"no new GPUs\" statement as it did before CES 2026. Board Channels has flip-flopped before. These justify a small tail, not more.\n\nI found no matching prediction market. I could not load the VideoCardz homepage (fetch blocked), so the last 48 hours rest on search results only. A credible leak of SUPER-branded partner cards or an Nvidia GeForce broadcast teaser would change my mind.",
+   "key_evidence": [
+    "Nov 10-11, 2026: Board Channels (via VideoCardz, TechPowerUp, HotHardware, TechRadar) reported Nvidia cancelled the January 2027 launch plan for the 24GB RTX 5080, with no new schedule, citing 3GB GDDR7 cost.",
+    "Nov 2, 2026: BenchLife (via VideoCardz) said the 24GB card was planned for Q1 2027 but board partners had no design kits by end of October.",
+    "Nov 3-7, 2026: Moore's Law Is Dead / GameGPU said any CES 2027 card would be named \"RTX 5080 24GB\" or \"5080 Ti\" without SUPER, with the Super line \"effectively cancelled\".",
+    "Dec 16-17, 2026: The Information (via PC Guide, fpsgen) reported Jensen Huang will be a \"featured guest\" at CES on Jan 5 talking open-source and physical AI; no Nvidia keynote is on the CES schedule and no new GeForce cards are indicated.",
+    "Checked Dec 22, 2026: Nvidia's official CES 2027 page (Jan 5-9, Fontainebleau) lists no keynote, no GeForce session and no SUPER product.",
+    "Dec 14-15, 2026: ASUS promised unnamed \"next-generation graphics cards\" for its Jan 5 ROG event; TechPowerUp and TechRadar judged Nvidia SUPER cards the less likely explanation and noted the absence of leaks."
+   ],
+   "sources": [
+    "https://www.tweaktown.com/news/114418/nvidia-rtx-5080-24gb-model-is-rumored-to-replace-the-16gb-model-in-china-by-january-2027/index.html",
+    "https://en.gamegpu.com/news/zhelezo/videokarta-geforce-rtx-5080-na-24-gb-vyjdet-kak-rtx-5080-ti-i-pochti-dogonit-rtx-4090-v-4k",
+    "https://en.gamegpu.com/news/zhelezo/geforce-rtx-5080-24-gb-zamenit-rtx-5090-i-stanet-glavnym-anonsom-nvidia-na-ces-2027",
+    "https://www.analyticsinsight.net/latest-news/asus-rog-to-unveil-next-gen-gpus-at-ces-2027-what-to-expect",
+    "https://www.vlsi.kr/en/rtx-50-super-factcheck-en/",
+    "https://shattered.io/nvidia-rtx-50-ces-2027-leaker-clarifies-super-plan-2026/",
+    "https://fpsgen.com/news/ces-2027-schedule-nvidia-amd-intel-keynote-times",
+    "https://www.pcguide.com/pro/news-pro/nvidia-ceo-jensen-huang-reportedly-set-to-appear-at-ces-2027-next-month-as-a-featured-guest/",
+    "https://www.techpowerup.com/355806/asus-promises-next-generation-graphics-cards-for-ces-2027",
+    "https://www.techradar.com/computing/gpu/asus-says-itll-feature-next-generation-graphics-cards-at-ces-2027-are-we-really-set-to-see-a-new-gpu-from-amd-nvidia-or-even-intel",
+    "https://pcxbottleneck.com/blogs/ces-2027-cpu-gpu-announcements-preview",
+    "https://www.nvidia.com/en-us/events/ces/",
+    "https://www.techradar.com/computing/gpu/nvidia-rtx-5080-super-gpu-is-canned-rumor-claims-and-im-not-surprised-in-the-slightest",
+    "https://thedroidguy.com/rtx-50-super-cancelled-1296162",
+    "https://tech-insider.org/nvidia-rtx-50-super-delay-2026/",
+    "https://www.cgmagonline.com/articles/ces-2027-gaming-hardware",
+    "https://runaihome.com/blog/rtx-50-super-delayed-24gb-what-to-buy-instead-2026/",
+    "https://www.techpowerup.com/news-tags/SUPER"
+   ]
+  },
+  {
+   "probability_yes_percent": 3,
+   "rationale": "Resolution needs Nvidia itself to publicly announce an RTX 50-series desktop card with \"SUPER\" in the official name before Jan 7, 2027 Las Vegas time. A 24 GB RTX 5080 without the SUPER name does not count. About two weeks remain, with CES press day (Jan 5) the only realistic venue.\n\nBase rate: Nvidia did announce SUPER refreshes at CES 2024, but said \"no new GPUs\" at CES 2026, and the RTX 50 SUPER has been rumored and slipped repeatedly since 2025 (CES 2026, then Q3 2026, then CES 2027).\n\nDecisive evidence is all negative. Board Channels (Nov 10-11, via VideoCardz/OC3D) reported Nvidia told partners the January launch of the 24 GB RTX 5080 was cancelled because 3 GB GDDR7 chips cost about three times as much as 2 GB chips, with no new date. BenchLife said partners had no design kits by end of October. The one leaker still expecting a CES reveal (MLID, Nov 3-4) said it would be a paper-launched \"RTX 5080 24 GB\" without the SUPER name, and that the SUPER line is effectively cancelled. Nvidia has no CES keynote or media-day slot; Huang is reported to give an invite-only talk on AI on Jan 5. Nvidia's CES 2027 page lists a Fontainebleau showcase focused on RTX Spark, with no new GPU or SUPER mention. Checks dated Dec 16-21 found no new SUPER reports since the cancellation.\n\nThe case for Yes: ASUS teased \"next-generation graphics cards\" for a Jan 5 stream (Dec 14), and Nvidia could post a surprise GeForce announcement. But Yes needs three things at once: the card revived, announced by Nvidia in the window, and carrying the SUPER name. The first and third are each contradicted by the latest leaks.\n\nNot found: any matching prediction market, and I could not open the VideoCardz cancellation article directly (read via OC3D and other summaries). What would change my mind: a credible late-December leak of SUPER retail boxes, an embargo date, or a Nvidia GeForce CES broadcast teaser.",
+   "key_evidence": [
+    "Nov 10-11, 2026: Board Channels (via VideoCardz/OC3D) reported Nvidia told partners the January 2027 launch of the 24 GB RTX 5080 was cancelled over 3 GB GDDR7 costs, with no new date; the 16 GB model continues.",
+    "Nov 2, 2026: BenchLife (via VideoCardz/Wccftech) said board partners had not received design kits by end of October; a new card needs at least six weeks after that.",
+    "Nov 3-4, 2026: MLID claimed a CES 2027 paper launch of an \"RTX 5080 24 GB\" without the SUPER name, and said the RTX 50 SUPER lineup is effectively cancelled.",
+    "Dec 16-21, 2026: Nvidia is not on the CES 2027 keynote or media-day schedule; Huang is reported to give an invite-only AI talk on Jan 5 (The Information via PC Guide, fpsgen, The Shortcut).",
+    "Dec 22, 2026 (stored copy): Nvidia's CES 2027 page lists a Jan 5-9 Fontainebleau showcase focused on RTX Spark, with no new GPU or SUPER mention.",
+    "Dec 14, 2026: ASUS teased \"next-generation graphics cards\" for a Jan 5 ROG stream without naming a vendor or model; the only notable upside signal."
+   ],
+   "sources": [
+    "https://wccftech.com/nvidia-geforce-rtx-5080-24-gb-may-miss-january-2027-launch-as-board-partners-still-await-design-kits/",
+    "https://hothardware.com/news/nvidia-geforce-rtx-5080-24gb-replace-16gb-card-after-christmas",
+    "https://shattered.io/nvidia-rtx-50-ces-2027-leaker-clarifies-super-plan-2026/",
+    "https://tech-insider.org/nvidia-rtx-50-super-delay-2026/",
+    "https://ejscomputers.com/blogs/news/rtx-5080-super-24gb-canceled-report",
+    "https://www.pcguide.com/pro/news-pro/nvidia-ceo-jensen-huang-reportedly-set-to-appear-at-ces-2027-next-month-as-a-featured-guest/",
+    "https://en.gamegpu.com/news/zhelezo/geforce-rtx-5080-24-gb-zamenit-rtx-5090-i-stanet-glavnym-anonsom-nvidia-na-ces-2027",
+    "https://pcxbottleneck.com/blogs/ces-2027-cpu-gpu-announcements-preview",
+    "https://www.notebookcheck.net/Reliable-leaker-clarifies-Nvidia-s-new-GeForce-RTX-50-GPU-plan-for-CES-2027.1442005.0.html",
+    "https://windowsforum.com/news/asus-rog-teases-next-generation-graphics-cards-at-ces-2027-but-gpu-details-remain-unclear.457040/",
+    "https://www.igorslab.de/en/?p=322543",
+    "https://fpsgen.com/news/ces-2027-schedule-nvidia-amd-intel-keynote-times",
+    "https://www.theshortcut.com/p/ces",
+    "https://vlsi.kr/en/rtx-50-super-factcheck-en",
+    "https://www.nvidia.com/en-au/events/ces/",
+    "https://overclock3d.net/news/gpu-displays/nvidia-geforce-rtx-50-super-back-on-track-leaker-claims/",
+    "https://overclock3d.net/news/gpu-displays/nvidia-reportedly-cancels-its-rtx-5080-24gb-gpu-over-gddr7-costs/",
+    "https://shattered.io/amd-vs-nvidia-gpu-leadership-chart-wang-retirement-huang-return-no-new-cards-dec-21/",
+    "https://www.tweaktown.com/news/115279/asus-confirms-next-generation-rog-graphics-cards-are-coming-at-ces-2027/index.html",
+    "https://pogwire.com/rumors/rtx-60/",
+    "https://www.thefpsreview.com/2026/12/15/asus-teases-next-generation-graphics-cards-to-be-shown-at-ces-2027-leaving-many-bewildered-as-to-what-products-will-be-on-display/",
+    "https://www.techpowerup.com/news-tags/SUPER"
+   ]
+  },
+  {
+   "probability_yes_percent": 4,
+   "rationale": "Resolution needs Nvidia itself to publicly announce an RTX 50-series desktop card with “SUPER” in the official name before Jan 7, 2027 (Las Vegas time). A 24 GB RTX 5080 without “SUPER” in the name does not count.\n\nCurrent state (as of Dec 22, 2026): no such announcement, and nothing I found points to one. Nvidia's own CES 2027 page lists a Fontainebleau showcase, GeForce RTX/GeForce NOW as generic featured solutions and no GeForce event or keynote. Jensen Huang is reported (The Information, Dec 16) to speak to invited guests on Jan 5 about open-source and physical AI, not gaming. The SUPER refresh has been repeatedly reported as shelved over 3 GB GDDR7 cost and supply; GPU street prices are far above MSRP. The fallback product, a 24 GB RTX 5080, was reported Nov 2 as lacking partner design kits (due October) and reported Nov 11 by Board Channels as having its January 2027 launch cancelled. Reports consistently call it “RTX 5080 24GB”, a replacement for the 16 GB model, not SUPER.\n\nBase rate: Nvidia did announce RTX 40 SUPER at CES 2024, but real CES GPU launches are normally preceded by dense late-December leaks (partner SKUs, retailer listings, embargo dates). I found none in December 2026. At CES 2026 Nvidia announced no new GPUs.\n\nThe other side: ASUS (Dec 14) teased “next-generation graphics cards” for a Jan 5, 7 PM PST stream, with a teaser board fans read as eight memory chips (8×3 GB = 24 GB). One leaker said “delayed” rather than cancelled, and Moore's Law Is Dead earlier claimed a CES paper launch. But outlets consider AMD or redesigned existing cards more likely, and even a surprise 24 GB 5080 would need the SUPER name. Rough split: ~10–12% Nvidia announces a 24 GB 5080 by Jan 6, ~35% of that carrying SUPER, plus ~1% for any other SUPER card, giving about 4–5%.\n\nWhat would change my mind: leaked partner SKUs or retailer listings with “SUPER”, an Nvidia GeForce broadcast being scheduled for Jan 5–6, or VideoCardz/Benchlife reporting an embargo date.\n\nI could not find any prediction market or bookmaker line on this question.",
+   "key_evidence": [
+    "Dec 22, 2026 (stored copy): Nvidia's CES 2027 page lists a Fontainebleau showcase, Jan 5–9, with no Nvidia keynote, no GeForce event and no mention of SUPER or new GeForce GPUs.",
+    "Dec 16–17, 2026: The Information (via FpsGen/Wccftech) reports Jensen Huang will speak to invited guests at noon Jan 5 on open-source AI and physical AI; FpsGen says no source points to new GeForce cards at CES.",
+    "Nov 11, 2026: Board Channels (via VideoCardz/TechPowerUp) reports Nvidia told partners to cancel the January 2027 launch of the 24 GB RTX 5080 over 3 GB GDDR7 cost and supply; TechPowerUp says there is no rumor of a SUPER refresh soon.",
+    "Nov 2, 2026: Benchlife (via Wccftech/HotHardware) reports partners had not received 24 GB RTX 5080 design kits due in October; reports name the card “RTX 5080 24GB”, not SUPER.",
+    "Dec 14, 2026: ASUS teases unnamed “next-generation graphics cards” for a Jan 5, 7 PM PST stream; TechPowerUp and TechSpot rate Nvidia cards as less likely than AMD or redesigned existing models.",
+    "Dec 16, 2026: fact-check pieces (vlsi.kr, shattered.io) confirm Nvidia had announced no RTX 50 SUPER card; Nvidia also announced no new GPUs at CES 2026."
+   ],
+   "sources": [
+    "https://www.club386.com/nvidia-rtx-50-super-ces-2027/",
+    "https://pcxbottleneck.com/blogs/ces-2027-cpu-gpu-announcements-preview",
+    "https://fpsgen.com/news/ces-2027-schedule-nvidia-amd-intel-keynote-times",
+    "https://www.techpowerup.com/354686/nvidia-geforce-rtx-5080-24-gb-reportedly-cancelled-16-gb-model-remains?cp=1",
+    "https://wccftech.com/nvidia-geforce-rtx-5080-24-gb-may-miss-january-2027-launch-as-board-partners-still-await-design-kits/",
+    "https://shattered.io/nvidia-rtx-50-ces-2027-leaker-clarifies-super-plan-2026/",
+    "https://www.analyticsinsight.net/latest-news/asus-rog-to-unveil-next-gen-gpus-at-ces-2027-what-to-expect",
+    "https://hothardware.com/news/nvidia-geforce-rtx-5080-24gb-replace-16gb-card-after-christmas",
+    "https://www.techpowerup.com/355806/asus-promises-next-generation-graphics-cards-for-ces-2027",
+    "https://www.tweaktown.com/news/115279/asus-confirms-next-generation-rog-graphics-cards-are-coming-at-ces-2027/index.html",
+    "https://www.igorslab.de/en/geforce-rtx-50-super-leak-ces-2027/",
+    "https://www.vlsi.kr/en/rtx-50-super-factcheck-en/",
+    "https://www.nvidia.com/en-au/events/ces/",
+    "https://wccftech.com/nvidia-ceo-jensen-attend-ces-2027-featured-guest-attends-trumps-mar-a-lago-dinner/",
+    "https://hothardware.com/news/nvidia-geforce-rtx-5080-24gb-launch-rumor-hits-roadblock",
+    "https://www.sagetweaks.com/blog/rtx-50-super-ces-2027-buying-guide",
+    "https://www.techspot.com/news/114954-asus-teases-next-generation-graphics-cards-ces-2027.html",
+    "https://www.pcgameshardware.de/Grafikkarten-Grafikkarte-97980/News/GPU-Rumors-RDNA-5-RTX-50-Super-Intel-Arc-Analysis-1545000/",
+    "https://en.gamegpu.com/news/zhelezo/rtx-50-super-otmenyaetsya-zhdem-seriyu-rtx-60",
+    "https://www.techpowerup.com/news-tags/SUPER"
+   ]
+  }
+ ]
+}
