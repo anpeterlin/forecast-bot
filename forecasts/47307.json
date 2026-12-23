@@ -1,0 +1,79 @@
+{
+ "question_id": 47307,
+ "type": "binary",
+ "created_at": "2026-12-23T06:53:16Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "probability_yes_percent": 4,
+   "rationale": "Resolution: Yes needs a Ninth Circuit opinion, memorandum or order disposing of X.AI LLC v. Bonta, No. 26-1591, on the docket by Jan 7, 2027 (a dismissal counts).\n\nCurrent state: the appeal (from the March 2026 denial of a preliminary injunction) was argued Nov 18, 2026 in Pasadena before Judges Rawlinson, Smith and Forrest and taken under submission. I found no report of any disposition as of Dec 22-23: the Knight Institute case page lists argument as the last event, Law360's case page shows nothing new, and several news searches turned up only argument coverage. I could not read the docket itself (Justia fetch failed; Reuters and Law.com were blocked), so a very recent unreported filing is a small residual risk.\n\nBase rate: Ninth Circuit memorandum dispositions usually issue within days to about three weeks of argument; published opinions typically take 3-12 months, somewhat faster for preliminary-injunction appeals. Thirty-five days have passed without a memo, which points to a published opinion in a high-profile, novel First Amendment/takings case with many amici. The chance a published opinion lands between day 35 and day 50 after argument, across the Christmas/New Year period, is low, roughly 2-4%. Add about 1% for a late memo (the panel looked skeptical of xAI and cited recent circuit precedent upholding disclosure laws, so a short affirmance is conceivable) and under 1% for voluntary dismissal, mootness or an already-filed decision I missed.\n\nOther side: preliminary-injunction appeals get priority, the panel seemed to lean toward affirming, and controlling precedent could allow a quick disposition. But if it were that easy, a memo would likely have issued already. No prediction market or analyst timing forecast found; CAIDP's page said only that an opinion was 'expected later this year', which is a loose statement, not a schedule.\n\nWhat would change my mind: a docket entry or news report of a filed disposition, or a motion to dismiss the appeal.",
+   "key_evidence": [
+    "Nov 18, 2026: oral argument held in Pasadena before Judges Rawlinson, Smith and Forrest; no ruling from the bench (PYMNTS/Reuters summary, Reclaim the Net citing MLex).",
+    "Nov 19-20, 2026: coverage describes panel as skeptical of xAI but also pressing California on breadth; judges cited recent Ninth Circuit rulings upholding disclosure laws.",
+    "Knight Institute case page (read Dec 23, 2026): last listed event is Nov 18 oral argument; case marked ongoing, no decision.",
+    "Law360 case page and multiple news searches (Dec 23, 2026): no report of a Ninth Circuit disposition or dismissal.",
+    "Appeal is from the March 2026 denial of a preliminary injunction by Judge Bernal; briefing ran May-Sept 2026, so the court has not treated it as an emergency.",
+    "Only about 15 days remain, spanning the holidays; Ninth Circuit published opinions typically take 3+ months after argument, and memos usually issue within about 3 weeks."
+   ],
+   "sources": [
+    "https://www.pymnts.com/cpi-posts/musks-xai-faces-skeptical-us-judges-over-california-ai-disclosure-law/",
+    "https://dailyjournal.com/article/396372-9th-circuit-questions-challenge-to-california-s-ai-transparency-law",
+    "https://knightcolumbia.org/cases/xai-v-bonta",
+    "https://reclaimthenet.org/ninth-circuit-weighs-xai-challenge-to-california-ai-disclosure-law",
+    "https://www.caidp.org/cases/training-data-transparency/",
+    "https://www.law360.com/cases/69530ff7824eaccbd143bc62/articles",
+    "https://thelegalwire.ai/ninth-circuit-panel-questions-xai-challenge-to-california-ai-disclosure-law/",
+    "https://www.cryptopolitan.com/us-court-questions-xai-ai-law-challenge/",
+    "https://en.wikipedia.org/wiki/California_Assembly_Bill_2013_(2024)"
+   ]
+  },
+  {
+   "probability_yes_percent": 6,
+   "rationale": "Resolution: Yes only if the Ninth Circuit docket in X.AI LLC v. Bonta, No. 26-1591, shows an opinion, memorandum or order disposing of the appeal (dismissal counts) filed by Jan 7, 2027.\n\nCurrent state: the appeal (from the March 2026 denial of a preliminary injunction against AB 2013) was argued Nov 18, 2026 in Pasadena before Judges Rawlinson, Smith and Forrest. Trackers updated Dec 22, 2026 still list it as pending, and multiple searches found no report of a ruling, dismissal, settlement or mootness development. I could not read the docket itself (Justia and CourtListener fetches failed; Reuters was blocked), so 'no decision yet' rests on secondary trackers and the absence of news.\n\nBase rate: 35 days have passed since argument with no disposition. Ninth Circuit memorandum dispositions usually come within a few weeks of argument, so the silence plus the novelty of the issue (first appellate test of an AI training-data disclosure law, heavy amicus interest) points to a published opinion, possibly with a separate writing since questioning cut both ways (Rawlinson pressed xAI, Forrest pressed California). Published Ninth Circuit opinions typically take 2-6+ months after argument. Comparable California tech/First Amendment PI appeals: NetChoice v. Bonta 2024 (30 days), X Corp v. Bonta 2024 (49 days), NetChoice v. Bonta SB 976 (about 5 months). Fast outcomes exist but are the minority. I estimate roughly a 10% chance of a decision in the day-35-to-50 window in a normal period, discounted for the Christmas/New Year fortnight, with about 15 days left.\n\nOther routes to Yes (voluntary dismissal, mootness order) show no sign.\n\nWhat would change my mind: a docket entry or news report of a filed disposition, or evidence the panel signalled an expedited ruling. I found neither.",
+   "key_evidence": [
+    "Nov 18, 2026: oral argument held in Pasadena before Judges Rawlinson, Smith and Forrest (46 minutes); no ruling from the bench.",
+    "Nov 19-20, 2026: press reports describe a panel skeptical of xAI, but with Forrest pressing California on the scope of disclosure, suggesting a reasoned published opinion and a possible separate writing.",
+    "Dec 22, 2026: ailawsuittracker.com (updated that day) still lists appeal No. 26-1591 as pending; no news of any decision found in searches on Dec 23.",
+    "35 days post-argument with no memorandum disposition; Ninth Circuit published opinions commonly take 2-6+ months after argument.",
+    "Comparables: NetChoice v. Bonta (argued Jul 17, 2024, decided Aug 16, 2024); X Corp v. Bonta (argued Jul 17, 2024, decided Sep 4, 2024); NetChoice v. Bonta SB 976 (argued Apr 2025, decided Sep 9, 2025).",
+    "About 15 days remain to the Jan 7, 2027 deadline, spanning the Christmas and New Year holidays; no sign of dismissal, settlement or mootness."
+   ],
+   "sources": [
+    "https://www.caidp.org/cases/training-data-transparency/",
+    "https://dailyjournal.com/article/396372-9th-circuit-questions-challenge-to-california-s-ai-transparency-law",
+    "https://reclaimthenet.org/ninth-circuit-weighs-xai-challenge-to-california-ai-disclosure-law",
+    "https://knightcolumbia.org/cases/xai-v-bonta",
+    "https://fourweekmba.com/ai-xai-takes-ai-training-data-law-to-9th-circuit-day-321/",
+    "https://www.pymnts.com/cpi-posts/musks-xai-faces-skeptical-us-judges-over-california-ai-disclosure-law/",
+    "https://ailawsuittracker.com/state-ai-enforcement/",
+    "https://aichallengewatch.com/cases/xai-v-california/",
+    "https://ailawsusa.com/protection/litig-xai-v-bonta-ab2013/",
+    "https://www.tokenpost.com/news/regulation/61154",
+    "https://www.neoteo.com/en/ninth-circuit-heard-xais-challenge-to-california-ai-disclosure-law",
+    "https://www.law360.com/cases/69530ff7824eaccbd143bc62/articles"
+   ]
+  },
+  {
+   "probability_yes_percent": 5,
+   "rationale": "Resolution: Yes only if the Ninth Circuit docket in X.AI LLC v. Bonta, No. 26-1591, shows an opinion, memorandum or dispositive order (dismissal counts) filed by Jan 7, 2027.\n\nCurrent state: the appeal from the March 4, 2026 denial of a preliminary injunction was argued Nov 18, 2026 in Pasadena before Judges Rawlinson, Smith and Forrest. No ruling came from the bench. Case trackers (Knight Institute, CAIDP) and several extended news searches on Dec 23 show no decision, dismissal or settlement. I could not read the docket itself (Justia fetch failed, CourtListener blocked), so a ruling filed in the last few days that has not yet reached the press is a small residual risk.\n\nBase rate: the window closes 50 days after argument, and 35 have already passed. Ninth Circuit published opinions typically take roughly 3 to 12 months after submission. Preliminary-injunction appeals get priority and are sometimes fast: from memory, not checked this session, NetChoice v. Bonta (AB 2273) took about 1 month and X Corp v. Bonta about 7 weeks, while NetChoice v. Bonta (SB 976) took about 5 months. This is a novel First Amendment and trade-secret challenge to an AI law, with amicus participation and a panel that pressed both sides, which points to a published and possibly divided opinion rather than a quick memorandum. A memorandum would likely have issued already. The remaining 15 days span Christmas and New Year, when output slows. I put the hazard for this window at about 4%, plus about 1% for an unseen recent filing or a voluntary dismissal.\n\nOther forecasts: I found no market or analyst timing projection. CAIDP's page says an opinion is \"expected later this year\", which is undated boilerplate and I gave it little weight.\n\nWhat would change my mind: a docket entry showing an opinion or dismissal, or news of xAI withdrawing the appeal.",
+   "key_evidence": [
+    "Nov 18, 2026: oral argument held in Pasadena before Judges Rawlinson, Smith and Forrest; no ruling from the bench (Reuters via PYMNTS, Daily Journal, Reclaim the Net).",
+    "Nov 19-20, 2026: reports say the panel was skeptical of xAI but also pressed California on the law's breadth, suggesting a reasoned published opinion rather than a quick summary disposition.",
+    "Dec 23, 2026: Knight Institute and CAIDP case pages list oral argument as the latest event; no decision is reported in any news search.",
+    "Timeline: PI denied Mar 4, 2026; appeal filed Mar 17, 2026; briefing completed Sep 4, 2026. The appeal has moved at a normal pace, with no sign of emergency handling.",
+    "Only 15 days remain, spanning the Christmas and New Year holidays; the deadline falls 50 days after argument, against a typical 3+ months for published Ninth Circuit opinions.",
+    "No sign of settlement, voluntary dismissal or mootness that would produce a dispositive order."
+   ],
+   "sources": [
+    "https://dailyjournal.com/article/396372-9th-circuit-questions-challenge-to-california-s-ai-transparency-law",
+    "https://www.pymnts.com/cpi-posts/musks-xai-faces-skeptical-us-judges-over-california-ai-disclosure-law/",
+    "https://knightcolumbia.org/cases/xai-v-bonta",
+    "https://knightcolumbia.org/litigation/xai-v-bonta",
+    "https://www.caidp.org/cases/training-data-transparency/",
+    "https://reclaimthenet.org/ninth-circuit-weighs-xai-challenge-to-california-ai-disclosure-law",
+    "https://www.neoteo.com/en/ninth-circuit-heard-xais-challenge-to-california-ai-disclosure-law",
+    "https://www.law360.com/cases/69530ff7824eaccbd143bc62/articles"
+   ]
+  }
+ ]
+}
