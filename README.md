@@ -74,6 +74,7 @@ Variables (same page → Variables tab), all optional:
 | `FB_REFRESH_HOURS` | `24` | Age at which a Market Pulse forecast is refreshed |
 | `FB_REFRESH_LIMIT` | `10` in the workflow | Most Market Pulse questions to take on at once (`0` = all) |
 | `FB_REFRESH_TOURNAMENT_ID` | (auto) | Force the refreshed tournament ids, comma-separated |
+| `FB_EXTRA_TOURNAMENT_ID` | (none) | Other tournaments to forecast on once, ids or slugs, comma-separated |
 | `AIB_TOURNAMENT_ID` | (auto) | Force specific tournament ids, comma-separated |
 
 ## Run and test
