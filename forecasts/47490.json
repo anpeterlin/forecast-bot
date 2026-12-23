@@ -1,0 +1,114 @@
+{
+ "question_id": 47490,
+ "type": "binary",
+ "created_at": "2026-12-23T15:59:54Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "probability_yes_percent": 88,
+   "rationale": "Resolution needs the SPA, in session, to elect a Standing Committee chairman on a day from Dec 24, 2026 to Jan 7, 2027 Pyongyang time. This is almost purely a timing question.\n\nThe election itself is close to certain once the session meets. The 3rd Plenary Meeting of the 9th Central Committee (Dec 18-21, reported Dec 22) approved a cadre nomination to be submitted to the SPA naming Ju Chang Il as Standing Committee chairman, and co-opted him to the Politburo Presidium. The post has been vacant since June, when Jo Yong-won returned to party work.\n\nTiming: the session was formally convoked for late December, and the plenum was held earlier than usual, consistent with Seoul's reading that the SPA follows immediately so the budget is approved before the new year. Any day from Dec 24 to Dec 31 counts, and the window runs a further week.\n\nRisks to Yes:\n- Already held on Dec 23 (about 3%): KCNA would only report it on the morning of Dec 24 KST, after my research cut-off. Dec 22 is effectively ruled out: Rodong Sinmun on Dec 23 carried no SPA or deputy-arrival news, a senior official was at a provincial ceremony on Dec 22, and a Dailian preview at 23:00 KST Dec 23 still treated the session as upcoming.\n- Slippage past Jan 7 (about 5%): no exact date had been announced as of Dec 23 KST. In January 2021 and March 2026 the exact date was published 4-5 days ahead. January sessions have historically fallen mid-to-late month, so a slip would probably miss the window. North Korea has almost never missed an announced SPA timing (a 2-day slip in April 2020).\n- No election at the session, or a title quirk (about 2-3%): he might be elected as \"SPA chairman\" with the Standing Committee role attached, which should still count.\n\nI could not open the question's KCNA mirror (koreanewsservice.com) or Yonhap (en.yna.co.kr) links; both fetches were blocked. I found no market or other forecast for this event.\n\nWhat would change my mind: a KCNA report on Dec 24 of a Dec 23 session (then No), or no date announcement by about Dec 28.",
+   "key_evidence": [
+    "Dec 22, 2026 (KCNA/Rodong via Newspim, SPN, Korea Times): the Dec 18-21 party plenum approved a cadre nomination to be submitted to the SPA naming Ju Chang Il as SPA Standing Committee chairman; the appointment is to be finalised at the SPA session later this month.",
+    "Nov 30, 2026 (KCNA via Asia Economy, Sand Times): the SPA Standing Committee convoked the 2nd Session of the 15th SPA for late December 2026 in Pyongyang with no exact date; the chairman post has been vacant since June.",
+    "Dec 8, 2026 (Herald): the Unification Ministry expected the SPA in the final week of December, right after the plenum, for budget deliberation.",
+    "Dec 23, 2026: the Rodong Sinmun digest showed no SPA session or deputy-arrival news and a senior official at a Dec 22 ceremony in South Hamgyong; a Dailian preview at 23:00 KST still described the session as upcoming.",
+    "Precedent: the session announced for late January 2021 was moved up to Jan 17 with about 4 days' notice; the March 22, 2026 session was announced 5 days ahead; the only notable slip was April 2020 (2 days).",
+    "March 2026: KCNA reported the SPA session day by day, and the elections (Jo Yong-won) came on day one, so a session starting on or after Dec 24 puts the election inside the window."
+   ],
+   "sources": [
+    "https://www.newspim.com/news/view/20261222000053",
+    "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20261222/nk-leader-highlights-unspecified-decisive-measures-to-expand-nuclear-capability-at-key-party-meeting",
+    "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20261222/n-koreas-kim-vows-no-change-in-military-policy-more-nuclear-expansion-in-key-party-meeting",
+    "https://kr.headtopics.com/news/4851354620325121519842-90949635",
+    "https://www.spnews.co.kr/news/articleView.html?idxno=113750",
+    "https://spnews.co.kr/news/articleView.html?idxno=113779",
+    "https://www.sandtimes.co.kr/news/articleView.html?idxno=5322",
+    "https://biz.heraldcorp.com/article/10962563",
+    "https://www.dailian.co.kr/news/view/1731329/%E5%8C%97-%EC%B5%9C%EA%B3%A0%EC%9D%B8%EB%AF%BC%ED%9A%8C%EC%9D%98-%EC%8F%A0%EB%A6%B0-%EC%8B%9C%EC%84%A0%EB%8C%80%EB%82%A8-%EA%B0%95%EA%B2%BD-2026",
+    "https://dailian.co.kr/news/view/1730742/%EB%8C%80%EB%82%A8-%EA%B0%95%EA%B2%BD%ED%8C%8C-%EB%B0%95%EC%A0%95%EC%B2%9C%EB%A6%BC%EA%B4%91%EC%9D%BC-%EC%9E%AC%EB%B6%80%EC%83%81%ED%95%9C%EB%B0%98%EB%8F%84-2026",
+    "https://www.newspim.com/news/view/20261223000065",
+    "https://ajunews.com/view/20261222162401106",
+    "https://www.newstong.co.kr/view3.aspx?seq=14898441",
+    "https://www.goodnews1.com/news/articleView.html?idxno=467837",
+    "https://view.asiae.co.kr/article/2026113009093469300",
+    "https://supple.kr/news/cmx2mf1e5stfrkwp86tlkt8uz",
+    "https://www.voakorea.com/a/across-nkor-120126/8229980.html",
+    "https://www.newsis.com/view/NISX20260323_0003559380",
+    "https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=02145126632228224",
+    "https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01252966625735792",
+    "https://en.wikipedia.org/wiki/Chairman_of_the_Standing_Committee_of_the_Supreme_People%27s_Assembly",
+    "https://en.wikipedia.org/wiki/2026_in_North_Korea"
+   ]
+  },
+  {
+   "probability_yes_percent": 92,
+   "rationale": "Mechanics: Yes needs the SPA, in session, to elect a Standing Committee chairman on Dec 24 - Jan 7 Pyongyang time; election date controls, and an undated election in a multi-day session counts as the last day.\n\nDecisive evidence: the party plenum (Dec 18-21, KCNA Dec 22) decided to recommend Ju Chang Il to the SPA as candidate for Chairman of the SPA Standing Committee, a post vacant since June. The SPA Standing Committee's Nov 29 decision convenes the 2nd session of the 15th SPA at the \"end of December\" (\"12월말\"), no exact day. So the election is effectively scripted for this session, and KCNA is using the qualifying title. In March 2026 Jo Yong Won was elected both SPA chairman and Standing Committee chairman on day 1, reported the next day.\n\nCurrent state: as of Dec 23 afternoon KST I found no report that the session has opened, which rules out Dec 22. A Dec 23 opening cannot be ruled out, because KCNA would only report it on the morning of Dec 24 KST, after this forecast.\n\nPaths to No:\n- Session opened Dec 23 and the election is dated that day: about 4%. The plenum was announced for \"late December\" and began Dec 18, so Pyongyang does run early, but \"end of December\" and the absence of any date notice point to roughly Dec 24-30.\n- Session slips past Jan 7: about 2%. The plenum is done, the budget is meant to be approved before the new year, and announced SPA sessions are rarely postponed. The January sessions in the background were scheduled for January, not slipped.\n- Session held but no qualifying election, or reported only as SPA speaker: about 1.5%.\n\nWhat would change my mind: a KCNA report on Dec 24 showing a Dec 23 election (No), or silence through Dec 31 (sharply lower).\n\nNot found: any specific session date, deputy registration notice, or market for this event. Two pages could not be fetched: the koreanewsservice.com notice and the Yonhap English article from the question; their content was confirmed through other outlets.",
+   "key_evidence": [
+    "Dec 22, 2026 (KCNA via Newspim, Korea Times, Korea Herald): the Dec 18-21 party plenum decided to recommend Ju Chang Il to the SPA as candidate for Chairman of the SPA Standing Committee; outlets say it will be finalized at the SPA session later this month.",
+    "Nov 29-30, 2026 (Choson Sinbo quoting KCNA): the 2nd session of the 15th SPA is convened in Pyongyang at \"2026년 12월말\" (end of December), with no specific day or deputy registration date.",
+    "Dec 8, 2026 (Herald): the Unification Ministry expected the plenum around the week of Dec 20 and the SPA in the final week of December, reading it as plan-then-immediately-legislate; it called this a projection.",
+    "Dec 23, 2026 (Segye at 14:19 KST, Korea Herald copy retrieved 11:58 UTC, multiple searches): no report that the SPA session has opened, so a Dec 22 session is ruled out; a Dec 23 session would only be reported on Dec 24.",
+    "Mar 22-23, 2026 (Newsis, SPN): Jo Yong Won was elected SPA chairman and Standing Committee chairman on day 1 of the 1st session, reported by KCNA the next day; he left the post in June 2026.",
+    "Nov 28, 2026 (Tongil News, Ajunews): the plenum was announced for \"12월 하순\" (late December) and actually began Dec 18, showing announced windows can start a few days early."
+   ],
+   "sources": [
+    "https://www.sandtimes.co.kr/news/articleView.html?idxno=5322",
+    "https://en.wikipedia.org/wiki/Chairman_of_the_Standing_Committee_of_the_Supreme_People%27s_Assembly",
+    "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20261222/nk-leader-highlights-unspecified-decisive-measures-to-expand-nuclear-capability-at-key-party-meeting",
+    "https://en.nocutnews.co.kr/news/6625821",
+    "https://www.newstong.co.kr/view3.aspx?seq=14897937",
+    "https://kr.headtopics.com/news/4851354620325121519842-90949635",
+    "https://kr.headtopics.com/news/4851354620443241409060-90943365",
+    "https://www.newspim.com/news/view/20261222000053",
+    "https://ajunews.com/view/20261222162401106",
+    "https://dprknotes.home.blog/2026/11/30/decision-no-52-of-the-spa-standing-committee-2026-11-29/",
+    "https://mbiz.heraldcorp.com/article/10962563",
+    "https://www.koreaherald.com/article/10976744",
+    "https://chosonsinbo.com/2026/11/30-408/",
+    "https://supple.kr/news/cmx2mf1e5stfrkwp86tlkt8uz",
+    "https://www.jnilbo.com/news/articleView.html?idxno=90000087904",
+    "https://en.sedaily.com/politics/2026/12/22/kim-jong-un-vows-additional-steps-to-strengthen-nuclear",
+    "https://en.wikipedia.org/wiki/15th_Supreme_People%27s_Assembly",
+    "https://www.segye.com/newsView/20261223511188",
+    "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20261219/n-korean-leader-presides-over-key-party-meeting-to-set-2027-policy-direction-state-media",
+    "https://www.newsis.com/view/NISX20260323_0003559380",
+    "https://www.spnews.co.kr/news/articleView.html?idxno=105636",
+    "https://www.spnews.co.kr/news/articleView.html?idxno=113043"
+   ]
+  },
+  {
+   "probability_yes_percent": 80,
+   "rationale": "Resolution: Yes only if the SPA, in session, elects a Standing Committee chairman on Dec 24, 2026 - Jan 7, 2027 Pyongyang time; the election date controls, and an unspecified day in a multi-day session counts as the last day.\n\nDecisive evidence: the party plenum (Dec 18-21, reported by KCNA Dec 22) formally decided to propose Ju Chang-il to the SPA as candidate for Standing Committee chairman, a post vacant since Jo Yong-won was recalled in June. The SPA session was officially announced for \"late December\" (12월 하순). So if a session falls in the window, the election is near-certain (~98%). The outcome is essentially a timing question.\n\nTiming risks:\n1. Too early (~14%). It was about 00:45 on Dec 24 in Pyongyang when I forecast, and KCNA reports sessions the next morning. A Dec 23 session, or a two-day Dec 22-23 session with a combined report, would not be visible yet. No session had been reported as of the afternoon of Dec 23 KST, which rules out a one-day Dec 22 session. Back-to-back party-meeting/SPA precedents had short gaps (1 day in 2013, 2019, 2020; 5 days in Jan 2021), and North Korea's \"late\" labels run early (this plenum was announced for late December and began Dec 18; \"late January\" 2021 became Jan 17). A session starting Dec 23 would still resolve Yes if it runs two days and the election falls on, or is attributed to, Dec 24.\n2. Too late or not held (~4%). Slippage past Jan 7 would contradict an official notice; the past delay I know of was two days (April 2020).\n3. Session in window but no election (~1.5%).\n\nSupporting Yes: South Korea's Unification Ministry projected the final week of December, and Dec 27 is Constitution Day, which Kim marked with a ceremony in 2025.\n\nWhat would change my mind: a KCNA report on the morning of Dec 24 KST of a session held Dec 22-23 or Dec 23 would push this toward No; a report of anything else would push it to about 90%.\n\nNot found: any exact session date, or the Dec 23-24 KCNA output. Could not read: the Yonhap English pages and the koreanewsservice.com notice (fetch permission not granted), nate.com (robots), kcna.kp (unreachable).",
+   "key_evidence": [
+    "Dec 22, 2026 (KCNA via Yonhap/Korea Times): the plenum of Dec 18-21 named Ju Chang-il as SPA Standing Committee chairman, to be finalized at an SPA session \"set for later this month\"; the post had been vacant since June.",
+    "Dec 22, 2026 (Newspim, Aju, Yonhap Korean): the plenum decided to submit Ju as a candidate to the SPA, along with cabinet nominations, so an SPA vote is the planned next step.",
+    "Nov 29-30, 2026: the SPA Standing Committee announced the 2nd Session of the 15th SPA for \"late December 2026\" in Pyongyang, with no exact date.",
+    "Dec 23, 2026 (SPN page captured 16:42 KST; Storm/Yonhap): no SPA session had been reported; coverage still treated it as upcoming with no date announced.",
+    "Dec 8, 2026 (Herald): the Unification Ministry projected the SPA for the final week of December, calling it \"simply a projection\".",
+    "Precedent: SPA sessions paired with party meetings followed within 1-5 days (2013, 2019, 2020, 2021), and most recent two-day sessions were reported by KCNA in one combined report after closing, so a Dec 22-23 or Dec 23 session cannot yet be ruled out."
+   ],
+   "sources": [
+    "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20261222/n-koreas-kim-vows-no-change-in-military-policy-more-nuclear-expansion-in-key-party-meeting",
+    "https://www.koreatimes.co.kr/foreignaffairs/northkorea/20261130/n-korea-to-convene-parliamentary-session-in-late-december-to-discuss-budget-laws",
+    "https://www.newspim.com/news/view/20261222000053",
+    "https://www.newstong.co.kr/view3.aspx?seq=14900397",
+    "https://mbiz.heraldcorp.com/article/10962563",
+    "https://www.koreancenter.or.kr/news/articleView.html?idxno=1457540",
+    "https://world.storm.mg/articles/1193626",
+    "https://supple.kr/news/cmxy9zuka179411etunvo95hm",
+    "https://supple.kr/news/cmx2mf1e5stfrkwp86tlkt8uz",
+    "https://ajunews.com/view/20261222093714062",
+    "https://ajunews.com/view/20261222162401106",
+    "https://news.sbs.co.kr/news/endPage.do?news_id=N1008905387",
+    "https://www.khan.co.kr/article/202612201001001/",
+    "https://www.spnews.co.kr/news/articleView.html?idxno=113043",
+    "https://spnews.co.kr/news/articleView.html?idxno=113779",
+    "https://cdn.spnews.co.kr/rss/gn_rss_S1N16.xml?_fcb=1795376045",
+    "https://www.jnilbo.com/news/articleView.html?idxno=90000087904",
+    "https://www.sidae.com/article/2026122207314066911",
+    "https://en.wikipedia.org/wiki/Jo_Yong-won",
+    "https://edaily.co.kr/News/Read?mediaCodeNo=257&newsId=01252966625735792"
+   ]
+  }
+ ]
+}
