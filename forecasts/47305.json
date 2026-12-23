@@ -1,0 +1,90 @@
+{
+ "question_id": 47305,
+ "type": "binary",
+ "created_at": "2026-12-23T00:59:51Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "probability_yes_percent": 91,
+   "rationale": "Resolution mechanics: Yes needs Anthropic to make a successor to Claude Opus 5.5 or Fable 5.2 generally available on Claude.ai or its API, after the question opened and before Jan 7, 2027 PT.\n\nCurrent state: the event appears to have already happened. Anthropic launched Claude Opus 5.6 (and Sonnet 5.6) on Dec 21, 2026. Its own announcement says both are available that day on all platforms: API model ID claude-opus-5-6, all paid Claude plans, AWS, Google Cloud and Microsoft Foundry. The Platform release notes carry a Dec 21 launch entry. VentureBeat (11:55am PT, Dec 21), SiliconANGLE and 9to5Mac headlines corroborate. Anthropic says it had \"held back the general release of Opus 5.6\" to strengthen safeguards and then released it. This is not a preview or waitlist; safeguards reroute a small share of bio, cyber, cryptography and pretraining requests to older models.\n\nBase rate versus evidence: before the release, a Yes looked unlikely. The pause was open-ended and a related Manifold market on a new Opus or Fable before Dec 21 stood at 2% on Dec 20. The primary-source release overrides that.\n\nWhy not 97% or higher: the question counts only events \"after this question opens\", and I could not find the open date. The background (\"rumors point to an Opus 5.6\") was clearly written before Dec 21, and nothing in it postdates about Dec 1, so it most likely opened in early December (I put this at about 80%). If it instead opened on Dec 22-23, after the release, a strict resolver could say No unless another successor ships by Jan 6. That is unlikely: \"Fable Next\" was spotted in testing on Dec 15, but the Fable cadence points to mid-January or later, and it is the holiday period (under 10%). Annulment or a lenient Yes are also possible in that branch. There is a small residual risk of a dispute over whether \"generally available\" is met given the safeguard routing.\n\nWhat would change my mind: confirmation that the question opened after Dec 21 (sharply lower), or confirmation that it opened before (about 98%).",
+   "key_evidence": [
+    "Nov 30, 2026: Amodei's essay \"We Must Pace the Frontier, Part 2\" said general release of new frontier models was paused until misuse classifiers improve, with no end date; pretraining of the next model was delayed from November to January.",
+    "Nov 25, 2026: TestingCatalog reported testers believed they were seeing outputs from a possible Opus 5.6, so the rumor in the question background predates the pause announcement.",
+    "Dec 20, 2026: a related Manifold market on a new Opus or Fable release before Dec 21 stood at 2%, so the release was a surprise.",
+    "Dec 21, 2026: Anthropic's announcement says Opus 5.6 and Sonnet 5.6 are available that day on all platforms; Opus 5.6 is on all paid Claude plans and the API (claude-opus-5-6) at $4/$20 per million tokens. Anthropic says it had held back Opus 5.6's general release until safeguards were strengthened.",
+    "Dec 21, 2026: Claude Platform release notes say \"We've launched Claude Opus 5.6\", available on the Claude API, Bedrock, Google Cloud and Microsoft Foundry. VentureBeat and SiliconANGLE corroborate the same day.",
+    "Dec 15-16, 2026: testers reported routing to an unreleased \"Fable Next\"; no date is announced, and the Fable cadence (84 and 69 days between releases) points to mid-January or later, so a second qualifying release before Jan 7 is unlikely."
+   ],
+   "sources": [
+    "https://letsdatascience.com/blog/pacing-isnt-halting-anthropic-next-model-waits-january",
+    "https://www.infoworld.com/article/4255107/anthropic-pauses-frontier-model-releases-seeks-ai-regulation-2.html",
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    "https://platform.claude.com/docs/en/release-notes/overview",
+    "https://siliconangle.com/2026/12/21/anthropic-ships-claude-opus-5-6-and-sonnet-5-6-amid-backlash-over-its-pretraining-block/",
+    "https://venturebeat.com/technology/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-at-flat-api-prices-debuts-claude-3d-builds-and-new-multi-agent-constitution",
+    "https://manifold.markets/PhilipDowdell/when-will-the-next-claude-fable-be-SNgA6pRzlC",
+    "https://fourweekmba.com/ai-testers-report-fable-next-routing-36-days-after-fable-5-2/",
+    "https://testingcatalog.com/testers-share-early-results-possible-claude-opus-5-6",
+    "https://www.beri.net/article/anthropic-pauses-new-frontier-model-releases-misuse-classifiers-next-model-pretraining-delayed-january-2027-14-day-rule-enterprise-claude-roadmap"
+   ]
+  },
+  {
+   "probability_yes_percent": 20,
+   "rationale": "Mechanics: Yes needs a successor to Opus 5.5 or Fable 5.2 made generally available on Claude.ai or the API after this question opens and before Jan 7 PT.\n\nCurrent state: Anthropic released Claude Opus 5.6 (with Sonnet 5.6) on Dec 21, 2026, on the API and all paid Claude plans. That is plainly a generally available successor to Opus 5.5, and a similar Manifold market has already resolved Yes on it.\n\nThe catch is the open date. This is a Metaculus bot-tournament question, and public bot READMEs say Fall 2026 FutureEval and MiniBench questions are open for exactly 3 hours. Being asked at 00:44 UTC on Dec 23, the question almost certainly opened on Dec 22-23 UTC, a day or more after the release. The stale background (\"rumors point to an Opus 5.6\") fits a question drafted before Dec 21 and launched after. I could not verify the open time directly: the Metaculus API fetch was blocked and searches did not surface the question page.\n\nIf it opened after the release, a literal reading excludes Opus 5.6, and Yes needs another successor by Jan 6. That is unlikely (about 4%):\n- Polymarket prices Fable 5.3+ at about 3% by Dec 31 and 51% by Jan 31.\n- Fable-tier gaps have been 84 and 69 days; Jan 6 would be 58 days after Fable 5.2.\n- A cadence tracker expects the next Mythos-class pair from mid-January and the next Opus in February-March.\n- The holidays fall in the window, and the Opus 5.6 launch page announces no new models.\n\nMy weights:\n- About 5% that the question actually opened before Dec 21 (a rerun or a different tournament structure), which gives Yes.\n- About 8-10% that the resolver credits Opus 5.6 anyway, given the question's evident intent.\n- About 4% for a new qualifying release under strict reading.\n- Annulment is plausible (roughly 30-40%) but unscored, so I condition on it not happening.\n\nNet is about 20%.\n\nWhat would change my mind: confirmation that the question opened before Dec 21 would put this near 99%. Credible Fable 5.3 or Mythos leak signals for early January would raise it; evidence that Metaculus applies pre-open exclusions strictly would lower it toward 8-10%.",
+   "key_evidence": [
+    "2026-12-21: Anthropic's launch page says Claude Opus 5.6 and Sonnet 5.6 are available that day on all platforms and all paid Claude plans (API ID claude-opus-5-6); the platform docs list Opus 5.6 as released December 21, 2026.",
+    "2026-11 (essay dated November 2026; Nov 30 per the question): Amodei wrote that Anthropic had paused general release of new frontier models until misuse classifiers improve; the Dec 21 launch page says Opus 5.6's general release was held back until safeguards met a higher bar, so the pause ended for Opus 5.6.",
+    "Public bot READMEs (retrieved 2026-10-04 and 2026-12-17) say Fall 2026 FutureEval and MiniBench questions are open for exactly 3 hours and bots forecast once at open, implying this question opened Dec 22-23 UTC, after the release.",
+    "The question's background still says \"rumors point to an Opus 5.6\", so it was drafted before Dec 21; the criteria count only events after the question opens.",
+    "Polymarket (fetched 2026-12-23 UTC, no snapshot timestamp): next Fable model (5.3+) about 3% by Dec 31, 51% by Jan 31, 85% by Feb 28. Fable-tier gaps were 84 and 69 days; Fable 5.2 shipped Nov 9.",
+    "A Manifold market on the same event (new Opus or Fable model generally available before Jan 6, 2027) is marked resolved Yes; a tracker updated 2026-12-22 expects the next Mythos-class pair from mid-January 2027 and the next Opus or Sonnet in mid-February to late March."
+   ],
+   "sources": [
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+    "https://9to5mac.com/2026/12/21/claude-opus-5-6-sonnet-5-6/",
+    "https://finance.yahoo.com/news/anthropic-launches-claude-sonnet-5-071350247.html",
+    "https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+    "https://www.nacionale.com/en/articles/is-claude-opus-5-6-out-anthropic-release-testing-claude-code",
+    "https://takeuforward.org/blogs/artificial-intelligence/claude-opus-5-6-release",
+    "https://manifold.markets/JimMcMillan/will-anthropics-frontierrelease-pau",
+    "https://aitoolsreview.co.uk/insights/next-claude-model",
+    "https://artificialwatch.com/next/claude",
+    "https://hidekazu-konishi.com/entry/anthropic_claude_model_release_timeline.html",
+    "https://polymarket.com/event/next-fable-model-5pt3-released-byptptpt",
+    "https://kalshi.com/markets/kxclaude/claude-model-release/kxclaude-fable53",
+    "https://github.com/Bowen1314/metaculus-bot",
+    "https://github.com/hugimuni-labs/forecast-bot",
+    "https://github.com/eewnah1/metaculus-forecasting/issues/5",
+    "https://fourweekmba.com/ai-opus-5-6-by-christmas-traders-say-52-the-rumor-checked/"
+   ]
+  },
+  {
+   "probability_yes_percent": 93,
+   "rationale": "Resolution mechanics: Yes requires Anthropic to make a successor to Opus 5.5 or Fable 5.2 generally available via Claude.ai or its API after the question opened and before Jan 7, 2027 PT.\n\nCurrent state: the event appears to have already happened. Anthropic's own announcement (Dec 21, 2026) says Claude Opus 5.6 and Sonnet 5.6 are available that day on all paid Claude plans and via the API (model ID claude-opus-5-6), plus AWS, Google Cloud and Microsoft Foundry. The platform docs list Opus 5.6 as 'Active (Latest)', released Dec 21, 2026. Anthropic explicitly calls this the 'general release' it had held back to strengthen safeguards, i.e. the Nov 30 pause ended for this model. 9to5Mac and Digital Trends confirm independently. Classifier routing of some biology, crypto and pretraining queries to older models and a 30-day retention requirement do not make it a preview. A near-identical Manifold market (new Opus/Fable generally available by Jan 5) is marked resolved YES.\n\nBase rate is moot; before the release, Kalshi (Dec 15 snapshot) priced an Opus 5.6 release before Jan 1 at about 64%.\n\nWhy not 99%: the criteria say 'after this question opens', and I could not find the question's open date. The background is stale ('rumors point to an Opus 5.6'), so it was written before Dec 21. If the question only opened on Dec 22-23, a strict resolver could exclude the Dec 21 release. A second qualifying release by Jan 6 is then unlikely: one roadmap tracker puts the next Fable-class model at roughly Jan 17 to Feb 1, and 'Fable Next' is only unconfirmed tester reports. I put about 15% on a post-release open, with a No likely but not certain in that case. The wording ('newly announced' pause, trackers expecting early-to-mid December, no mention of the Dec 10 or Dec 18 news) suggests it was written and opened in early December.\n\nWhat would change my mind: evidence the question opened after Dec 21, or Anthropic pulling or re-labelling Opus 5.6 as limited access.",
+   "key_evidence": [
+    "2026-11-30: Amodei's essay 'We Must Pace the Frontier, Part 2' says Anthropic paused general release of new frontier models until misuse classifiers improve, with no end date.",
+    "2026-12-21: Anthropic's announcement says Claude Opus 5.6 and Sonnet 5.6 are available that day on all paid Claude plans and the API (claude-opus-5-6), and that it had 'held back the general release of Opus 5.6 to strengthen some of these protections.'",
+    "2026-12-21: Anthropic platform docs list Claude Opus 5.6 as 'Active (Latest)', released December 21, 2026, on the Claude API, Bedrock, Google Cloud and Foundry.",
+    "2026-12-21: 9to5Mac and Digital Trends independently report both models available immediately across paid plans, with API pricing of $4/$20 per million tokens for Opus 5.6.",
+    "Manifold market 'Will Anthropic's frontier-release pause end before Jan 6, 2027? (new Opus or Fable model generally available)' is marked resolved YES (page undated).",
+    "Unknown: the question's open date. If it opened after Dec 21, the release might not count; a tracker updated 2026-12-22 puts the next Fable-class release at about Jan 17 to Feb 1, 2027."
+   ],
+   "sources": [
+    "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    "https://platform.claude.com/docs/en/models/opus-5-6/overview",
+    "https://9to5mac.com/2026/12/21/claude-opus-5-6-sonnet-5-6/",
+    "https://www.digitaltrends.com/computing/anthropic-claude-opus-5-6-sonnet-5-6-launch/",
+    "https://www.nacionale.com/en/articles/is-claude-opus-5-6-out-anthropic-release-testing-claude-code",
+    "https://takeuforward.org/blogs/artificial-intelligence/claude-opus-5-6-release",
+    "https://letsdatascience.com/blog/pacing-isnt-halting-anthropic-next-model-waits-january",
+    "https://www.beri.net/article/anthropic-pauses-new-frontier-model-releases-misuse-classifiers-next-model-pretraining-delayed-january-2027-14-day-rule-enterprise-claude-roadmap",
+    "https://aitoolsreview.co.uk/insights/next-claude-model",
+    "https://fourweekmba.com/ai-testers-report-fable-next-routing-36-days-after-fable-5-2/",
+    "https://manifold.markets/JimMcMillan/will-anthropics-frontierrelease-pau",
+    "https://manifold.markets/PhilipDowdell/when-will-the-next-claude-fable-be-SNgA6pRzlC",
+    "https://kalshi.com/markets/kxclaude/when-will-anthropic-release-opus-5-6/kxclaude-opus56"
+   ]
+  }
+ ]
+}
