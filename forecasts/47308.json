@@ -1,0 +1,194 @@
+{
+ "question_id": 47308,
+ "type": "multiple_choice",
+ "created_at": "2026-12-23T09:57:38Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "options": [
+    {
+     "option": "0",
+     "probability_percent": 11
+    },
+    {
+     "option": "1–2",
+     "probability_percent": 75
+    },
+    {
+     "option": "3–5",
+     "probability_percent": 11.5
+    },
+    {
+     "option": "6–10",
+     "probability_percent": 1.7
+    },
+    {
+     "option": "11 or more",
+     "probability_percent": 0.8
+    }
+   ],
+   "rationale": "Resolution: the Clerk's first-ballot roll call, counting Democrats who vote for someone other than Jeffries or answer Present; Not Voting is excluded; no vote before Jan 7 resolves 0. The vote is expected Jan 3 (possibly Jan 4), so the deadline risk is negligible.\n\nBase rate: Democratic floor defections were 15 in 2019, 5 in 2021, and 0 in 2023 and 2025. The 2019 defectors had made campaign pledges against Pelosi; I found no comparable pledged bloc of red-district moderates this time.\n\nCurrent state: of the 11 caucus no votes on Nov 18, the six Bloc members plus Haynes announced on Dec 15-16 that they will support Jeffries on Jan 3. That leaves two public holdouts. Gonzales-Torres texted voters \"My vote is NO\", did not sign the Bloc statement and did not respond to Axios; I put her at roughly 80% to defect. Leonard said \"Still in discussions with Jeffries. No commitments yet\" and has softened his tone; I put him near 50%. Three caucus no votes remain unidentified (speculation centres on Lee, Tlaib and Ramirez, none confirmed); all three voted for Jeffries on the floor in 2023 and 2025, so a public defection is unlikely but possible. Ojeda's spokesperson said he would have voted for Jeffries.\n\nMarket check: a Kalshi market with matching terms (other person or Present counts, Not Voting does not, about $960K volume) prices at least 1 at 88%, at least 2 at 52%, at least 3 at 13%, at least 4 at 4%, at least 5 at 2%. That implies 0 at about 12%, 1–2 at about 75%, 3–5 at about 11%. My own two-holdouts-plus-small-tail model gives nearly the same, so I stayed close to it.\n\nOther side: with 260 seats protest votes cost nothing, and a petition against Jeffries passed 1M signatures, so the tail above 3 is kept alive. Against that, leadership wants unanimity for a historic vote and could bring both holdouts in, which supports about 11% on 0.\n\nWhat would change my mind: Leonard committing either way, any incumbent progressive or red-district freshman announcing a protest vote, or Gonzales-Torres striking a deal.\n\nNot found: no statement from either holdout in the last two days. The Hill whip list, the Washington Times piece and one market page (frenzycap AL2) could not be read.",
+   "key_evidence": [
+    "Nov 18, 2026: Democratic caucus nominated Jeffries 251-11 by secret ballot, with 2 not voting; 8 no votes are identified (six Bloc members, Leonard, Gonzales-Torres) and 3 are not.",
+    "Dec 15-16, 2026: the seven Bloc members (Avila Chevalier, Hamawy, Haynes, Kiros, McKinney, Rabb, Valdez) said they \"will support Leader Jeffries for Speaker\" on Jan 3 (Axios, Times of Israel).",
+    "Dec 16, 2026: Leonard texted Axios \"Still in discussions with Jeffries. No commitments yet\"; his demands are a Citizens United amendment vote and an Israel aid vote.",
+    "Gonzales-Torres texted voters \"My vote is NO on Hakeem Jeffries\" (Current Affairs, Dec 8), did not sign the Bloc statement and did not respond to Axios on Dec 16.",
+    "Dec 23, 2026: Kalshi market with matching terms prices at least 1 at 88%, at least 2 at 52%, at least 3 at 13%, at least 4 at 4%, at least 5 at 2%; individual contracts put Gonzales-Torres at 10-18% and Leonard at 31-61% to vote for Jeffries (thin volume).",
+    "Reference class: Democratic first-ballot defections were 15 in 2019, 5 in 2021, 0 in 2023 and 0 in 2025; Ojeda's spokesperson said he would have backed Jeffries (Axios, Nov 19)."
+   ],
+   "sources": [
+    "https://www.axios.com/2026/12/17/house-democrats-left-dsa-bloc-jeffries-speaker",
+    "https://www.timesofisrael.com/far-left-us-democrats-retreat-in-jeffries-vote-without-securing-anti-israel-concessions/",
+    "https://time.com/article/2026/11/18/democrats-hakeem-jeffries-house-speaker-nomination-vote/",
+    "https://www.axios.com/2026/11/19/hakeem-jeffries-speaker-vote-left-progressives",
+    "https://www.axios.com/2026/11/19/democrats-hakeem-jeffries-speaker-count-challenge",
+    "https://www.axios.com/2026/11/18/house-democrats-speaker-vote-jeffries-pressley",
+    "https://axios.com/2026/11/11/house-democrats-jeffries-speaker-vote-freshmen",
+    "https://primarydemocrats.com/leadership.html",
+    "https://gigantum.net/article/news/politics/534e6a66ee5bd3",
+    "https://www.currentaffairs.org/news/the-democratic-leadership-revolt-was-mostly-theater",
+    "https://www.currentaffairs.org/news/you-do-not-have-to-vote-for-hakeem-jeffries",
+    "https://finance.biggo.com/news/3d51a12784678d2f",
+    "https://gokhshtein.com/news/2026-12-10-ohio-democrat-withholds-speaker-vote-without-policy-wins",
+    "https://enmnews.com/2026/12/16/jeffries-draws-rebels-back-leaves-them-boxed",
+    "https://tldrdailynews.com/news/nation/politics/progressive-democrats-abandon-opposition-to-jeffries-ahead-of-jan-3-speaker-vote-uwc7rksd5r",
+    "https://public.com/prediction-markets/how-many-democrats-won-t-back-jeffries-on-the-first-ballot-4ur7e4w",
+    "https://public.com/prediction-markets/which-democrats-will-vote-for-jeffries-on-the-first-floor-ballot-07s9g7t",
+    "https://www.frenzycap.com/predictions/kalshi/KXJEFFRIESDEFECT-27FEB01-AL7",
+    "https://www.frenzycap.com/predictions/kalshi/KXJEFFRIESDEFECT-27FEB01-AL1",
+    "https://www.frenzycap.com/predictions/kalshi/KXJEFFRIESDEFECT-27FEB01-AL3",
+    "https://www.frenzycap.com/predictions/kalshi/KXJEFFRIESDEFECT-27FEB01-AL4",
+    "https://www.frenzycap.com/predictions/kalshi/KXJEFFRIESDEFECT-27FEB01-AL5",
+    "https://manifold.markets/Fastcar99/how-many-democrats-wont-back-jeffri",
+    "https://kalshi.com/markets/kxjeffriesdefect/democrats-not-voting-for-jeffries-on-the-first-speaker-ballot/kxjeffriesdefect-27feb01",
+    "https://www.dailykos.com/stories/2026/12/22/800131488/community/a-look-ahead-at-the-blue-120th-congress/",
+    "https://www.commondreams.org/news/speaker-jeffries",
+    "https://tytnetwork.substack.com/p/freshman-democrat-who-voted-no-on",
+    "https://www.ohio.news/stories/ohio-democrat-demands-vote-on-israel-aid-before-backing-jeffries-for-house-speaker/",
+    "https://global1.news/progressive-lawmakers-end-opposition-to-jeffries-as-house-speaker"
+   ]
+  },
+  {
+   "options": [
+    {
+     "option": "0",
+     "probability_percent": 8
+    },
+    {
+     "option": "1–2",
+     "probability_percent": 76
+    },
+    {
+     "option": "3–5",
+     "probability_percent": 13
+    },
+    {
+     "option": "6–10",
+     "probability_percent": 2
+    },
+    {
+     "option": "11 or more",
+     "probability_percent": 1
+    }
+   ],
+   "rationale": "Resolution: count of Democrats the Clerk records as voting for someone other than Jeffries or \"Present\" on the first Speaker ballot (expected Jan 3, 2027); \"Not Voting\" is excluded, and no vote before Jan 7 resolves 0.\n\nBase rate: Democratic floor defections were 0 in Jan 2023 and Jan 2025, 5 in 2021 and 15 in 2019. The 2019 case was driven by campaign pledges against Pelosi; I found no comparable pledges against Jeffries.\n\nDecisive evidence: the protest has mostly collapsed. On Dec 15 the seven-member \"Bloc\" (six caucus no votes plus Haynes) pledged to back Jeffries on Jan 3. That leaves two named holdouts. Gonzales-Torres was still billed as \"NO ON JEFFRIES\" in an MS NOW segment posted Dec 20; I put her at about 85% to defect. Leonard texted Axios around Dec 16-17 \"Still in discussions with Jeffries. No commitments yet\"; I put him at about 50-55%. Three caucus no votes remain unidentified (Tlaib, Summer Lee and Broderick declined to say how they voted); people who hid a secret-ballot vote are unlikely to defect publicly, roughly 5-10% each. Ojeda's spokesperson said he would have voted for Jeffries. I found no moderate threatening a floor defection, though several red-district freshmen were non-committal in November. Punchbowl reports Jeffries is \"not actively\" seeking unanimity, so one or two protest votes are tolerated.\n\nA simple model (two named holdouts plus about 0.3 expected other defectors) gives roughly 0: 6%, 1-2: 80%, 3+: 14%. A Kalshi market with matching terms (via public.com, undated snapshot) shows at least 1 at about 88%, at least 3 at about 8-16%, at least 5 at about 2%. Member-level contracts price Gonzales-Torres at 10-18% and Leonard at 31-61% to vote for Jeffries. I shaded slightly toward the market on 0 because the two holdouts could cave together.\n\nWhat would change my mind: Leonard or Gonzales-Torres announcing support (raises 0), or Tlaib, Lee or red-district freshmen announcing a present vote (raises 3-5).\n\nNot found or unreadable: The Hill's whip list, the Washington Times piece on Leonard, the Drop Site post and one NOTUS/Washington Sun article could not be fetched. I found no Leonard news after Dec 17.",
+   "key_evidence": [
+    "Nov 18, 2026: Democratic caucus nominated Jeffries 251-11 by secret ballot; six Bloc members, Leonard and Gonzales-Torres identified themselves as no votes, three remain unidentified (Time, Axios).",
+    "Dec 15, 2026: Seven freshmen (Avila Chevalier, Hamawy, Haynes, Kiros, McKinney, Rabb, Valdez) jointly said \"we will support Leader Jeffries for Speaker on January 3rd\" (Punchbowl, Axios Dec 17).",
+    "Dec 16-17, 2026: Leonard texted Axios \"Still in discussions with Jeffries. No commitments yet\"; Gonzales-Torres did not respond to Axios.",
+    "Dec 20, 2026: MS NOW segment posted as \"NO ON JEFFRIES: Why this incoming Dem Rep won't back him for Speaker\" featuring Gonzales-Torres; the page text does not say how she will vote on the floor.",
+    "Dec 15, 2026 (Punchbowl): sources say Jeffries is \"not actively\" seeking a unanimous floor vote; Democrats hold about 260 seats, so he can lose roughly 40.",
+    "Kalshi via public.com (undated snapshot, likely mid/late Dec): at least 1 defector about 88%, at least 3 about 8-16%, at least 5 about 2%; Gonzales-Torres 10-18% and Leonard 31-61% to vote for Jeffries."
+   ],
+   "sources": [
+    "https://time.com/article/2026/11/18/democrats-hakeem-jeffries-house-speaker-nomination-vote/",
+    "https://news.bgov.com/bloomberg-government-news/seven-freshmen-democrats-vote-against-jeffries-leadership-bid",
+    "https://nakedcapitalism.com/2026/12/us-congressional-dems-already-disappointing-on-multiple-fronts-jeffries-schatz-war.html",
+    "https://axios.com/2026/12/17/house-democrats-left-dsa-bloc-jeffries-speaker",
+    "https://gokhshtein.com/news/2026-12-10-ohio-democrat-withholds-speaker-vote-without-policy-wins",
+    "https://newsweek.com/hakeem-jeffries-progressive-critics-back-down-despite-voter-disapproval-12827947",
+    "https://uniparty.substack.com/p/schumer-is-in-the-hot-seat-as-van",
+    "https://democraticwhiptracker.com/house/",
+    "https://www.washingtonsun.com/congress/democrats-hakeem-jeffries-speaker-options-holdouts",
+    "https://www.axios.com/2026/12/02/jeffries-schumer-house-senate-democrat-leadership",
+    "https://www.axios.com/2026/11/19/hakeem-jeffries-speaker-vote-left-progressives",
+    "https://primarydemocrats.com/leadership.html",
+    "https://www.dailywire.com/news/dsa-democrats-suffer-reality-check-on-their-first-big-vote",
+    "https://www.washingtonexaminer.com/news/4836319/can-democrats-overturn-citizens-united-new-congress/",
+    "https://manifold.markets/Fastcar99/how-many-democrats-wont-back-jeffri",
+    "https://public.com/prediction-markets/how-many-democrats-won-t-back-jeffries-on-the-first-ballot-4ur7e4w",
+    "https://public.com/prediction-markets/which-democrats-will-vote-for-jeffries-on-the-first-floor-ballot-07s9g7t",
+    "https://public.com/prediction-markets/how-many-votes-will-jeffries-get-on-the-first-speaker-ballot-x4ecjn7",
+    "https://kalshi.com/markets/kxjeffriesvotes",
+    "https://kalshi.com/markets/kxjeffriesvotes/how-many-votes-will-jeffries-get-on-the-first-speaker-ballot/kxjeffriesvotes-27feb01",
+    "https://kalshi.com/markets/kxjeffriesfirst",
+    "https://www.foxnews.com/politics/watch-jeffries-faces-uncertainty-from-incoming-democrats-house-speaker-vote-approaches",
+    "https://gigantum.net/article/news/politics/534e6a66ee5bd3",
+    "https://mainstream.whatfinger.com/2026/12/20/no-on-jeffries-why-this-incoming-dem-rep-wont-back-him-for-speaker/",
+    "https://www.yahoo.com/news/videos/no-jeffries-why-incoming-dem-185821766.html",
+    "https://tytnetwork.substack.com/p/freshman-democrat-who-voted-no-on",
+    "https://punchbowl.news/article/house/bloc-backs-speaker-jeffries/",
+    "https://www.axios.com/2026/11/19/democrats-hakeem-jeffries-speaker-count-challenge",
+    "https://www.axios.com/2026/11/11/house-democrats-jeffries-speaker-vote-freshmen",
+    "https://thetnholler.substack.com/p/new-interview-newly-elected-congresswoman"
+   ]
+  },
+  {
+   "options": [
+    {
+     "option": "0",
+     "probability_percent": 13
+    },
+    {
+     "option": "1–2",
+     "probability_percent": 72
+    },
+    {
+     "option": "3–5",
+     "probability_percent": 12
+    },
+    {
+     "option": "6–10",
+     "probability_percent": 2
+    },
+    {
+     "option": "11 or more",
+     "probability_percent": 1
+    }
+   ],
+   "rationale": "Resolution: House Clerk's first-ballot roll call on Jan 3, 2027, counting Democrats who vote for someone other than Jeffries or answer Present; Not Voting is excluded; no vote before Jan 7 resolves 0 (very unlikely).\n\nBase rate: Democratic floor defections were 15 in 2019 and 5 in 2021 (Pelosi, majority), and 0 in 2023 and 2025 (Jeffries, minority). With about 260 seats a defection costs nothing for the outcome, but leadership pressure has worked so far.\n\nDecisive evidence: the seven-member Bloc, which supplied most of the 11 caucus no votes, pledged on Dec 15 to back Jeffries on the floor. That leaves two public holdouts. Gonzales-Torres has not joined the reversal and told voters \"My vote is NO... I wasn't elected to fall in line\"; I put her at about 65-70% to defect. Leonard said on Dec 17 he is \"still in discussions... no commitments yet\", and his Israel-aid demand is unlikely to be met; I put him at about 55%. Three caucus no voters remain unidentified (Tlaib, Summer Lee and Broderick declined to say how they voted), and roughly 20 red-district freshmen were uncommitted in November; each is individually unlikely to defect in a public vote, but together they give the 3–5 bucket real weight.\n\nMarket check: Kalshi's matching market on Dec 23 (terms per a Manifold mirror: other candidate or Present) shows at least 1 at 88%, at least 2 at 52%, at least 3 at 13%, at least 4 at 4%, at least 5 at 2%. My independent estimate is close to this, so I blended the two.\n\nGaps: The Hill, CNN, Washington Post and Washington Times pages could not be fetched, and the Kalshi API was blocked, so prices come from an aggregator. The at-least-1 price jumped from about 58 to 89 on Dec 20-21 on large YES orders; I found no news explaining it.\n\nWhat would change my mind: Leonard or Gonzales-Torres committing to Jeffries would shift weight to 0; any red-district moderate or incumbent progressive announcing a Present or protest vote would shift weight to 3–5.",
+   "key_evidence": [
+    "Nov 18, 2026: Jeffries won the caucus nomination 251-11; eight opponents identified themselves (six Bloc members, Leonard, Gonzales-Torres), three remain unidentified, and Haynes missed the vote but said he would have voted no.",
+    "Dec 15, 2026: the seven Bloc members (Avila Chevalier, Hamawy, Haynes, Kiros, McKinney, Rabb, Valdez) jointly stated \"we will support Leader Jeffries for Speaker on January 3rd.\"",
+    "Dec 17, 2026 (Axios): Leonard texted \"Still in discussions with Jeffries. No commitments yet\"; Gonzales-Torres did not respond; no one has formally announced a floor vote against Jeffries.",
+    "Nov 24 to Dec 8, 2026: Gonzales-Torres called her caucus no \"the easiest vote\" and texted voters \"My vote is NO on Hakeem Jeffries... I wasn't elected to fall in line.\"",
+    "Dec 2, 2026 (Axios): Tlaib, Summer Lee and Rep.-elect Broderick declined to say how they voted in caucus; Khanna noted \"they'll have to take a position Jan. 3.\"",
+    "Dec 23, 2026: Kalshi prices via aggregator show at least 1 defector at 88%, at least 2 at 52%, at least 3 at 13%, at least 4 at 4%, at least 5 at 2%."
+   ],
+   "sources": [
+    "https://axios.com/2026/12/17/house-democrats-left-dsa-bloc-jeffries-speaker",
+    "https://time.com/article/2026/11/18/democrats-hakeem-jeffries-house-speaker-nomination-vote/",
+    "https://axios.com/2026/11/18/house-democrats-speaker-vote-jeffries-pressley",
+    "https://www.axios.com/2026/11/19/hakeem-jeffries-speaker-vote-left-progressives",
+    "https://www.axios.com/2026/12/02/jeffries-schumer-house-senate-democrat-leadership",
+    "https://axios.com/2026/11/11/house-democrats-jeffries-speaker-vote-freshmen",
+    "https://www.axios.com/2026/11/06/jeffries-speaker-democrats-house-calls-petition",
+    "https://www.denvergazette.com/2026/12/16/left-wing-bloc-of-freshman-democrats-backs-jeffries-speakership/",
+    "https://www.washingtonexaminer.com/news/house/4834540/left-wing-freshman-democrats-support-jeffries-speaker/",
+    "https://www.timesofisrael.com/far-left-us-democrats-retreat-in-jeffries-vote-without-securing-anti-israel-concessions/",
+    "https://www.currentaffairs.org/news/the-democratic-leadership-revolt-was-mostly-theater",
+    "https://tytnetwork.substack.com/p/freshman-democrat-who-voted-no-on",
+    "https://punchbowl.news/article/washington/jeffries-begins-to-wade-through-minefield/",
+    "https://www.ohio.news/stories/ohio-democrat-demands-vote-on-israel-aid-before-backing-jeffries-for-house-speaker/",
+    "https://primarydemocrats.com/leadership.html",
+    "https://democraticwhiptracker.com/house/",
+    "https://www.frenzycap.com/predictions/kalshi/KXJEFFRIESDEFECT-27FEB01-AL1",
+    "https://www.frenzycap.com/predictions/kalshi/KXJEFFRIESDEFECT-27FEB01-AL7",
+    "https://manifold.markets/Fastcar99/how-many-democrats-wont-back-jeffri",
+    "https://kalshi.com/markets/kxjeffriesdefect/democrats-not-voting-for-jeffries-on-the-first-speaker-ballot/kxjeffriesdefect-27feb01",
+    "https://www.newsweek.com/hakeem-jeffries-speaker-nomination-list-of-democrats-voting-against-12734468",
+    "https://tldrdailynews.com/news/nation/politics/progressive-democrats-abandon-opposition-to-jeffries-ahead-of-jan-3-speaker-vote-uwc7rksd5r"
+   ]
+  }
+ ]
+}
