@@ -1,39 +1,9 @@
 {
  "question_id": 47482,
  "type": "binary",
- "created_at": "2026-12-22T21:13:58Z",
- "written_by": "research session",
+ "created_at": "2026-12-24T23:44:57Z",
+ "written_by": "pipeline test",
  "passes": [
-  {
-   "probability_yes_percent": 3,
-   "rationale": "No candidate other than the Democratic or Republican nominee has carried a state since 1968, a run of 14 elections that includes Ross Perot's 19% of the national vote in 1992. There is talk of a populist third-party ticket for 2028 and no declared campaign with ballot access. A regionally concentrated candidate is the realistic route to a Yes, and none exists yet, so I stay close to the base rate with a small allowance for an unusually unsettled field.",
-   "key_evidence": [
-    "Last non-major-party state win: 1968.",
-    "1992: Perot took 18.9% nationally and won no state; his best state was about 30%.",
-    "2026 commentary discusses a possible third-party run on the right, without a declared candidate.",
-    "As of early 2026 Ballotpedia had identified no noteworthy 2028 campaign announcements."
-   ],
-   "sources": [
-    "https://monocle.com/affairs/the-2028-us-election-is-shaping-up-as-a-three-horse-race/",
-    "https://justthenews.com/politics-policy/wkdcould-carlson-mtg-third-party-make-it-big-or-doom-gop-2028",
-    "https://ballotpedia.org/Presidential candidates, 2028"
-   ]
-  },
-  {
-   "probability_yes_percent": 3,
-   "rationale": "No candidate other than the Democratic or Republican nominee has carried a state since 1968, a run of 14 elections that includes Ross Perot's 19% of the national vote in 1992. There is talk of a populist third-party ticket for 2028 and no declared campaign with ballot access. A regionally concentrated candidate is the realistic route to a Yes, and none exists yet, so I stay close to the base rate with a small allowance for an unusually unsettled field.",
-   "key_evidence": [
-    "Last non-major-party state win: 1968.",
-    "1992: Perot took 18.9% nationally and won no state; his best state was about 30%.",
-    "2026 commentary discusses a possible third-party run on the right, without a declared candidate.",
-    "As of early 2026 Ballotpedia had identified no noteworthy 2028 campaign announcements."
-   ],
-   "sources": [
-    "https://monocle.com/affairs/the-2028-us-election-is-shaping-up-as-a-three-horse-race/",
-    "https://justthenews.com/politics-policy/wkdcould-carlson-mtg-third-party-make-it-big-or-doom-gop-2028",
-    "https://ballotpedia.org/Presidential candidates, 2028"
-   ]
-  },
   {
    "probability_yes_percent": 3,
    "rationale": "No candidate other than the Democratic or Republican nominee has carried a state since 1968, a run of 14 elections that includes Ross Perot's 19% of the national vote in 1992. There is talk of a populist third-party ticket for 2028 and no declared campaign with ballot access. A regionally concentrated candidate is the realistic route to a Yes, and none exists yet, so I stay close to the base rate with a small allowance for an unusually unsettled field.",
