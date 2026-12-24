@@ -1,0 +1,116 @@
+{
+ "question_id": 47499,
+ "type": "binary",
+ "created_at": "2026-12-24T18:57:03Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "probability_yes_percent": 19,
+   "rationale": "Resolution needs a NEW Maariv/Lazar poll, first published on maariv.co.il between Dec 26 and Jan 6 (Israel time), with a current-lineup seat projection including Likud. The window holds one regular Maariv poll day, Friday Jan 1; a Dec 25 poll would not count.\n\nCurrent state: I found no Maariv/Lazar seat projection since the Oct 27 election. Maariv's weekly Lazar polls resumed on Dec 11 and Dec 18, and both omitted seats. The Dec 11 poll asked whether voters would change their vote and broke results down by recalled vote, which looks like a deliberate choice not to publish voting intention. Maariv's own post-election seat coverage has relied on other pollsters (a Dec 9 \"Segal\" poll) and on the Change bloc's internal polling (Dec 21). A plausible reason for caution is the pre-election miss: Lazar had Likud at 18 on Oct 16 and Likud won 27.\n\nBase rate: after the Nov 2022 election, Maariv's first seat poll (then Panels Politics) came on Dec 23, 2022, then Jan 26 and Feb 24, roughly monthly. The analogous Dec 24 to Jan 4 window had none. A weekly hazard of 15-25% over one Friday gives roughly 20%.\n\nFor Yes: nine weeks will have passed since the election, the minority government is fragile with ongoing right-wing protests, rivals (Kantar, DRI, Direct Polls, TrendZone) already publish seat polls showing Likud at 31-32, and a New Year poll is a natural restart point. If Maariv resumes seats on Dec 25, a Jan 1 repeat becomes more likely, though not certain given the 2023 monthly cadence.\n\nFor No: two consecutive seat-less weekly polls, reputational caution, and a single publication slot.\n\nNot found: any announcement of when seat polling resumes, any Dec 25 teaser, or whether Maariv polled at all in November. The aggregator israelielections.com/2026/polls/, the Wikipedia next-election polling page and one Maariv article (article-1402011) could not be opened, so the \"no post-election Lazar seat poll\" finding rests on searches and the Maariv articles themselves.\n\nWhat would change my mind: a Dec 25 Maariv poll with seats would lift this to about 55-60%; a third seat-less poll would lower it to about 15%.",
+   "key_evidence": [
+    "Dec 11, 2026: Maariv/Lazar poll (fieldwork Dec 9-10, n=502) on the Eisenkot government had no seat projection; it asked whether voters would change their vote instead.",
+    "Dec 18, 2026: Maariv/Lazar poll (fieldwork Dec 16-17, n=500) on protests and a state inquiry had no seat projection; the word for seats does not appear in the Maariv article.",
+    "Dec 9 and Dec 21, 2026: Maariv's seat coverage cited a non-Lazar \"Segal\" poll (Netanyahu bloc 57) and the Change bloc's internal polling, not its own numbers.",
+    "Oct 27, 2026 election: Likud won 27 seats (20.5%); Maariv/Lazar's Oct 16 poll had Likud at 18 and the four-poll average on Oct 25 was 19.75.",
+    "After the Nov 1, 2022 election, Maariv seat polls appeared on Dec 23, 2022, Jan 26 and Feb 24, 2023 (about monthly), with none between Dec 24 and Jan 4.",
+    "Dec 24, 2026 (about 20:20 Israel time): Maariv's politics page showed no poll or seat-projection headline, and searches found no teaser for a Dec 25 seat poll."
+   ],
+   "sources": [
+    "https://www.jpost.com/israel-news/politics-and-diplomacy/article-917854",
+    "https://www.yahoo.com/news/politics/articles/israelis-divided-over-eisenkots-incoming-091332384.html",
+    "https://www.yahoo.com/news/politics/articles/anti-government-protests-may-backfiring-001836901.html",
+    "https://www.jpost.com/israel-news/article-918936",
+    "https://www.maariv.co.il/news/politics/article-1399915",
+    "https://www.maariv.co.il/news/politics/article-1400964",
+    "https://www.maariv.co.il/news/politics/article-1396982",
+    "https://www.maariv.co.il/news/politics/article-1397532",
+    "https://www.maariv.co.il/news/opinions/article-1399941",
+    "https://www.maariv.co.il/news/politics",
+    "https://www.maariv.co.il/news/elections-2026/article-1377736",
+    "https://www.maariv.co.il/news/elections-2026/article-1380692",
+    "https://www.walla.co.il/news/politics/383966590",
+    "https://www.kikar.co.il/political-news/maariv-poll-eisenkot-government-support",
+    "https://rotter.net/forum/scoops1/976648.shtml",
+    "https://politpro.eu/en/israel",
+    "https://politpro.eu/en/israel/election/parliament/2026-10-27",
+    "https://en.wikipedia.org/wiki/2022%E2%80%932023_opinion_polling_for_the_2026_Israeli_legislative_election",
+    "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2022_Israeli_legislative_election",
+    "https://en.wikipedia.org/wiki/2026_Israeli_legislative_election",
+    "https://www.wikiwand.com/en/articles/Opinion_polling_for_the_next_Israeli_legislative_election"
+   ]
+  },
+  {
+   "probability_yes_percent": 29,
+   "rationale": "Resolution needs a NEW Maariv/Lazar poll first published on maariv.co.il between Dec 26, 2026 and Jan 6, 2027 (Israel time) with a seat projection including Likud. The window holds one regular Friday slot (Jan 1); a Dec 25 poll would not count.\n\nCurrent state: Maariv/Lazar has not published any seat projection since the Oct 27 election. Aggregators (skarim.org, thestateofisrael.com) show the last Maariv/Lazar seat poll as Oct 23, 2026 (Likud 19), while skarim does list post-election polls from others (i24 Nov 3, Kantar Dec 9). Lazar's weekly Friday polls for Maariv resumed on Dec 11 and Dec 18, both issue-only (government approval, protests, road blockades, Oct 7 inquiry), 500 respondents, no seats. Maariv's Dec 9 seat article reported another pollster's numbers, not its own. The Dec 25 poll was not yet published when I checked (Thursday evening Israel time); the Maariv politics page showed no poll headline.\n\nReference class: after the Nov 1, 2022 election Maariv published seat polls only about monthly (fieldwork Dec 23, Jan 26, Feb 24) before going weekly in March 2023, while running issue polls in between. After the 2021 election there was no Maariv seat poll for months. That gives roughly 20-25% per Friday. The 2022-23 analogue put the first post-swearing-in seat poll about four weeks after the government formed, which here would be around Jan 8, just outside the window.\n\nAdjustments upward: the weekly seat poll was Maariv's signature product for 3.5 years, adding a seat question to an existing weekly poll is trivial, the minority government is fragile (58-50, only 19% expect a full term), other pollsters show Likud surging, and Jan 1 is a natural new-year edition. Small extra chance of a midweek special. Adjustments downward: eight weeks and two consecutive post-government polls with no seats looks deliberate; if Dec 25 carries the first seat poll, a monthly cadence could skip Jan 1.\n\nWhat would change my mind: a seat projection in the Dec 25 Maariv poll (would raise to roughly 45-55%), or a third issue-only poll (would lower to about 22-25%).\n\nCould not access: israelielections.com polls page, the Telegram IL_Polls live feed, and the Wikipedia next-election polling page (fetch blocked).",
+   "key_evidence": [
+    "Oct 23, 2026: last Maariv/Lazar seat poll listed by skarim.org and thestateofisrael.com (Likud 19); none after the Oct 27 election, though skarim lists other post-election polls (i24 Nov 3, Kantar Dec 9).",
+    "Dec 11, 2026: Maariv/Lazar poll (fieldwork Dec 9-10, n=502) covered government support (47% oppose, 43% support) and vote regret; no seat projection.",
+    "Dec 18, 2026: Maariv/Lazar poll (fieldwork Dec 16-17, n=500) covered protests, road blockades, Oct 7 inquiry; no seat projection (Maariv article published 09:32).",
+    "Dec 9, 2026: Maariv's own 'seat poll' article reported another pollster's numbers (Netanyahu bloc 57), not a Lazar poll.",
+    "2022-23 analogue: after the Nov 1, 2022 election Maariv seat polls were roughly monthly (Dec 23, Jan 26, Feb 24) and became weekly only in March 2023; after 2021 there were none for months.",
+    "Dec 24, 2026 evening (Israel time): Maariv politics page showed no poll headline; the Dec 25 poll's content is unknown. Window contains one regular Friday slot (Jan 1, 2027)."
+   ],
+   "sources": [
+    "https://www.maariv.co.il/news/politics/article-1399915",
+    "https://www.jpost.com/israel-news/article-918628",
+    "https://www.jpost.com/israel-news/article-918936",
+    "https://jpost.com/israel-news/politics-and-diplomacy/article-917854",
+    "https://www.yahoo.com/news/politics/articles/israelis-divided-over-eisenkots-incoming-091332384.html",
+    "https://www.kikar.co.il/political-news/maariv-poll-eisenkot-government-support",
+    "https://www.israeltoday.co.il/read/poll-shows-nearly-half-of-israelis-oppose-eisenkots-minority-government/",
+    "https://walla.co.il/news/politics/383966590",
+    "https://www.walla.co.il/news/politics/383956803",
+    "https://www.maariv.co.il/news/politics/article-1396982",
+    "https://www.maariv.co.il/news/politics",
+    "https://www.skarim.org/channels/maariv",
+    "https://www.skarim.org/",
+    "https://thestateofisrael.com/polls",
+    "https://israel-polls-2026.pages.dev/",
+    "https://en.wikipedia.org/wiki/2022%E2%80%932023_opinion_polling_for_the_2026_Israeli_legislative_election",
+    "https://en.wikipedia.org/wiki/Opinion_polling_for_the_2022_Israeli_legislative_election",
+    "https://en.wikipedia.org/wiki/2026_Israeli_legislative_election",
+    "https://srugim.co.il/101018560-יממה-אחרי-השבעת-הממשלה-הסקר-שאיזנקוט-לא",
+    "https://www.srugim.co.il/101007466-%D7%A1%D7%A7%D7%A8-%D7%9E%D7%A0%D7%93%D7%98%D7%99%D7%9D-%D7%90%D7%99%D7%96%D7%A0%D7%A7%D7%95%D7%98-%D7%9E%D7%90%D7%91%D7%93-%D7%A7%D7%9C%D7%A3-%D7%97%D7%A9%D7%95%D7%91-%D7%A0%D7%AA%D7%A0%D7%99%D7%94%D7%95"
+   ]
+  },
+  {
+   "probability_yes_percent": 18,
+   "rationale": "Resolution needs a NEW Lazar Research poll for Maariv, first published on maariv.co.il Dec 26 2026-Jan 6 2027 (Israel time), with party seat projections including Likud. Issue-only polls do not count. The only regular slot in the window is Friday Jan 1.\n\nCurrent state: I found no Maariv/Lazar seat projection since the Oct 27 election. The skarim.org Maariv listing ends at Oct 23 (Likud 19). Lazar's final poll had Likud 19 and the anti-Netanyahu bloc ahead 54-48; Likud actually won about 27, and on Oct 29 Lazar publicly called it \"a hard mistake\". Since then the weekly Maariv/Lazar polls I could find (Dec 11 and Dec 18, about 500 respondents each) carried only issue questions. The Dec 11 poll asked \"would you change your vote\" instead of a seat question, which looks like a deliberate choice. Kan's first post-government poll (Dec 14) also had no seats. Maariv's Dec 9 \"seat poll\" article relayed another pollster's numbers, and its Dec 22 analysis cited an internal bloc poll, not Lazar seats.\n\nBase rate: after the Nov 2022 election, Maariv's first seat poll came Dec 23 2022, then roughly monthly (Jan 26, Feb 24). So even after resumption, a given Friday is not assured.\n\nEstimate: about 15% that seats resume Dec 25 (outside the window), then about 50% that they repeat on Jan 1. If not, about 15% that Jan 1 is the restart, helped by the New Year hook, an unstable minority government and rivals publishing Likud 28-32. Add 1-2% for a mid-week poll. Total is roughly 18-22%.\n\nOther side: Maariv's brand is seat polls, and recalled 2026 vote is already collected, so recalibration is easy and the restart could come any week.\n\nGaps: I could not open israelielections.com/2026/polls/ or the JPost Dec 11 article directly (fetch blocked; I used the Yahoo copy of the latter). I could not confirm whether Lazar polled for Maariv in November, and the Dec 25 poll was not yet published. A Dec 25 Lazar seat projection would raise this to roughly 50-60%; another issue-only poll would lower it to about 15%.",
+   "key_evidence": [
+    "Oct 23 2026: last Maariv/Lazar seat poll found (Likud 19, Yashar 21, blocs 54-48); skarim.org lists no Maariv seat poll after it.",
+    "Oct 29 2026: Menachem Lazar on 103FM, reported by Maariv: 'The pollsters were wrong, all of them... a hard mistake'; Likud won about 27 seats against 19 in his final poll.",
+    "Dec 11 2026: Maariv/Lazar poll (502 respondents, fieldwork Dec 9-10) on the Eisenkot government had no seat projection; it asked whether voters would change their vote.",
+    "Dec 18 2026: Maariv/Lazar poll (500 respondents, fieldwork Dec 16-17) on protests and a state inquiry had no seat projection (Maariv article-1399915, JPost, Walla).",
+    "Dec 22 2026: JPost/Maariv analysis of bloc movement cited an unnamed internal poll and no Lazar seat numbers; Maariv's politics page on Dec 24 evening showed no poll headline.",
+    "Precedent: after the Nov 1 2022 election, Maariv's first seat poll came Dec 23 2022, then about monthly (Jan 26, Feb 24 2023), per Wikipedia's polling table."
+   ],
+   "sources": [
+    "https://www.yahoo.com/news/politics/articles/israelis-divided-over-eisenkots-incoming-091332384.html",
+    "https://www.jpost.com/israel-news/article-918628",
+    "https://www.jpost.com/israel-news/article-918936",
+    "https://www.yahoo.com/news/politics/articles/anti-government-protests-may-backfiring-001836901.html",
+    "https://www.maariv.co.il/news/politics/article-1399915",
+    "https://www.maariv.co.il/news/politics/article-1396982",
+    "https://www.maariv.co.il/news/politics/article-1393604",
+    "https://www.maariv.co.il/news/politics/article-1375198",
+    "https://www.maariv.co.il/breaking-news/article-1382563",
+    "https://www.maariv.co.il/news/politics",
+    "https://www.skarim.org/channels/maariv",
+    "https://www.walla.co.il/news/israel/383965538",
+    "https://www.walla.co.il/news/politics/383966590",
+    "https://www.kikar.co.il/political-news/maariv-poll-eisenkot-government-support",
+    "https://www.srugim.co.il/101018560-%D7%99%D7%9E%D7%9E%D7%94-%D7%90%D7%97%D7%A8%D7%99-%D7%94%D7%A9%D7%91%D7%A2%D7%AA-%D7%94%D7%9E%D7%9E%D7%A9%D7%9C%D7%94-%D7%94%D7%A1%D7%A7%D7%A8-%D7%A9%D7%90%D7%99%D7%96%D7%A0%D7%A7%D7%95%D7%98-%D7%9C%D7%90",
+    "https://en.wikipedia.org/wiki/2022%E2%80%932023_opinion_polling_for_the_2026_Israeli_legislative_election",
+    "https://www.globes.co.il/news/article.aspx?did=1001561166",
+    "https://www.bhol.co.il/news/1743229",
+    "https://www.emess.co.il/radio/1955416",
+    "https://www.israelnationalnews.com/news/435047",
+    "https://www.jpost.com/tags/poll",
+    "https://jpost.com/israel-news/politics-and-diplomacy/article-918079",
+    "https://jpost.com/israel-news/article-917560",
+    "https://en.wikipedia.org/wiki/2026_Israeli_legislative_election",
+    "https://www.wikiwand.com/en/articles/Opinion_polling_for_the_next_Israeli_legislative_election"
+   ]
+  }
+ ]
+}
