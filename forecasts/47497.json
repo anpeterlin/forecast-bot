@@ -1,0 +1,104 @@
+{
+ "question_id": 47497,
+ "type": "binary",
+ "created_at": "2026-12-24T13:03:12Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "probability_yes_percent": 76,
+   "rationale": "Mechanics: Yes if any yellow/amber/red Met Office warning listing snow or ice is in force anywhere in the UK at any time on 1 Jan 2027. That includes overnight warnings ending early on 1 Jan or starting that evening, so two nights count. I could not load the warnings page itself (fetch blocked); the Met Office UK forecast page (24 Dec) listed no severe weather warnings, which is expected because ice warnings are usually issued 1-2 days ahead (the 21 Dec ice warning was issued about 18 hours before it started).\n\nBase rate: New Year's Day had a snow/ice warning in 2025 and 2026 (both northern Scotland, confirmed from Met Office releases). From memory, 2021 was yes, 2022 no, 2023 probably yes, 2024 unclear. That gives roughly 60-65%.\n\nDecisive evidence: the Met Office 10-day trend (23 Dec) says winds are \"increasingly likely to turn north-westerly or northerly\" by Wed 30 Dec, with cooler air and frequent showers in the north and west, a pattern that \"may persist through New Year's Eve and into the opening days of 2027\". Showers on cold surfaces in northern Scotland is the standard trigger for yellow ice or snow-and-ice warnings, and the threshold is low: a brief cold spell on 21 Dec produced an ice warning across 29 Scottish council areas and northern England. A 23 Dec ECMWF run (via tabloid WXCharts maps, weak evidence) showed -4 to -10C in the Highlands and snow showers at 00:00 on 1 Jan; earlier GFS/ECMWF runs were also cold at New Year.\n\nAgainst: the Met Office wording is muted. It says temperatures \"near average\", only \"some hill snow possible in the north\", and \"no strong signal for a widespread spell of severe winter weather\". A modest polar-maritime north-westerly does not always get a warning, and timing at 7-8 days is uncertain; the cold shot could be delayed, brief, or replaced by milder Atlantic air by 1 Jan.\n\nEstimate: about 78% that a cold showery setup covers the window, about 82% warning given that, and about 18% otherwise, which gives roughly 68%. I nudged this up for the two-night window and consistent model signals.\n\nWhat would change my mind: Met Office text adding \"wintry showers, frost and ice\" (up), or models reverting to mild westerlies for 31 Dec-1 Jan (down).",
+   "key_evidence": [
+    "23 Dec 2026, Met Office 10-day trend: winds increasingly likely to turn NW or N by Wed 30 Dec, cooler air with frequent showers in the north and west, possibly persisting through New Year's Eve into early 2027; 'no strong signal for a widespread spell of severe winter weather'.",
+    "23 Dec 2026 (13:00 UTC), Met Office long-range forecast for 28 Dec-6 Jan: changeable, some hill snow possible in the north, strong winds at times, temperatures near average.",
+    "24 Dec 2026, Met Office UK forecast page: no severe weather warnings listed; exceptionally mild Christmas, turning cooler and showery from Boxing Day.",
+    "20-21 Dec 2026: yellow ice warning issued 10:34 on 20 Dec for 05:00-12:00 on 21 Dec across 29 Scottish council areas and northern England after a brief cold spell, showing the low threshold and short lead time.",
+    "23 Dec 2026 ECMWF run (WXCharts via AOL, single deterministic run): -4 to -10C in the Highlands and snow showers in several regions at 00:00 on 1 Jan 2027.",
+    "Base rate: yellow snow and ice warnings for northern Scotland were in force on 1 Jan 2025 and 1 Jan 2026 (Met Office releases); roughly 4 of the last 6 New Year's Days by my recollection."
+   ],
+   "sources": [
+    "https://www.metoffice.gov.uk/blog/2026/10-day-trend-very-mild-christmas-before-a-cooler-start-to-2027",
+    "https://weather.metoffice.gov.uk/forecast/uk",
+    "https://weather.metoffice.gov.uk/long-range-forecast",
+    "https://www.nacionale.com/en/articles/will-it-snow-uk-new-year-2027-met-office-forecast-snow-maps-warnings",
+    "https://www.nacionale.com/en/articles/met-office-ice-warning-monday-21-december-which-areas-scotland-northern-england",
+    "https://www.aol.co.uk/articles/snow-far-south-cornwall-devon-215900000.html",
+    "https://www.aol.co.uk/articles/snow-ice-warning-met-office-111433000.html",
+    "https://www.torbayweekly.co.uk/news/weather/met-office-forecasts-exceptionally-mild-christmas-as-temperatures-could-approach-uk-record-9525308",
+    "https://www.itv.com/news/2026-12-24/uk-set-for-exceptionally-mild-christmas-before-weather-turns-for-new-year",
+    "https://uknip.co.uk/news/uk/uk-news/uk-snow-forecast-new-year-eve-december-2026-weather-maps/",
+    "https://britbrief.co.uk/weather/snow/scotland-could-see-14cm-snow-and-5c-freeze-on-new-years-day.html",
+    "https://britbrief.co.uk/weather/forecast/met-office-snow-possible-in-north-for-new-year.html",
+    "https://uk.news.yahoo.com/met-office-deliver-snow-verdict-103505215.html",
+    "https://www.newsminimalist.com/articles/snow-forecast-for-75-uk-areas-on-new-years-day-2027-5dee9990",
+    "https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2024/unsettled-weather-ushers-in-new-year",
+    "https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2024/wind-rain-and-snow-affecting-new-year-transition",
+    "https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2022/wet-and-windy-new-year"
+   ]
+  },
+  {
+   "probability_yes_percent": 58,
+   "rationale": "Mechanics: Yes if any yellow/amber/red Met Office warning listing snow or ice is valid at any time on 1 Jan 2027 (00:00-23:59), anywhere in the UK. That gives three windows: Hogmanay night into New Year morning, daytime, and a warning starting on the evening of 1 Jan. Warnings are normally issued only 1-3 days ahead, so none existing now (24 Dec) says little.\n\nBase rate: snow/ice warnings covered 1 Jan in 2021, 2023, 2025 and 2026 (2023 and 2026 confirmed in sources read; 2021 and 2025 from memory), not in 2022, and 2024 is unverified. Across all winter days I estimate roughly 35-45%. The Met Office threshold for yellow ice warnings in Scotland is low: on 21 Dec 2026 one was issued for rain falling on frozen surfaces.\n\nSpecific evidence: the Met Office 10-day trend (23 Dec) has winds turning north-westerly or northerly by 30 Dec, with cooler air and frequent showers in the north and west, possibly lasting into the first days of 2027. It also says there is no strong signal for widespread severe winter weather. The long-range text is muted: near-average temperatures and hill snow in the north. The Met Office site forecast for Aviemore (updated 24 Dec) shows light snow on the evening of 31 Dec, with temperatures falling to about -2C and staying sub-zero into the morning of 1 Jan, then turning milder with sleet and rain that evening. Lerwick shows sleet showers on 30-31 Dec; Inverness has a minimum of 0C. Netweather (22 Dec) expects a brief colder north-westerly or northerly around New Year with frost and northern hill snow.\n\nThis is a marginal, short-lived polar-maritime interlude centred on 31 Dec-1 Jan. That setup often, but not reliably, produces a yellow ice or snow-and-ice warning for northern Scotland. A timing shift of a day or a weaker incursion could leave 1 Jan uncovered; a deeper northerly would make Yes very likely.\n\nNot obtained: the Met Office warnings page itself was blocked, as was the Open-Meteo model data; WeatherOnline disallowed fetching. No market or other forecast for this question was found.\n\nWould change my mind: the 28-30 Dec Met Office forecasts dropping the northerly (down to about 30%), or a warning being issued for 31 Dec-1 Jan (up to 95% or more).",
+   "key_evidence": [
+    "23 Dec 2026, Met Office 10-day trend: winds increasingly likely to turn north-westerly or northerly by 30 Dec, cooler and showery in the north and west, possibly persisting through New Year's Eve into early 2027; no strong signal for widespread severe winter weather.",
+    "Met Office long-range forecast for 28 Dec-6 Jan (updated 23 Dec): changeable Atlantic pattern, temperatures near average, some hill snow possible in the north; no mention of ice or frost.",
+    "24 Dec 2026, Met Office site forecast for Aviemore: light snow on the evening of 31 Dec with temperatures falling to about -2C, sub-zero into the morning of 1 Jan, milder with sleet then rain by that evening. Lerwick: sleet showers 30-31 Dec. Inverness: minimum 0C on 31 Dec.",
+    "No warnings of any type were shown for 22-28 Dec when checked on 22 Dec (news report), and the Aviemore warnings page showed none in force on 24 Dec; warnings for 1 Jan would not normally be issued until about 29-31 Dec.",
+    "21 Dec 2026: a yellow ice warning covered much of Scotland and northern England for rain on frozen surfaces, showing the low threshold for ice warnings this season.",
+    "Precedent: an ice warning for all Scotland started at 6pm on 1 Jan 2023, and a yellow snow and ice warning for northern Scotland started at 6am on 1 Jan 2026; 1 Jan 2022 was record mild with none (from memory)."
+   ],
+   "sources": [
+    "https://www.metoffice.gov.uk/blog/2026/10-day-trend-very-mild-christmas-before-a-cooler-start-to-2027",
+    "https://weather.metoffice.gov.uk/long-range-forecast",
+    "https://weather.metoffice.gov.uk/forecast/uk",
+    "https://weather.metoffice.gov.uk/forecast/gfjm2yj30",
+    "https://weather.metoffice.gov.uk/warnings-and-advice/uk-warnings/gfjm2yj30",
+    "https://weather.metoffice.gov.uk/forecast/gfhyzzs9j",
+    "https://weather.metoffice.gov.uk/forecast/gfxnjyxk4",
+    "https://weather.metoffice.gov.uk/forecast/regional/he",
+    "https://www.netweather.tv/weather-forecasts/news/13700-very-mild-christmas-on-the-way-but-perhaps-briefly-colder-towards-new-year",
+    "https://www.netweather.tv/weather-forecasts/news/13701-the-exceptionally-mild-christmastime-sees-a-boxing-day-change-from-the-north-to-wet-windy-and-cooler-weather",
+    "https://www.nacionale.com/en/articles/will-it-snow-uk-new-year-2027-met-office-forecast-snow-maps-warnings",
+    "https://www.nacionale.com/en/articles/will-it-snow-boxing-day-uk-2026-met-office-december-26-snowfall-locations-glasgow",
+    "https://britbrief.co.uk/weather/forecast/met-office-snow-possible-in-north-for-new-year.html",
+    "https://britbrief.co.uk/weather/forecast/hogmanay-snow-predicted-for-16-scottish-areas.html",
+    "https://britbrief.co.uk/weather/forecast/six-uk-cities-face-snow-during-new-years-celebrations.html",
+    "https://uk.news.yahoo.com/met-office-deliver-snow-verdict-103505215.html",
+    "https://lbc.co.uk/article/uk-weather-maps-snow-ice-met-office-5Hjdpnp_2",
+    "https://www.aol.co.uk/articles/snow-ice-warning-met-office-111433000.html",
+    "https://www.irishnews.com/news/uk/sleet-and-snow-could-hit-travel-across-northern-uk-as-ice-warning-issued-H5VHEDM26FNUHDDBLVN6NRI5DQ/",
+    "https://news.stv.tv/scotland/met-office-issues-yellow-weather-warning-for-ice-across-scotland-on-new-years-day",
+    "https://www.londonlocalnews.co.uk/met-office-issues-widespread-snow-and-ice-warnings-for-new-year/",
+    "https://www.metoffice.gov.uk/about-us/news-and-media/media-centre/weather-and-climate-news/2023/an-unsettled-period-toward-the-end-of-2023"
+   ]
+  },
+  {
+   "probability_yes_percent": 60,
+   "rationale": "Resolution: Yes if any yellow/amber/red Met Office warning listing snow or ice is in force anywhere in the UK at any point on 1 Jan 2027. A warning running overnight from 31 Dec, or starting on the evening of 1 Jan, counts. I could not open the resolving warnings page (fetch blocked); a secondary source on 22 Dec reported no warnings listed for 22-28 Dec. Jan 1 is only now entering the 7-day warning window, so nothing is determined yet.\n\nBase rate: from memory, not verified, a snow/ice warning was in force on roughly half of recent New Year's Days (yes in 2021, 2025, 2026; no in 2022). Roughly 30-40% of midwinter days have one somewhere in the UK.\n\nSpecific evidence pushes above that. The Met Office 10-day trend (23 Dec) says winds are \"increasingly likely\" to turn north-westerly or northerly from 30 Dec, with cooler air, showers in the north and west, and the pattern possibly lasting into the first days of 2027. The Met Office's own Inverness forecast (updated 24 Dec) has a minimum of 0C on 31 Dec, and its hourly symbols show sleet then light snow on what appears to be the evening of 31 Dec into early 1 Jan (day labels were missing, so this is inferred). A GFS-based Aviemore forecast gives snow on 30 Dec, about -5C on the night of 31 Dec, then milder air on 2 Jan. Both a showery northerly and a milder front arriving onto cold ground are setups where the Met Office routinely issues yellow ice or snow warnings for Scotland. It did so on 21 Dec this year for a marginal rain-on-frozen-ground event.\n\nAgainst: the Met Office says there is \"no strong signal for widespread severe winter weather\", and its long-range text (28 Dec-6 Jan) has temperatures near average with only \"some snow on northern hills\". Hill snow and windy showery nights often pass without warnings, and timing at 7-8 days is unreliable; the cold window could miss 1 Jan. Tabloid snow maps are cherry-picked and I gave them little weight.\n\nEstimate: about 70% that the cold incursion verifies around 31 Dec-1 Jan, about 70% for a warning if it does, about 27% otherwise, giving roughly 60%.\n\nWould change my mind: a warning issued on the Met Office page for 31 Dec-1 Jan, or model runs shifting mild air in by 31 Dec.",
+   "key_evidence": [
+    "23 Dec 2026, Met Office 10-day trend: winds 'increasingly likely' to turn north-westerly or northerly from Wed 30 Dec, cooler air near seasonal average, showers in north and west, pattern may continue into first days of 2027; 'no strong signal for widespread severe winter weather'.",
+    "24 Dec 2026 (12pm update), Met Office Inverness forecast: Thu 31 Dec max 6/min 0 cloudy, Fri 1 Jan 6/4; hourly symbols show sleet showers then light snow in the evening and light snow at 2am on days that appear to be 31 Dec and 1 Jan (day labels missing, inferred).",
+    "24 Dec 2026, Met Office long-range forecast for 28 Dec-6 Jan: changeable Atlantic systems, rain heaviest in northwest, 'some snow on northern hills possible', temperatures around average but chilly in the wind.",
+    "24 Dec 2026 (11am issue), weather-forecast.com (GFS-based) for Aviemore: colder from 28-29 Dec, new snow Wed 30 Dec, minimum about -5C on the night of 31 Dec, milder by 2 Jan.",
+    "21 Dec 2026: Met Office issued a yellow ice warning (5am-midday) for much of Scotland and northern England for rain falling on frozen ground, showing a low threshold for marginal events this month.",
+    "22 Dec 2026: secondary source reported no warnings of any kind on the Met Office page for 22-28 Dec; I could not read the resolving warnings page directly (fetch blocked)."
+   ],
+   "sources": [
+    "https://www.metoffice.gov.uk/blog/2026/10-day-trend-very-mild-christmas-before-a-cooler-start-to-2027",
+    "https://www.metoffice.gov.uk/blog/2026/christmas-week-ahead-very-mild-temperatures-strong-winds-and-rain-for-some",
+    "https://www.metoffice.gov.uk/blog/2026/deep-dive-could-christmas-2026-be-the-warmest-on-record",
+    "https://weather.metoffice.gov.uk/forecast/gfhyzzu1z",
+    "https://weather.metoffice.gov.uk/forecast/gcpy7r4re?new-design=false",
+    "https://www.weather-forecast.com/locations/Aviemore/forecasts/latest",
+    "https://nacionale.com/en/articles/will-it-snow-uk-new-year-2027-met-office-forecast-snow-maps-warnings",
+    "https://www.aol.co.uk/articles/snow-far-south-cornwall-devon-215900000.html",
+    "https://www.aol.co.uk/articles/snow-ice-warning-met-office-111433000.html",
+    "https://britbrief.co.uk/weather/forecast/hogmanay-snow-predicted-for-16-scottish-areas.html",
+    "https://britbrief.co.uk/weather/forecast/snow-set-to-hit-11-uk-counties-as-2027-begins.html",
+    "https://britbrief.co.uk/weather/forecast/uk-snow-forecast-12-inches-and-5c-possible.html",
+    "https://www.irishnews.com/news/uk/yellow-ice-warning-coming-into-force-across-parts-of-uk-XPXAOEK3IJPRBKUK25ZXCG3FQU/",
+    "https://www.irishnews.com/news/uk/sleet-and-snow-could-hit-travel-across-northern-uk-as-ice-warning-issued-H5VHEDM26FNUHDDBLVN6NRI5DQ/",
+    "https://www.newsminimalist.com/articles/scotland-could-see-14cm-of-snow-and-5c-freeze-on-new-years-day-2027-3131be46"
+   ]
+  }
+ ]
+}
