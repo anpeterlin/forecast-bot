@@ -1,68 +1,188 @@
 {
-  "question_id": 43326,
-  "type": "date",
-  "created_at": "2026-12-22T21:13:58Z",
-  "written_by": "research session",
-  "passes": [
+ "question_id": 43326,
+ "type": "date",
+ "created_at": "2026-12-22T21:13:58Z",
+ "written_by": "research session",
+ "passes": [
+  {
+   "percentiles": [
     {
-      "percentiles": [
-        {
-          "percentile": 5,
-          "date": "2027-04-25"
-        },
-        {
-          "percentile": 10,
-          "date": "2027-07-01"
-        },
-        {
-          "percentile": 20,
-          "date": "2027-10-01"
-        },
-        {
-          "percentile": 30,
-          "date": "2028-01-15"
-        },
-        {
-          "percentile": 40,
-          "date": "2028-05-01"
-        },
-        {
-          "percentile": 50,
-          "date": "2028-09-01"
-        },
-        {
-          "percentile": 60,
-          "date": "2029-02-01"
-        },
-        {
-          "percentile": 70,
-          "date": "2029-09-01"
-        },
-        {
-          "percentile": 80,
-          "date": "2030-09-01"
-        },
-        {
-          "percentile": 90,
-          "date": "2032-06-01"
-        },
-        {
-          "percentile": 95,
-          "date": "2035-01-01"
-        }
-      ],
-      "rationale": "Martial law is still in force nationwide and was last extended on 26 October 2026 to 29 January 2027, the latest in an unbroken run of roughly 90-day extensions since February 2022. Lifting it in three quarters of the oblasts needs an end to large-scale fighting plus a political decision that the president has tied to security guarantees. With about five months left before the question's upper bound, I put roughly 8% on that happening by 28 May 2027 and spread the rest over later years.",
-      "key_evidence": [
-        "26 Oct 2026: parliament approved another 90-day extension, to 29 Jan 2027, with 293 votes.",
-        "14 Jul 2026: the previous extension (to 31 Oct 2026) was reported as the 20th such vote.",
-        "The president has said martial law ends once Ukraine has security guarantees with monitoring and partner presence.",
-        "Strikes were still being reported on the day of the October vote, so no ceasefire was in place then."
-      ],
-      "sources": [
-        "https://www.ukrinform.net/rubric-polytics/4178236-rada-extends-martial-law-for-another-90-days.html",
-        "https://censor.net/en/news/4013403/martial-law-has-been-extended-until-october-31-what-is-known",
-        "https://ukranews.com/en/news/1163090-rada-extends-martial-law-and-mobilization-until-november"
-      ]
+     "percentile": 5,
+     "date": "2027-04-25"
+    },
+    {
+     "percentile": 10,
+     "date": "2027-07-01"
+    },
+    {
+     "percentile": 20,
+     "date": "2027-10-01"
+    },
+    {
+     "percentile": 30,
+     "date": "2028-01-15"
+    },
+    {
+     "percentile": 40,
+     "date": "2028-05-01"
+    },
+    {
+     "percentile": 50,
+     "date": "2028-09-01"
+    },
+    {
+     "percentile": 60,
+     "date": "2029-02-01"
+    },
+    {
+     "percentile": 70,
+     "date": "2029-09-01"
+    },
+    {
+     "percentile": 80,
+     "date": "2030-09-01"
+    },
+    {
+     "percentile": 90,
+     "date": "2032-06-01"
+    },
+    {
+     "percentile": 95,
+     "date": "2035-01-01"
     }
-  ]
+   ],
+   "rationale": "Martial law is still in force nationwide and was last extended on 26 October 2026 to 29 January 2027, the latest in an unbroken run of roughly 90-day extensions since February 2022. Lifting it in three quarters of the oblasts needs an end to large-scale fighting plus a political decision that the president has tied to security guarantees. With about five months left before the question's upper bound, I put roughly 8% on that happening by 28 May 2027 and spread the rest over later years.",
+   "key_evidence": [
+    "26 Oct 2026: parliament approved another 90-day extension, to 29 Jan 2027, with 293 votes.",
+    "14 Jul 2026: the previous extension (to 31 Oct 2026) was reported as the 20th such vote.",
+    "The president has said martial law ends once Ukraine has security guarantees with monitoring and partner presence.",
+    "Strikes were still being reported on the day of the October vote, so no ceasefire was in place then."
+   ],
+   "sources": [
+    "https://www.ukrinform.net/rubric-polytics/4178236-rada-extends-martial-law-for-another-90-days.html",
+    "https://censor.net/en/news/4013403/martial-law-has-been-extended-until-october-31-what-is-known",
+    "https://ukranews.com/en/news/1163090-rada-extends-martial-law-and-mobilization-until-november"
+   ]
+  },
+  {
+   "percentiles": [
+    {
+     "percentile": 5,
+     "date": "2027-04-25"
+    },
+    {
+     "percentile": 10,
+     "date": "2027-07-01"
+    },
+    {
+     "percentile": 20,
+     "date": "2027-10-01"
+    },
+    {
+     "percentile": 30,
+     "date": "2028-01-15"
+    },
+    {
+     "percentile": 40,
+     "date": "2028-05-01"
+    },
+    {
+     "percentile": 50,
+     "date": "2028-09-01"
+    },
+    {
+     "percentile": 60,
+     "date": "2029-02-01"
+    },
+    {
+     "percentile": 70,
+     "date": "2029-09-01"
+    },
+    {
+     "percentile": 80,
+     "date": "2030-09-01"
+    },
+    {
+     "percentile": 90,
+     "date": "2032-06-01"
+    },
+    {
+     "percentile": 95,
+     "date": "2035-01-01"
+    }
+   ],
+   "rationale": "Martial law is still in force nationwide and was last extended on 26 October 2026 to 29 January 2027, the latest in an unbroken run of roughly 90-day extensions since February 2022. Lifting it in three quarters of the oblasts needs an end to large-scale fighting plus a political decision that the president has tied to security guarantees. With about five months left before the question's upper bound, I put roughly 8% on that happening by 28 May 2027 and spread the rest over later years.",
+   "key_evidence": [
+    "26 Oct 2026: parliament approved another 90-day extension, to 29 Jan 2027, with 293 votes.",
+    "14 Jul 2026: the previous extension (to 31 Oct 2026) was reported as the 20th such vote.",
+    "The president has said martial law ends once Ukraine has security guarantees with monitoring and partner presence.",
+    "Strikes were still being reported on the day of the October vote, so no ceasefire was in place then."
+   ],
+   "sources": [
+    "https://www.ukrinform.net/rubric-polytics/4178236-rada-extends-martial-law-for-another-90-days.html",
+    "https://censor.net/en/news/4013403/martial-law-has-been-extended-until-october-31-what-is-known",
+    "https://ukranews.com/en/news/1163090-rada-extends-martial-law-and-mobilization-until-november"
+   ]
+  },
+  {
+   "percentiles": [
+    {
+     "percentile": 5,
+     "date": "2027-04-25"
+    },
+    {
+     "percentile": 10,
+     "date": "2027-07-01"
+    },
+    {
+     "percentile": 20,
+     "date": "2027-10-01"
+    },
+    {
+     "percentile": 30,
+     "date": "2028-01-15"
+    },
+    {
+     "percentile": 40,
+     "date": "2028-05-01"
+    },
+    {
+     "percentile": 50,
+     "date": "2028-09-01"
+    },
+    {
+     "percentile": 60,
+     "date": "2029-02-01"
+    },
+    {
+     "percentile": 70,
+     "date": "2029-09-01"
+    },
+    {
+     "percentile": 80,
+     "date": "2030-09-01"
+    },
+    {
+     "percentile": 90,
+     "date": "2032-06-01"
+    },
+    {
+     "percentile": 95,
+     "date": "2035-01-01"
+    }
+   ],
+   "rationale": "Martial law is still in force nationwide and was last extended on 26 October 2026 to 29 January 2027, the latest in an unbroken run of roughly 90-day extensions since February 2022. Lifting it in three quarters of the oblasts needs an end to large-scale fighting plus a political decision that the president has tied to security guarantees. With about five months left before the question's upper bound, I put roughly 8% on that happening by 28 May 2027 and spread the rest over later years.",
+   "key_evidence": [
+    "26 Oct 2026: parliament approved another 90-day extension, to 29 Jan 2027, with 293 votes.",
+    "14 Jul 2026: the previous extension (to 31 Oct 2026) was reported as the 20th such vote.",
+    "The president has said martial law ends once Ukraine has security guarantees with monitoring and partner presence.",
+    "Strikes were still being reported on the day of the October vote, so no ceasefire was in place then."
+   ],
+   "sources": [
+    "https://www.ukrinform.net/rubric-polytics/4178236-rada-extends-martial-law-for-another-90-days.html",
+    "https://censor.net/en/news/4013403/martial-law-has-been-extended-until-october-31-what-is-known",
+    "https://ukranews.com/en/news/1163090-rada-extends-martial-law-and-mobilization-until-november"
+   ]
+  }
+ ]
 }
