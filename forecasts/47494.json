@@ -1,0 +1,116 @@
+{
+ "question_id": 47494,
+ "type": "binary",
+ "created_at": "2026-12-24T03:56:14Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "probability_yes_percent": 58,
+   "rationale": "Resolution: count of the word \"neutral\" in the first official English Summary of Opinions for the Dec 17-18, 2026 MPM, due Dec 28 08:50 JST. Not yet published, so nothing is settled.\n\nBase rate (counts I pulled from BoJ documents via a summarising reader, so each is +/-1): Sep 2025 1, Oct 2025 2, Dec 2025 6-7 (hike), Jan 2026 1, Mar 2, Apr 2, Jun 5 (hike), Jul 1, Sep 4 (hike, one of the four from the Cabinet Office), Oct 6. That is 3 of 10 at five or more overall, but 2 of the last 4 and 2 of the last 3 hike meetings. The count has trended up as the policy rate has entered the staff's 1.1-2.5% neutral band.\n\nEvidence for Yes: December was a hike to 1.5% on a 7-2 vote, putting the rate near the middle of the band. Reuters' report on the October minutes says the board spent considerable time on the neutral rate. Hawks (Tamura, Takata, Koeda) frame the path as getting to neutral soon; dove Asada has argued the rate is already within the neutral range. Ueda's Dec 18 press conference dwelt on the difficulty of identifying neutral and a possible re-estimate, similar to Dec 2025, when the summary had 6-7 mentions.\n\nEvidence for No: the September hike meeting, with the same board and the same two dissenters, produced only 4. Hike-meeting summaries spend many bullets justifying the move. The December statement and the stated dissent reasons (lagged effects, two-way uncertainty) do not mention neutral. Members often use \"real interest rates\" or \"accommodative\" instead. The threshold sits at the centre of the recent distribution and the count is noisy editorial selection.\n\nI estimate a mean of about 5.5 mentions with wide dispersion, giving roughly 58%.\n\nNot found: no preview or leak of the December summary's content, and no market on this question. The BoJ 2026 Summary of Opinions index page was blocked by the fetch tool, so I could not directly confirm the December document is absent; I rely on the scheduled release date.\n\nWhat would change my mind: reports that the board formally discussed re-estimating the neutral rate (up), or signs that the discussion centred on FX and wages (down).",
+   "key_evidence": [
+    "2026-12-18: BoJ raised its policy rate to about 1.5% by a 7-2 vote (Asada and Sato dissenting, citing lagged effects of past hikes and two-way uncertainty); the statement itself contains no \"neutral\".",
+    "\"Neutral\" counts in recent English summaries: Dec 2025 6-7 (hike), Jan 2026 1, Mar 2, Apr 2, Jun 5 (hike), Jul 1, Sep 4 (hike, including one Cabinet Office mention), Oct 6.",
+    "2026-12-23: Reuters on the October minutes said the board spent considerable time debating the neutral rate; some members want the policy rate brought to neutral soon, and one said neutral could be above the 1.1-2.5% staff range.",
+    "2026-12-18: at the press conference Ueda said neutral is hard to identify, the BoJ may re-estimate and publish the range once it has more data, and it will assess how close financial conditions are to neutral; the Japanese transcript uses the term about 9 times, mostly prompted by reporters.",
+    "2026-11-20: Reuters described the board as split on neutral: Tamura about 2%, Takata near the middle of the range, Koeda significantly above 1%, Asada \"not necessarily high\".",
+    "September 2026 hike summary: only 2 of 17 policy bullets mentioned neutral (3 occurrences) despite the same board and dissenters, which shows the downside variance."
+   ],
+   "sources": [
+    "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+    "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi261030.pdf",
+    "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi260918.pdf",
+    "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi260731.pdf",
+    "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi260616.pdf",
+    "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi260428.pdf",
+    "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi260319.pdf",
+    "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi260123.pdf",
+    "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2025/opi251219.htm",
+    "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2025/opi251030.htm",
+    "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2025/opi250919.htm",
+    "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2025/opi250124.htm",
+    "https://www.boj.or.jp/about/press/kaiken_2026/kk261221a.pdf",
+    "https://investinglive.com/central-banks/bank-of-japan-signals-more-rate-hikes-after-7-2-vote-how-soon-is-the-next-one-alt-headlines/",
+    "https://investinglive.com/central-banks/boj-opinions-back-faster-hikes-one-sees-neutral-rate-considerably-above-1/",
+    "https://norbertgehrke.substack.com/p/boj-lifts-target-rate-to-15-in-7",
+    "https://mufgresearch.com/fx/jpy-weekly-topics-21-december-2026",
+    "https://babypips.com/news/headline-boj-hiked-150-ueda-mum-future-tightening-2026-12-18",
+    "https://www.newsquawk.com/headlines/press-conference-boj-governor-ueda-says-japans-economy-has-recovered-moderately-although-some-weakness-has-been-seen-partly-due-to-the-middle-east-situation",
+    "https://whbl.com/2026/12/22/boj-board-agreed-to-keep-hiking-rates-october-minutes-show/",
+    "https://www.investing.com/news/economy-news/analysisbojs-ambiguity-on-rate-hike-path-could-tempt-yen-bears-5040426",
+    "https://www.fxbrokertrust.com/insights/boj-board-split-and-succession-risk-weigh-on-yen-ahead-of-december-meeting"
+   ]
+  },
+  {
+   "probability_yes_percent": 60,
+   "rationale": "Resolution: count of the word \"neutral\" in the first English Summary of Opinions for the Dec 17-18, 2026 meeting, due Dec 28 at 08:50 JST. It is not yet published, so this is a forecast of a noisy count sitting right at the threshold.\n\nBase rate (English summaries I counted or the question states): May 2025 0, Jun 2025 0, Sep 2025 1, Dec 2025 (hike) 7, Jan 2026 1, Mar 2026 2, Jun 2026 (hike) 5, Jul 2026 1, Sep 2026 (hike) 4, Oct 2026 6. April 2026 not found. Since the neutral debate became live (Dec 2025 onward), 3 of 7 known summaries reached five. Hike meetings ran 7, 5, 4; holds straight after a hike ran 1 and 1.\n\nAdjustments upward: December was a hike to 1.5%, near the middle of the BoJ's 1.1-2.5% neutral range, with a 7-2 vote. The three most vocal members all framed their November speeches around neutral: Asada (already inside the range, so be cautious), Takata (only just reached the neutral zone, neutral may be higher) and Tamura (reach neutral soon, about 2%). Ueda was asked about revising the neutral estimate on Dec 18. Government representatives also sometimes use the term (Cabinet Office in September, per a secondary report). One sentence can carry two uses, as in Dec 2025.\n\nOther side: the count is volatile and September's hike meeting produced only 4. The reported dissent reasons (lagged effects for Asada, two-sided uncertainty for Sato) need not use the word. The majority often speaks of \"real interest rates\" and \"accommodative conditions\" instead.\n\nI put the expected count around 5-6 with wide dispersion, so slightly better than even. No market or other forecast for this exact question was found. I could not open the BoJ index page or the September and October PDFs (fetch blocked: https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/index.htm, .../opi261030.pdf, .../opi260918.pdf); those two counts are taken from the question text and secondary coverage.",
+   "key_evidence": [
+    "Dec 18, 2026: BoJ raised the policy rate to about 1.5% by a 7-2 vote; Asada and Sato dissented in favour of holding.",
+    "Dec 18, 2026: Ueda said at the press conference that the BoJ will consider revised neutral-rate estimates once it has more data; the current range is 1.1-2.5% (set Mar 27, 2026).",
+    "Counts of \"neutral\" in English summaries at recent hike meetings: Dec 2025 7, Jun 2026 5, Sep 2026 4; Oct 2026 hold with a hawkish dissent 6.",
+    "Low counts at holds right after a hike: Jan 2026 1, Jul 2026 1; also Mar 2026 2, Sep 2025 1, May and Jun 2025 0.",
+    "Nov 12, 16 and 25, 2026: speeches by Asada, Takata and Tamura each framed policy explicitly around the neutral range or rate.",
+    "Nov 10, 2026: the October summary had at least four separate opinions referring to neutral, including 'considerably above 1 percent' and one saying the rate had entered the estimated neutral range."
+   ],
+   "sources": [
+    "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2025/opi251219.htm",
+    "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi260616.pdf",
+    "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi260731.pdf",
+    "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi260123.htm",
+    "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi260319.htm",
+    "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2025/opi250919.htm",
+    "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2025/opi250501.htm",
+    "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2025/opi250617.htm",
+    "https://investinglive.com/central-banks/bank-of-japan-signals-more-rate-hikes-after-7-2-vote-how-soon-is-the-next-one-alt-headlines/",
+    "https://www.babypips.com/news/headline-boj-hiked-150-ueda-mum-future-tightening-2026-12-18",
+    "https://beta.financialjuice.com/news/0qfEDQ/boj-governor-ueda-will-revise-estimated-range-for-neutral-rates-once-we-have-a",
+    "https://wncy.com/2026/12/18/bank-of-japan-governor-uedas-comments-at-news-conference/",
+    "https://www.nationthailand.com/news/world/40064383",
+    "https://tokyobrief.com/articles/boj-october-opinions-split-neutral-rate-pace",
+    "https://investinglive.com/central-banks/boj-opinions-back-faster-hikes-one-sees-neutral-rate-considerably-above-1/",
+    "https://www.securities.io/bank-of-japan-releases-opinions-behind-september-rate-hike-to-1-25/",
+    "https://investinglive.com/central-banks/boj-s-takata-calls-for-nimble-hikes-after-1-5-bid-says-neutral-rate-may-top-estimates/",
+    "https://investinglive.com/central-banks/boj-s-tamura-says-rates-must-reach-neutral-soon-still-sees-neutral-near-2/",
+    "https://investinglive.com/central-banks/boj-s-asada-who-opposed-2-hikes-this-year-urges-caution-on-pace-as-rates-near-neutral/",
+    "https://bifu.co/news/detail/boj-summary-reveals-push-for-faster-rate-hikes-with-neutral-rate-seen-well-above-1",
+    "https://note.com/figozqb_japan/n/n94d6ae77654c?hl=en",
+    "https://www.dlri.co.jp/report/macro/684682.html",
+    "https://www.dlri.co.jp/report/macro/684679.html"
+   ]
+  },
+  {
+   "probability_yes_percent": 61,
+   "rationale": "Resolution: count of the whole word \"neutral\" in the first English Summary of Opinions for the Dec 17-18, 2026 meeting, due Dec 28 08:50 JST. Not yet published, so the outcome is undetermined.\n\nBase rate: counts I checked on boj.or.jp were Dec 2025: 7 (hike), Jan 2026: 1, Mar: 2, Apr: 2, Jun: 5 (hike), Jul: 1. The question gives Sep: 4 (hike) and Oct: 6; I could not open those two PDFs (fetch blocked), so I rely on the question plus news coverage. That is 3 of 8 at five or more over the past year, but 2 of 4 since the rate entered the BoJ's estimated neutral range, and 5, 4, 6 at the three substantive meetings (hikes or heavy debate). The quiet post-hike holds (Jan, Jul) produced 1.\n\nCase-specific evidence pushing up: December was a hike to 1.5% on a 7-2 vote, placing the rate near the middle of the BoJ's 1.1-2.5% neutral estimate. October minutes (released Dec 22-23) show the board spent considerable time on the neutral rate, with several members framing the goal as reaching neutral soon and a cautious member noting the rate is already inside the range. Both dissenters (Asada, Sato) have an obvious reason to repeat that argument. Ueda said on Dec 18 the BoJ will consider revised neutral estimates and will watch how close conditions are to neutral. The government's representatives also count: the Cabinet Office used the word in September, and an NRI column describes the neutral estimate as a point of dispute between the government and the BoJ.\n\nPushing down: the closest analogue (the September hike with the same two dissenters) gave only 4. Hike summaries spend their limited opinions on hike rationale, the yen, wages and the Middle East, and the BoJ's official framing prefers \"real interest rates\" and \"accommodative financial conditions\"; the Dec 18 statement does not use \"neutral\" at all. Count variance is large (1 to 7).\n\nMy rough distribution centres on 5 with a wide spread, giving about 60% for five or more. Strong evidence either way would only come from the document itself. No market or other forecast on this exact question was found.",
+   "key_evidence": [
+    "Dec 18, 2026: BoJ raised its policy rate to about 1.5% by a 7-2 vote (Asada and Sato dissenting to hold); the statement itself contains no use of \"neutral\".",
+    "Counts of \"neutral\" in prior English summaries: Dec 2025: 7, Jan 2026: 1, Mar: 2, Apr: 2, Jun: 5, Jul: 1 (all checked on boj.or.jp); Sep: 4 and Oct: 6 per the question (PDFs not opened).",
+    "Oct 29-30, 2026 summary (released Nov 10): about six separate opinions used \"neutral\", from hawks wanting to reach neutral soon and from cautious members noting the rate is already inside the estimated range.",
+    "Oct minutes (released Dec 22-23, 2026): the board spent considerable time on the neutral rate; one member said the 1.1-2.5% estimate may be biased low; Ueda called reaching neutral the near-term goal.",
+    "Dec 18, 2026 press conference: Ueda said the BoJ will consider producing revised neutral-rate estimates once more data is available, and will watch how close financial conditions are to neutral.",
+    "Sep 17-18, 2026 hike summary had only 4 uses, one of them from the Cabinet Office representative urging the BoJ to consider its neutral-rate estimates."
+   ],
+   "sources": [
+    "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2025/opi251219.htm",
+    "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi260123.htm",
+    "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi260319.pdf",
+    "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi260428.pdf",
+    "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi260616.pdf",
+    "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2026/opi260731.pdf",
+    "https://www.boj.or.jp/en/mopo/mpmsche_minu/opinion_2025/opi250124.htm",
+    "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k261218a.pdf",
+    "https://investinglive.com/central-banks/bank-of-japan-signals-more-rate-hikes-after-7-2-vote-how-soon-is-the-next-one-alt-headlines/",
+    "https://babypips.com/news/headline-boj-hiked-150-ueda-mum-future-tightening-2026-12-18",
+    "https://norbertgehrke.medium.com/boj-lifts-target-rate-to-1-5-in-7-2-vote-as-ueda-signals-further-hikes-to-cement-inflation-anchor-4a1347abb745",
+    "https://note.com/kirin_investor/n/n73c3be0c989c?hl=en",
+    "https://note.com/figozqb_japan/n/n94d6ae77654c?hl=en",
+    "https://www.aol.com/articles/bank-japan-governor-uedas-comments-065804000.html",
+    "https://investinglive.com/central-banks/boj-opinions-back-faster-hikes-one-sees-neutral-rate-considerably-above-1/",
+    "https://krro.com/2026/12/22/boj-board-agreed-to-keep-hiking-rates-october-minutes-show/",
+    "https://www.fxstreet.com/news/boj-minutes-members-agree-central-bank-should-keep-raising-interest-rates-202612222356",
+    "https://investinglive.com/central-banks/boj-opinions-show-members-open-to-faster-hikes-if-inflation-risks-overshooting-2-target/",
+    "https://www.securities.io/bank-of-japan-releases-opinions-behind-september-rate-hike-to-1-25/",
+    "https://www.nri.com/en/media/column/nri_finsights/20261001.html",
+    "https://mufgresearch.com/fx/jpy-weekly-topics-21-december-2026"
+   ]
+  }
+ ]
+}
