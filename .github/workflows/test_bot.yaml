@@ -48,6 +48,11 @@ jobs:
           AIB_TOURNAMENT_ID: bot-testing-area
           FB_RUN_MINIBENCH: "false"
           FB_RUN_MARKET_PULSE: "false"
+      - name: Question timing fields (read-only)
+        if: inputs.stage == 't'
+        run: uv run python tools/_livetest/timing.py
+        env:
+          METACULUS_TOKEN: ${{ secrets.METACULUS_TOKEN }}
       - name: Show what the run changed (nothing is saved)
         if: always() && inputs.stage != 'm'
         run: |
