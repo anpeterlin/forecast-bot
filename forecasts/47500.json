@@ -1,0 +1,91 @@
+{
+ "question_id": 47500,
+ "type": "binary",
+ "created_at": "2026-12-24T21:54:30Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "probability_yes_percent": 4,
+   "rationale": "Resolution needs an official Lenovo/Motorola announcement between Dec 21, 2026 and Jan 7, 2027 PT of AI glasses with a price or a specific date/month/quarter for a market outside mainland China. Concepts and 'coming soon' do not count. In practice this hinges on Lenovo's CES 2027 releases (Jan 5-6) and the Sphere keynote (Jan 6).\n\nCurrent state: nothing qualifying has been announced or leaked. A Dec 23 check of Lenovo store pages found AI Glasses V1 listed only in China, the CES 2026 AI Glasses Concept with no price or date, and no Legion Glasses Gen 3. CES 2027 leaks for Lenovo/Motorola are already extensive and contain no glasses: Razr Flex, Moto AI Pin, Vision Buds Pro camera earbuds, Yoga Book, a foldable Windows tablet, Legion 7n and Project Hoverview. Motorola's AI-wearable push appears to be taking pin and earbud form. MIXED, an XR-focused outlet, obtained CES 2027 product details and led with the pin, which Lenovo lists as 'Coming Soon' with no price or date. Glasses-specific CES previews (Dec 13 and Dec 23) do not list Lenovo or Motorola.\n\nBase rate: Lenovo's commercial CES products nearly always leak beforehand, and its glasses efforts outside China have been concepts or display-only Legion Glasses. The July 2026 pivot to consumer AI wearables under Motorola, and speculation that Motorola glasses might launch 'in a few months', keep a tail alive. The CES 2026 glasses concept only leaked on Dec 31, 2025, so a late leak remains possible.\n\nPaths to YES: a surprise commercial Lenovo/Motorola AI glasses launch with price or availability (about 3%); a Legion Glasses successor marketed with AI features (about 1%); a V1 listing outside mainland China (under 0.5%). Even if glasses appear, a concept or 'coming soon' framing is likely.\n\nWould change my mind: a credible leak in the next week of Lenovo/Motorola glasses with a product name, price or regional availability.\n\nNot read: Lenovo StoryHub pages (fetch blocked), so there is no direct check of the newsroom for releases since Dec 21; secondary coverage through Dec 23 shows none.",
+   "key_evidence": [
+    "Dec 23, 2026 (Oxivue, checking Lenovo store pages): AI Glasses V1 listed only on Lenovo's China store; AI Glasses Concept has no price or date; no Legion Glasses Gen 3 found; Legion Glasses Gen 2 'Temporarily Unavailable' in UK/Ireland.",
+    "Dec 21-22, 2026 (MIXED exclusive, Android Authority, 9to5Google): Moto AI Pin leaked from CES 2027 product details; Lenovo lists it as 'Coming Soon' with no price or release date; no Lenovo/Motorola glasses mentioned.",
+    "Dec 15, 2026 (IT Home, citing Evan Blass): Motorola's leaked CES 2027 lineup is Vision Buds Pro camera earbuds and the Razr Flex foldable; no glasses.",
+    "Dec 21, 2026 (The Shortcut CES 2027 tracker): Lenovo items are Project Hoverview and an Intel Legion Go 2; Motorola teaser is 'A whole new way to flex'; no glasses or wearables listed.",
+    "Dec 13 and Dec 23, 2026 (Dymesty and vr.org glasses previews): neither lists Lenovo or Motorola glasses as confirmed or upcoming.",
+    "July 13, 2026 (Skarredghost, BigGo Finance): Lenovo shut its US XR unit and is shifting to consumer AI wearables within Motorola; Motorola glasses 'in a few months' was the author's speculation, not confirmed."
+   ],
+   "sources": [
+    "https://itwire.com/business-it-news/data/lenovo-returns-to-sphere-for-ces-2027-with-a-record-quarter-in-hand-and-a-shrinking-pc-market-at-its-back",
+    "https://9to5google.com/2026/12/22/leaked-motorola-moto-ai-pin-uses-a-physical-cover-to-block-the-camera/",
+    "https://finance.biggo.com/news/21eee862-b4ab-4f3b-a7dd-2e8e13205f51",
+    "https://oxivue.com/guides/lenovo-smart-glasses",
+    "https://dymesty.com/blogs/articles/ces-2027-smart-glasses-ai-wearables",
+    "https://www.ithome.com/1/042/276.htm",
+    "https://skarredghost.com/2026/07/13/lenovo-vr-layoffs/",
+    "https://vr.org/upcoming-smart-glasses-2027",
+    "https://www.theshortcut.com/p/ces",
+    "https://www.androidauthority.com/moto-ai-pin-leak-3749394/",
+    "https://mixed-news.com/en/motorola-moto-ai-pin-qira-camera-pendant/"
+   ]
+  },
+  {
+   "probability_yes_percent": 4,
+   "rationale": "Resolution needs an official Lenovo/Motorola announcement, between Dec 21, 2026 and Jan 7, 2027 PT, of AI glasses with a price or a specific availability date (date, month or quarter) for a market outside mainland China. A concept or a bare \"coming soon\" does not count. The one realistic venue is Tech World @ CES 2027 on Jan 6 and the accompanying press releases.\n\nCurrent state: nothing qualifying exists. A buyer's guide checked on Dec 23, 2026 found the AI Glasses V1 and Tianxi pair only on Lenovo's China store, no English-language page, and no release date for the CES 2026 concept. Outside China, only the Legion Glasses Gen 2 (display-only) is listed.\n\nRecent developments point away from glasses. Lenovo's CES 2027 lineup is leaking heavily, and the wearables in it are a Moto AI Pin and camera earbuds (Vision Buds Pro). MIXED, an XR-focused outlet citing Lenovo's CES 2027 materials, reported on Dec 21 that the pin is listed as \"Coming Soon\" with no price or date, and did not mention glasses. Two CES 2027 smart-glasses trackers (Dec 13–15) list no Lenovo or Motorola glasses. Lenovo's July 2026 statement on moving XR into Motorola spoke of \"AI-enabled wearables\" and never named glasses; the \"Motorola glasses within months\" idea was a blogger's inference.\n\nBase rate: Lenovo showed its glasses only as a concept at CES 2026, and has never priced AI glasses outside China. Even its flagship Motorola AI wearable is unpriced going into the show, so a priced, dated glasses launch would be a surprise.\n\nThe other side: the CES 2026 concept leaked only on Dec 31, 2025, so a late leak is still possible. Lenovo's event page promises \"innovative new AI-native devices\", and Lenovo usually gives price and availability for real products. A Legion Glasses successor marketed with AI features could also qualify. These keep the estimate above the floor.\n\nA credible leak of commercial Lenovo or Motorola glasses with pricing before Jan 6 would move this sharply up. I could not open the Lenovo Tech World @ CES 2027 press release itself (fetch blocked), so its contents come from the event page and secondary coverage. I found no market or bookmaker line for this event.",
+   "key_evidence": [
+    "Dec 23, 2026 (OXIVUE guide): no Lenovo AI glasses are priced or dated outside China; V1 and the Tianxi pair are China-store only, and the CES 2026 concept has no release date.",
+    "Dec 21, 2026 (MIXED exclusive): Lenovo's CES 2027 materials list the Moto AI Pin as \"Coming Soon\" with no price or release date; the report mentions no Lenovo or Motorola glasses.",
+    "Dec 11–23, 2026: the Motorola wearables leaking for CES 2027 are camera earbuds (Vision Buds Pro) and the AI pin; other Lenovo leaks cover a foldable tablet, Legion Go 2 and Razr Flex 27, with no glasses.",
+    "Dec 13–15, 2026: two CES 2027 smart-glasses trackers (Dymesty, Metaverse Watcher) list no Lenovo or Motorola glasses, confirmed or rumoured.",
+    "Jul 13, 2026: Lenovo's statement on shifting XR into Motorola refers to \"AI-enabled and AI-native consumer wearable devices\" and does not name glasses or give timing.",
+    "Lenovo's Tech World @ CES 2027 event page (read Dec 24, 2026) promises \"innovative new AI-native devices\" and \"breakthrough concepts\" but names no glasses."
+   ],
+   "sources": [
+    "https://itwire.com/business-it-news/data/lenovo-returns-to-sphere-for-ces-2027-with-a-record-quarter-in-hand-and-a-shrinking-pc-market-at-its-back",
+    "https://9to5google.com/2026/12/22/leaked-motorola-moto-ai-pin-uses-a-physical-cover-to-block-the-camera/",
+    "https://finance.biggo.com/news/21eee862-b4ab-4f3b-a7dd-2e8e13205f51",
+    "https://oxivue.com/guides/lenovo-smart-glasses",
+    "https://www.androidheadlines.com/2026/12/motorola-moto-ai-pin-leak-privacy-cover.html",
+    "https://www.notebookcheck.net/CES-2027-in-Las-Vegas-Dates-News-and-Product-Launches.1194081.0.html",
+    "https://mixed-news.com/en/motorola-moto-ai-pin-qira-camera-pendant/",
+    "https://www.metaversewatcher.io/ces-2027-smart-glasses-xr-tracker/",
+    "https://dymesty.com/blogs/articles/ces-2027-smart-glasses-ai-wearables",
+    "https://skarredghost.com/2026/07/13/lenovo-vr-layoffs/amp/",
+    "https://9to5google.com/2026/12/11/leaked-moto-buds-loop-have-a-camera/",
+    "https://www.world-today-news.com/motorola-razr-flex-earbuds-health-tech-hub-debut-ces/",
+    "https://www.lenovo.com/us/en/events/techworld/",
+    "https://www.androidauthority.com/moto-ai-pin-leak-3749394/"
+   ]
+  },
+  {
+   "probability_yes_percent": 3,
+   "rationale": "Resolution needs an official Lenovo/Motorola announcement, between Dec 21, 2026 and Jan 7, 2027 PT, of AI glasses with a price or a specific date/month/quarter for a market outside mainland China. Concepts and vague 'coming soon' timing do not count. In practice the only realistic path is Lenovo's CES press releases (Jan 5-6) or the Tech World @ CES 2027 keynote on Jan 6.\n\nCurrent state: I found no qualifying announcement or store listing. A Dec 23 store check (OXIVUE, a competitor, so treat as secondary) found Lenovo's AI Glasses V1 and Tianxi glasses still China-only, with the only non-China glasses listing being the display-only Legion Glasses Gen 2.\n\nDecisive evidence: Lenovo/Motorola's pre-circulated CES 2027 press materials are already leaking. The leaks cover a Moto AI Pin (listed only as 'Coming Soon', no price or date), camera earbuds (Vision Buds Pro), a Legion 7n laptop, a Yoga foldable concept and a rotating ThinkBook. None mentions glasses. MIXED, an XR-focused outlet that saw the materials, reported the pin and said nothing of glasses. Smart-glasses CES previews and rumour trackers from Dec 13-23 list Rokid, Xreal, Viture, RayNeo and others, but no Lenovo or Motorola glasses. Lenovo also laid off its US XR unit in July 2026 and moved AI wearables under Motorola, whose visible pipeline is the pin and earbuds.\n\nBase rate: Lenovo has launched priced glasses at CES before (Legion Glasses 2 in 2025), but its 2026 AI glasses were concept-only, and even the flagship new wearable for 2027 appears to lack a price or date.\n\nOther side: the leaked materials may be partial; Lenovo could surprise with a commercialised version of the 2026 concept, an AI-enabled Legion Glasses Gen 3, or an overseas listing for the V1. Nothing I found supports any of these, and a commercial glasses launch would be a prime leak target.\n\nWhat would change my mind: a credible leak before Jan 6 of Lenovo or Motorola AI glasses with pricing, or an embargo lift showing them in the CES line-up. I found no prediction market or bookmaker line for this question.",
+   "key_evidence": [
+    "Dec 22-23, 2026: MIXED, citing Lenovo/Motorola's pre-circulated CES 2027 press materials, reported the Moto AI Pin as 'Coming Soon' with no price or release date; no glasses were mentioned.",
+    "Dec 14-15, 2026: Evan Blass leaked the camera-equipped Motorola Vision Buds Pro for a possible Jan 6 debut; no glasses, no price or date.",
+    "Dec 23, 2026: OXIVUE's check of Lenovo stores found AI Glasses V1 (CNY 3,999) and Tianxi glasses China-only, with no dated launch outside China and no Legion Glasses Gen 3 page.",
+    "Dec 13-23, 2026: CES 2027 smart-glasses previews (Dymesty, NetEase/163, visionxo tracker, Engadget) list no Lenovo or Motorola glasses.",
+    "July 2026: Lenovo reportedly laid off its US XR business unit and centralised AI-native consumer wearables within Motorola.",
+    "Oct 7, 2026: Lenovo's Tech World @ CES 2027 release mentions 'wearables and emerging ambient devices' but names no glasses; the CES 2026 AI Glasses were concept-only with no price or date."
+   ],
+   "sources": [
+    "https://itwire.com/business-it-news/data/lenovo-returns-to-sphere-for-ces-2027-with-a-record-quarter-in-hand-and-a-shrinking-pc-market-at-its-back",
+    "https://9to5google.com/2026/12/22/leaked-motorola-moto-ai-pin-uses-a-physical-cover-to-block-the-camera/",
+    "https://oxivue.com/guides/lenovo-smart-glasses",
+    "https://www.163.com/dy/article/LEOUB6OO05118O92.html",
+    "https://www.engadget.com/2348055/what-to-expect-at-ces-2027/",
+    "https://vr.org/articles/lenovo-shutters-xr-business-ai-wearables-pivot-2026",
+    "https://www.phonearena.com/news/motorolas-moto-ai-pin-packs-a-clever-privacy-trick-and-two-color-options_id185752",
+    "https://www.androidheadlines.com/2026/12/motorola-moto-ai-pin-leak-privacy-cover.html",
+    "https://mixed-news.com/en/motorola-moto-ai-pin-qira-camera-pendant/",
+    "https://dymesty.com/blogs/articles/ces-2027-smart-glasses-ai-wearables",
+    "https://www.digitalcameraworld.com/tech/artificial-intelligence/motorolas-ai-pin-is-back-round-and-has-an-automatic-camera-cover-will-that-make-it-socially-acceptable",
+    "https://visionxo.com/rumors",
+    "https://news.lenovo.com/era-of-ai-abundance-devices-presence/",
+    "https://news.lenovo.com/pressroom/press-releases/tech-world-ces-2027-defining-the-next-era-of-hybrid-ai/",
+    "https://www.androidheadlines.com/2026/12/motorola-vision-buds-pro-leak.html",
+    "https://3dnews.ru/1134823/lenovo-pokazala-umnie-ochki-s-ii-oni-podskazivayut-perevodyat-i-chitayut-tekst-pered-glazami"
+   ]
+  }
+ ]
+}
