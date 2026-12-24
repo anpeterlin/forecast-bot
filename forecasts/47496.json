@@ -1,0 +1,107 @@
+{
+ "question_id": 47496,
+ "type": "binary",
+ "created_at": "2026-12-24T10:03:26Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "probability_yes_percent": 61,
+   "rationale": "Mechanics: YES needs a public declaration covering all three series (D, E, F) for the period ending Jan 29, 2027, announced Dec 20 – Jan 7 ET. As of the Dec 23 close no declaration had appeared (preferredstock.ai showed no upcoming dividend; latest IR release found is Oct 30). That is uninformative: the last five declarations all fell on Mondays (Dec 30 2024, Dec 29 2025, Mar 30, Jun 29, Oct 5 2026), so the candidate dates are Dec 28 and Jan 4. October's came exactly 10 days before the record date, so a Jan 15 record date implies announcement by about Jan 5. Timing risk conditional on declaring is small (~3%); the question is essentially whether the board declares.\n\nFor YES: every preferred dividend has been paid. On the Oct 30 call the CEO said the preferred dividend was not discussed at that board meeting and would be evaluated over the next couple of quarters, which suggests no imminent plan. The cost is roughly $10–12M a quarter against about $400M of cash and a stated path to about $700M by end of Q1 2027. The 10-Q reports covenant compliance and no going-concern language. Skipping would signal deeper distress to repo lenders and agency counterparties while bonds are heavily shorted.\n\nFor NO: the CEO explicitly called it a tool that is always available. Market stress has deepened since: common about $0.73, Series D/E at $4.75 (19% of par, down from about $7 on Nov 12), 2030 bonds near 68 cents, Fitch B+ on Rating Watch Negative with 1.1x liquidity coverage. About $889M of facilities mature by year-end, and lenders may press for cash retention. Deferring a cumulative preferred is cheap financing. October's one-week delay hints at board hesitation.\n\nBase rate: severely distressed REITs that had already suspended the common paid the next preferred dividend roughly 55–70% of the time (WPG, PREIT and iStar paid; Anthracite, Gramercy and Ashford stopped quickly). This is my recollection, not searched.\n\nNot read: Arbor's preferred-dividends page, IR news list and EDGAR filing index (access blocked); Seeking Alpha Dec 7 article and The Real Deal (fetch failed). A lender amendment, restructuring adviser or liquidity shortfall would move me lower; a Dec 28 release settles it.",
+   "key_evidence": [
+    "Oct 30, 2026 Q3 call: CEO said the preferred dividend was not discussed at that board meeting, is always a tool available, and will be evaluated over the next couple of quarters.",
+    "Oct 5, 2026: last preferred declaration came a week later than usual, exactly 10 days before the Oct 15 record date; the last five declarations were all on Mondays, making Dec 28 or Jan 4 the likely dates.",
+    "Dec 23, 2026 close: Series E $4.75 (19% of par), Series F $6.30, common about $0.73; no upcoming preferred dividend listed and no declaration found.",
+    "Dec 3, 2026: Fitch cut Arbor to B+ on Rating Watch Negative citing $275M of notes due March 2027 and $250M due October 2027; 2030 bonds near 68 cents per Bloomberg, Dec 8.",
+    "Oct 30, 2026: about $400M cash, target about $700M by end of Q1 2027; common dividend suspended, saving $31M a quarter; 10-Q reports covenant compliance at Sept 30 and no going-concern language.",
+    "Dec 4–23, 2026: only an 8-K on a director resignation and law-firm class-action notices; no restructuring, lender-amendment or preferred-suspension news found."
+   ],
+   "sources": [
+    "https://ir.arbor.com/news-releases/news-release-details/arbor-realty-trust-declares-preferred-stock-dividends-38",
+    "https://arbor.gcs-web.com/node/18836",
+    "https://www.sec.gov/Archives/edgar/data/0001253986/000125398626000062/abr-09302026xearningsrelea.htm",
+    "https://www.sec.gov/Archives/edgar/data/0001253986/000125398626000063/abr-20260930.htm",
+    "https://www.sec.gov/Archives/edgar/data/1253986/000125398626000069/abr-20261204.htm",
+    "https://stockanalysis.com/stocks/abr/transcripts/721401-q3-2026/",
+    "https://www.fool.com/earnings/call-transcripts/2026/10/30/arbor-realty-trust-abr-q3-2026-earnings-call-transcript/",
+    "https://finance.yahoo.com/markets/stocks/articles/5-insightful-analyst-questions-arbor-134136705.html",
+    "https://finance.yahoo.com/markets/stocks/articles/arbor-realty-trust-inc-abr-150405514.html",
+    "https://www.fool.com/earnings/takeaways/2026/12/08/arbor-3-key-takeaways-for-long-term-investors/",
+    "https://preferredstock.ai/symbol/ABR-P-E",
+    "https://preferredstock.ai/symbol/ABR-P-F",
+    "https://stockanalysis.com/stocks/abr.pre/dividend/",
+    "https://www.fa-mag.com/news/real-estate-clo-pioneer-sinks-into-crisis-after-90--stock-crash-89489.html",
+    "https://klaymantoskes.com/investigations/arbor-realty-trust-stock-falls-91-in-2026-after-common-dividend-suspension/",
+    "https://www.stock-world.de/arbor-realty-aktie-droht-die-anleihen-falle/",
+    "https://seekingalpha.com/article/4962284-arbor-realty-trust-common-dividend-gone-for-at-least-12-months",
+    "https://seekingalpha.com/symbol/ABR/comments?page=4",
+    "https://www.gurufocus.com/stock/ABR/summary",
+    "https://www.tipranks.com/news/company-announcements/arbor-realty-trust-braces-for-tough-earnings-trough",
+    "https://thecrereport.substack.com/p/arbor-realty-trust-suspended-its"
+   ]
+  },
+  {
+   "probability_yes_percent": 47,
+   "rationale": "Mechanics: YES needs a public declaration covering all three series (D, E, F) for the period ending Jan 29, 2027, announced Dec 20, 2026 - Jan 7, 2027 ET. As of Dec 24 nothing is declared: Arbor's preferred-dividends page lists Oct 30, 2026 as the latest payable date and its IR news page shows no release since Oct 30. That is not yet abnormal. The last five declarations all fell on Mondays (Dec 30 2024, Dec 29 2025, Mar 30, Jun 29, Oct 5 2026), so Dec 28 or Jan 4 are the natural dates and both are in the window. Jan 4 is also the last Monday giving 10 days' notice before a Jan 15 record date. I put about 6% of 'declares' scenarios after Jan 7 (later record date).\n\nThe real question is whether the board declares at all. Base rate: distressed REITs and mortgage REITs whose preferreds yield 30%+ while still current have split roughly evenly (iStar, NorthStar, RAIT, Washington Prime kept paying; Gramercy, Newcastle, Anthracite, Ashford stopped). This is from memory, not searched.\n\nFor paying: every dividend so far was paid; the cost is about $10-12M a quarter against roughly $400M cash; the Oct 30 liquidity bridge to about $700M by end-Q1 did not count preferred savings; no forbearance, covenant breach or going-concern language was found (Q3 10-Q reports covenant compliance).\n\nAgainst: on Oct 30 the CEO said the preferred dividend was not discussed at that board meeting but is 'always a tool' to evaluate 'over the next couple of quarters'. Since then the common fell from $2.14 to $0.73, Fitch cut to B+ on Rating Watch Negative (Dec 3), and Series E closed at $4.75 on Dec 23 (about 33% yield), pricing typical of an already-suspended preferred. A Dec 4 8-K reported a director leaving.\n\nI estimate P(declare) about 50%, times about 0.94 for timing.\n\nNot read: the Dec 7 Seeking Alpha article, The Real Deal's Fitch piece and the Yahoo call transcript (site errors); the EDGAR filing index (blocked). I found no December 8-K beyond Dec 4, but could not verify EDGAR directly. No market or bookmaker line exists.\n\nWould change my mind: a Dec 28 or Jan 4 press release (YES), or any 8-K on lender amendments or a suspension (NO).",
+   "key_evidence": [
+    "Dec 24, 2026: Arbor's preferred-dividends page shows the latest declaration as Oct 5, 2026 (record Oct 15, paid Oct 30); nothing for January 2027. The IR news page shows no press release since Oct 30, 2026.",
+    "Oct 30, 2026 (Q3 call): CEO Kaufman said the preferred dividend 'was not something we discussed at this Board meeting' but suspending it is 'always a tool that's out there' to evaluate 'over the next couple of quarters'.",
+    "Oct 30, 2026: management's liquidity bridge (about $400M cash to about $700M by end-Q1 2027, repaying $275M notes in March) counted about $60M from the common suspension and no preferred savings. Preferred dividends were $10.3M in Q3; Series F went floating on Oct 30.",
+    "Dec 3, 2026: Fitch downgraded Arbor to B+ from BB on Rating Watch Negative. Common closed at $0.73 on Dec 23, down from $2.14 on Oct 30.",
+    "Dec 23, 2026: Series E preferred closed at $4.75 (about 19% of par, about 33% current yield); Series D around $4.93, down about 10% in a month. No pre-declaration firming.",
+    "The last five declarations were all on Mondays (Dec 30 2024; Dec 29 2025; Mar 30, Jun 29, Oct 5 2026). Dec 28 and Jan 4 both fall inside the window, so timing risk is small if the board declares."
+   ],
+   "sources": [
+    "https://ir.arbor.com/investor-relations/dividends/preferred-dividends",
+    "https://ir.arbor.com/news-releases/news-release-details/arbor-realty-trust-declares-preferred-stock-dividends-38",
+    "https://ir.arbor.com/investor-relations/news",
+    "https://ir.arbor.com/static-files/00655a1a-7870-4971-8e0d-5af8226af7c7",
+    "https://equibles.com/stocks/abr/calls/2026-q3",
+    "https://finance.yahoo.com/markets/stocks/articles/arbor-realty-trust-inc-q3-204743444.html",
+    "https://finance.yahoo.com/markets/stocks/articles/arbor-realty-trust-inc-abr-150405514.html",
+    "https://klaymantoskes.com/investigations/arbor-realty-trust-stock-falls-91-in-2026-after-common-dividend-suspension/",
+    "https://247wallst.com/investing/2026/12/10/we-flagged-these-ultra-high-yields-as-cracking-heres-what-happened-next/",
+    "https://247wallst.com/investing/2026/11/03/arbor-realty-suspends-its-dividend-as-shares-plunge-73-in-2026/",
+    "https://www.bisnow.com/news/national/multifamily/battered-mortgage-reit-shares-plummet-arbor-suspends-dividend",
+    "https://stockanalysis.com/stocks/abr/history/?period=1Y",
+    "https://stockanalysis.com/stocks/abr.prd/dividend/",
+    "https://stockanalysis.com/stocks/abr.prd/",
+    "https://preferredstock.ai/symbol/ABR-P-E",
+    "https://www.metatrader.com/en/symbols/nyse/abr-pd",
+    "https://www.stocktitan.net/overview/ABR/",
+    "https://massive.com/quote/abr"
+   ]
+  },
+  {
+   "probability_yes_percent": 68,
+   "rationale": "Resolution: YES needs a public announcement between Dec 20, 2026 and Jan 7, 2027 (ET) that the board declared dividends on all three series (D, E, F) for the period ending Jan 29, 2027.\n\nCurrent state: nothing announced yet. Arbor's IR news and SEC-filings pages (copies from about Dec 22) show no news release since Oct 30 and no filing after a Dec 18 Form 3. That fits the usual timing: the last two January-payment declarations were announced Monday Dec 30, 2024 and Monday Dec 29, 2025, so Dec 28 is the natural date. October's release came Oct 5, exactly 10 days before the Oct 15 record date; the same lag gives Jan 5, still inside the window. I put about 3-5% on a declaration that slips past Jan 7.\n\nBase rate: a distressed REIT that suspended its common dividend but paid the preferred usually pays the preferred the next quarter too, roughly 80%+ in ordinary stress. In crisis-level cases (2008-09 analogues) suspension within a quarter was closer to a coin flip; that is from memory, not looked up.\n\nFor YES: the payment is about $10-12M a quarter against $440M of cash. Management's plan to reach about $700M by end-Q1 2027 and repay the $275M March notes did not assume suspending the preferred. The Q3 10-Q reports covenant compliance and no going-concern language, and describes the Series F reset as raising preferred dividend requirements. Suspension would be a further distress signal to lenders and CLO investors.\n\nFor NO: on the Oct 30 call the CEO said the preferred dividend was not discussed at that board meeting but is a tool to evaluate over the next couple of quarters. Since then Fitch cut Arbor to B+ on Rating Watch Negative (Dec 3), the common fell from $2.14 to $0.67, the 2030 notes traded near 68 cents, and Bloomberg described a crisis. Preferreds near 20% of par show the market sees real suspension or restructuring risk.\n\nI estimate about 71% that they declare, less timing risk, giving 68%.\n\nNot read: the preferred dividends page and StockTitan's ABR listing (blocked), the Dec 7 Seeking Alpha article, The Real Deal and Bloomberg (fetch failed). No market or bookmaker line found. A suspension or deferral release, or silence through Jan 5, would move this sharply.",
+   "key_evidence": [
+    "About Dec 22, 2026: Arbor's IR news page shows no release since Oct 30, and its SEC-filings page shows nothing after a Dec 18 Form 3 (new General Counsel) — no declaration or suspension announced yet.",
+    "Prior January-payment declarations were announced Monday Dec 30, 2024 and Monday Dec 29, 2025; the October 2026 one came Oct 5, exactly 10 days before the Oct 15 record date (the Q3 10-Q, as summarised, dates the board declaration Sept 28).",
+    "Oct 30, 2026 Q3 call: asked about the preferred dividend, the CEO said \"It's not something we discussed at this Board meeting\" and called it a tool to evaluate over the next couple of quarters.",
+    "Q3 10-Q (Sept 30, 2026): $439.7M cash, preferred dividends $10.3M a quarter, in compliance with all financial covenants, no going-concern language; management targets about $700M of cash by end-Q1 2027 to repay $275M of March 2027 notes.",
+    "Dec 3, 2026: Fitch downgraded Arbor to B+ from BB, Rating Watch Negative, citing $525M of 2027 unsecured maturities; Dec 8 Bloomberg report: 2030 notes at about 68 cents, company described as in crisis.",
+    "Common stock fell from $2.14 (Oct 30) to $0.67 (Dec 14, 2026); Series D and E preferreds were near $5.10-$5.20 against $25 par on Dec 11 (from the question background)."
+   ],
+   "sources": [
+    "https://ir.arbor.com/news-releases/news-release-details/arbor-realty-trust-declares-preferred-stock-dividends-38",
+    "https://www.stocktitan.net/news/ABR/arbor-realty-trust-declares-preferred-stock-e5cmh4k62ws2.html",
+    "https://www.globenewswire.com/news-release/2025/12/29/3211145/0/en/Arbor-Realty-Trust-Declares-Preferred-Stock-Dividends.html",
+    "https://in.investing.com/news/company-news/arbor-realty-trust-declares-preferred-stock-dividends-93CH-5167398",
+    "https://ir.arbor.com/investor-relations/news",
+    "https://ir.arbor.com/investor-relations/sec-filings",
+    "https://ir.arbor.com/node/19051/html",
+    "https://www.sec.gov/Archives/edgar/data/1253986/000125398626000069/abr-20261204.htm",
+    "https://ir.arbor.com/static-files/00655a1a-7870-4971-8e0d-5af8226af7c7",
+    "https://www.fool.com/earnings/call-transcripts/2026/10/30/arbor-realty-trust-abr-q3-2026-earnings-call-transcript/",
+    "https://www.tradingkey.com/news/transcripts/262261469-",
+    "https://www.gurufocus.com/news/9161297/arbor-realty-trust-inc-abr-q3-2026-earnings-call-highlights-dividend-suspended-as-nonperforming-assets-climb-to-125-billion",
+    "https://seekingalpha.com/article/4962284-arbor-realty-trust-common-dividend-gone-for-at-least-12-months",
+    "https://seekingalpha.com/symbol/ABR/comments?page=4",
+    "https://klaymantoskes.com/investigations/arbor-realty-trust-stock-falls-91-in-2026-after-common-dividend-suspension/",
+    "https://www.fa-mag.com/news/real-estate-clo-pioneer-sinks-into-crisis-after-90--stock-crash-89489.html",
+    "https://247wallst.com/investing/2026/12/10/we-flagged-these-ultra-high-yields-as-cracking-heres-what-happened-next/",
+    "https://tldrdailynews.com/news/business/business/arbor-realty-trust-enters-crisis-after-90percent-stock-plunge-wltg9qym-o"
+   ]
+  }
+ ]
+}
