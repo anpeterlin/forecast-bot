@@ -1,0 +1,223 @@
+{
+ "question_id": 47498,
+ "type": "numeric",
+ "created_at": "2026-12-24T15:54:13Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "percentiles": [
+    {
+     "percentile": 5,
+     "value": 311
+    },
+    {
+     "percentile": 10,
+     "value": 317.5
+    },
+    {
+     "percentile": 20,
+     "value": 325
+    },
+    {
+     "percentile": 30,
+     "value": 330.5
+    },
+    {
+     "percentile": 40,
+     "value": 334.5
+    },
+    {
+     "percentile": 50,
+     "value": 338
+    },
+    {
+     "percentile": 60,
+     "value": 341.5
+    },
+    {
+     "percentile": 70,
+     "value": 345.5
+    },
+    {
+     "percentile": 80,
+     "value": 351
+    },
+    {
+     "percentile": 90,
+     "value": 360
+    },
+    {
+     "percentile": 95,
+     "value": 368.5
+    }
+   ],
+   "key_evidence": [
+    "Dec 23, 2026 close was $337.98 (Tickeron snapshot and a Dec 24 MarketBeat-syndicated article agree); Dec 24 intraday quotes were about $338.0-338.5 (Stocktwits, Kraken), essentially flat.",
+    "Post-CRL path: Dec 15 $388.65, Dec 16 $355.35 (-8.6%), Dec 18 $314.19 (-13.1% after FDA published the CRL), Dec 21 $339.62 (+8.1%), Dec 22 about $333 (implied by a +1.4% move on Dec 23), Dec 23 $337.98.",
+    "Dec 21, 2026 8-K: Praxis finished negotiating postmarketing requirements/commitments for ulixacaltamide with FDA; review 'progressing as expected', target action date Jan 29, 2027 (after the question window).",
+    "EMERALD (relutrigine) database not yet locked; topline now guided to Q1 2027 (RTTNews, Dec 16), so no scheduled catalyst falls on or before Dec 29.",
+    "Only about 2.4 trading sessions remain (rest of the Dec 24 half-day, Dec 28, Dec 29), in thin holiday trading; ordinary early-December daily moves were roughly 3%.",
+    "Analyst actions after the CRL were mostly small target trims with Buy ratings kept (RBC $446, Baird $546, UBS $695); Wedbush cut to $178 Underperform on Dec 22. Shareholder-investigation law-firm notices appeared Dec 23."
+   ],
+   "rationale": "Resolution: Yahoo Finance 'Close' for PRAX on Dec 29, 2026. I could not open Yahoo's history page (permission request timed out) and its quote page returned a stale October copy, so the current level comes from secondary sources: a Dec 23 close of $337.98 and Dec 24 intraday quotes near $338.\n\nBase rate: with about 2.4 trading sessions left, the stock's own volatility dominates. Ordinary daily moves in early December were around 3%; the CRL days were -8.6%, -13.1% and +8.1%, but the last two sessions were only about -2% and +1.4%, so volatility is decaying into holiday trading. I assume roughly 3.2% per day, giving a horizon sigma of about 5% (around $17), centred on $338 with no drift.\n\nCatalysts: none are scheduled before Dec 29. The ulixacaltamide action date is Jan 29, 2027 and EMERALD topline is guided to Q1 2027. The main unscheduled risk is an early ulixacaltamide approval, since postmarketing negotiations are already complete. I put that at roughly 2-4% inside the window, worth perhaps +15-25%, so the right tail is slightly fatter. Downside tail risks are further negative relutrigine disclosures or a general biotech selloff; the lawsuit notices are noise.\n\nOther side: the stock swung ±10% three times in the past seven sessions, so the realised-volatility regime could persist, and that is why the 5-95 band spans about ±8-9% and not ±5%. Conversely, holiday sessions are often very quiet, which argues against going wider.\n\nWhat would change my mind: an FDA action on ulixacaltamide before Dec 29, a new 8-K on the relutrigine path, or a Dec 24 close far from $338.\n\nBlocked or unavailable pages: finance.yahoo.com/quote/PRAX/history/, stockanalysis.com/stocks/prax/history/ and the Dec 15 GlobeNewswire release were not retrievable; Google Finance and the stockhouse.com notice also failed. Exact Dec 17 and Dec 22 closes were not found directly (Dec 17 is about $361.5 and Dec 22 about $333, both back-calculated from reported percentage moves).",
+   "sources": [
+    "https://www.sec.gov/Archives/edgar/data/0001689548/000168954826000101/prax-20261221.htm",
+    "https://www.gurufocus.com/news/9264664/prax-stock-falls-10-as-fda-publishes-relutrigine-letter",
+    "https://www.gurufocus.com/news/9264666/prax-shares-slip-as-relutrigine-fda-letter-proves-tougher",
+    "https://stocktwits.com/news-articles/markets/equity/praxis-says-fda-review-of-essential-tremor-drug-remains-on-track-for-january-2027-days-after-agency-rejected-epilepsy-drug/cNdQLrURaEX",
+    "https://tickeron.com/blogs/why-is-praxis-precision-medicines-prax-stock-up-9-53-today-71298/",
+    "https://www.ad-hoc-news.de/boerse/news/nebenwerte/praxis-precision-medicines-stock-gets-fda-relutrigine-setback/70698547",
+    "https://www.watchlistnews.com/praxis-precision-medicines-nasdaqprax-stock-jumps-8-8-should-you-buy/11349255.html",
+    "https://www.thecerbatgem.com/2026/12/24/investment-analysts-weekly-ratings-updates-for-praxis-precision-medicines-prax.html",
+    "https://www.dailypolitical.com/2026/12/22/praxis-precision-medicines-nasdaqprax-given-new-178-00-price-target-at-wedbush.html",
+    "https://stocktwits.com/symbol/PRAX",
+    "https://www.kraken.com/stocks/prax",
+    "https://www.tradingview.com/symbols/NASDAQ-PRAX/",
+    "https://www.rttnews.com/3723569/praxis-provides-regulatory-update-on-ulixacaltamide-and-relutrigine-programs-stock-down.aspx",
+    "https://biospace.com/press-releases/praxis-precision-medicines-provides-corporate-update-and-reports-third-quarter-2026-financial-results",
+    "https://investor.wedbush.com/wedbush/quote?Symbol=nq%3Aprax",
+    "https://finance.yahoo.com/quote/PRAX",
+    "https://www.cnn.com/markets/stocks/PRAX"
+   ]
+  },
+  {
+   "percentiles": [
+    {
+     "percentile": 5,
+     "value": 304
+    },
+    {
+     "percentile": 10,
+     "value": 312
+    },
+    {
+     "percentile": 20,
+     "value": 321.5
+    },
+    {
+     "percentile": 30,
+     "value": 328
+    },
+    {
+     "percentile": 40,
+     "value": 333.5
+    },
+    {
+     "percentile": 50,
+     "value": 338
+    },
+    {
+     "percentile": 60,
+     "value": 342.5
+    },
+    {
+     "percentile": 70,
+     "value": 348
+    },
+    {
+     "percentile": 80,
+     "value": 355
+    },
+    {
+     "percentile": 90,
+     "value": 365.5
+    },
+    {
+     "percentile": 95,
+     "value": 375
+    }
+   ],
+   "key_evidence": [
+    "Dec 24, 2026, 10:45 AM ET (Yahoo quote page): PRAX at $338.09, previous close $337.98, day range $332.66-$341.02.",
+    "Dec 23, 2026 close $337.98, confirmed by a second source (Cerbat Gem, Dec 24).",
+    "Recent closes (QuiverQuant): Dec 17 $361.55; Dec 18 $314.19 (-13.1% after the FDA published the relutrigine CRL); Dec 21 $339.62 (+8%); Dec 22 $333.27.",
+    "Realised daily volatility over Dec 2-23 was about 5.6% including event days and about 3.6% excluding the three largest moves.",
+    "Dec 21, 2026: company said the ulixacaltamide review is on track with the target action date unchanged at Jan 29, 2027; EMERALD results are expected in early 2027. I found no scheduled catalyst before Dec 29.",
+    "Only about 2.3 trading sessions remain: the rest of the Dec 24 half-day, Dec 28 and Dec 29."
+   ],
+   "rationale": "Resolution: the Yahoo Finance \"Close\" for PRAX on Dec 29, 2026. The Yahoo history page was blocked, so I used Yahoo's quote page plus QuiverQuant and TipRanks price histories. QuiverQuant shows the Dec 8 close as $371.00 versus $374.47 in the question, so small cross-source differences exist but are immaterial.\n\nCurrent state: PRAX closed at $337.98 on Dec 23 and traded at about $338 mid-morning Dec 24. The stock fell from $388.65 on Dec 15 to $314.19 on Dec 18 on the relutrigine CRL and its publication, then rebounded to the high $330s and has steadied (-1.9% and +1.4% on the last two days).\n\nBase rate: with no drift, the median is the current price of about $338. Non-event daily volatility is about 3.6-4%, which over roughly 2.3 sessions gives a standard deviation near 6% (about $20). I widened the tails slightly for a still-elevated volatility regime and thin holiday trading.\n\nEvents: nothing is scheduled before Dec 29. The ulixacaltamide decision is due Jan 29, 2027 and EMERALD data in early 2027. Tail risks are an early FDA action on ulixacaltamide (my estimate is 1-2% in this window, with a move of 30% or more either way), further relutrigine news from the ongoing FDA discussions, or a financing. Law-firm investigation notices are noise. The stock is up about 15% year to date, so tax-loss selling pressure is limited.\n\nOther forecasts: analyst targets ($178 to $1,201, average about $700) are 12-month views and say little about a three-day horizon. I did not find options-implied volatility.\n\nWhat would change my mind: an 8-K or FDA announcement before Dec 29, or a large move on the Dec 24 close or Dec 28 that would shift the centre.\n\nBlocked URLs (not read): https://finance.yahoo.com/quote/PRAX/history/ and the Dec 15 GlobeNewswire release.",
+   "sources": [
+    "https://finance.yahoo.com/quote/prax",
+    "https://www.quiverquant.com/stock/PRAX/historical-prices/",
+    "https://www.tipranks.com/stocks/prax/historical-prices",
+    "https://www.gurufocus.com/news/9264664/prax-stock-falls-10-as-fda-publishes-relutrigine-letter",
+    "https://www.gurufocus.com/news/9264621/prax-shares-fall-10-on-crl-analyst-sees-emerald-path",
+    "https://www.gurufocus.com/news/9264666/prax-shares-slip-as-relutrigine-fda-letter-proves-tougher",
+    "https://www.gurufocus.com/news/9265994/praxis-precision-prax-stock-is-up-92-today-rebound-after-fda-rejection",
+    "https://www.ibtimes.com.au/praxis-shares-rebound-after-fda-epilepsy-drug-rejection-1881347",
+    "https://www.tipranks.com/news/the-fly/praxis-precision-shares-up-10-as-company-continues-discussions-with-fda-thefly-news",
+    "https://www.investing.com/news/analyst-ratings/praxis-precision-medicines-stock-rating-maintained-by-hc-wainwright-on-relutrigine-data-review-93CH-5100004",
+    "https://www.thecerbatgem.com/2026/12/24/investment-analysts-weekly-ratings-updates-for-praxis-precision-medicines-prax.html"
+   ]
+  },
+  {
+   "percentiles": [
+    {
+     "percentile": 5,
+     "value": 308
+    },
+    {
+     "percentile": 10,
+     "value": 316
+    },
+    {
+     "percentile": 20,
+     "value": 324.5
+    },
+    {
+     "percentile": 30,
+     "value": 329.8
+    },
+    {
+     "percentile": 40,
+     "value": 333.8
+    },
+    {
+     "percentile": 50,
+     "value": 337.3
+    },
+    {
+     "percentile": 60,
+     "value": 340.8
+    },
+    {
+     "percentile": 70,
+     "value": 345
+    },
+    {
+     "percentile": 80,
+     "value": 350.5
+    },
+    {
+     "percentile": 90,
+     "value": 359.5
+    },
+    {
+     "percentile": 95,
+     "value": 368
+    }
+   ],
+   "key_evidence": [
+    "Dec 23, 2026 close $337.98; Dec 24 intraday about $337.41 (open $336.40, range $332.66-$341.02, early volume 43k) per Motley Fool quote page; TradingView showed $336.70.",
+    "Post-CRL closes: Dec 15 $388.65, Dec 16 $355.35, Dec 18 $314.19 (-13.1% after FDA published the CRL), Dec 21 $339.62 (+8.1% after 8-K with Nov 5 FDA meeting documents), Dec 22 $333.27 (-1.9%). Daily moves are shrinking.",
+    "Typical daily move is about 2.2% (GuruFocus, Dec 21); recent realised volatility is far higher but decaying.",
+    "Remaining sessions: rest of the Dec 24 half day, then Dec 28 and Dec 29 (market closed Dec 25), about 2.5 trading days.",
+    "No scheduled catalyst before Dec 29: ulixacaltamide PDUFA is Jan 29, 2027, EMERALD unblinding expected Q1 2027, company in a quiet period while disputing the CRL with FDA (Benzinga, Dec 16).",
+    "Only Dec 22-24 news found: Wedbush cut target to $178 (Underperform, Dec 22) and law-firm investigation notices; sell-side consensus target about $698 with 19 of 20 ratings Buy or better."
+   ],
+   "rationale": "Resolution is the Yahoo Finance \"Close\" for PRAX on Tuesday Dec 29, 2026. I could not open Yahoo's history page or other price-history pages (blocked), so closes were reconstructed from dated secondary sources that agree with each other: $314.19 on Dec 18, $339.62 on Dec 21, $333.27 on Dec 22, $337.98 on Dec 23, and about $337 mid-morning on Dec 24.\n\nAbout 2.5 trading days remain. With no drift assumed, the median sits at the current price, about $337. For spread, the stock's normal daily move is about 2.2% (roughly 2.8% daily sigma), but it has just had -8.6%, -13.1% and +8.1% days, so volatility is elevated though fading (last three sessions: -1.9%, +1.4%, about -0.2%). I used roughly 3% daily sigma, giving about 4.7% over the window, and fattened the tails slightly.\n\nNo scheduled event falls inside the window: the ulixacaltamide action date is Jan 29, 2027 and the EMERALD readout is Q1 2027. Holiday-week trading is usually thin and quiet. Tail risks are unscheduled: an FDA or company update on the relutrigine dispute (plausibly +/-10%), an early ulixacaltamide decision either way, or M&A. I put only a few percent on any of these landing in three sessions.\n\nArguing the other side: the two big post-CRL legs came on document releases nobody had scheduled, and another could follow; the stock also bounced hard on Dec 21, so the dip-buying may not be finished. That is why the 5-95 range is about -9% to +9% rather than the +/-7.7% a plain 4.7% sigma would give.\n\nWhat would change my view: any Praxis 8-K or FDA communication before Dec 29, or a Dec 24 close far from $337.",
+   "sources": [
+    "https://www.fool.com/quote/NASDAQ/PRAX",
+    "https://www.tradingview.com/symbols/NASDAQ-PRAX/",
+    "https://www.gurufocus.com/news/9264664/prax-stock-falls-10-as-fda-publishes-relutrigine-letter",
+    "https://www.gurufocus.com/news/9265994/praxis-precision-prax-stock-is-up-92-today-rebound-after-fda-rejection",
+    "https://www.gurufocus.com/news/9266118/prax-updates-fda-talks-on-relutrigine-as-shares-rise",
+    "https://www.gurufocus.com/news/9267579/prax-maintained-at-underperform-by-wedbush-pt-178",
+    "https://defenseworld.net/2026/12/23/praxis-precision-medicines-nasdaqprax-price-target-cut-to-178-00-by-analysts-at-wedbush.html",
+    "https://www.marketbeat.com/instant-alerts/price-praxis-precision-medicines-nasdaq-prax-stock-jumps-88-still-a-buy-2026-12-21/",
+    "https://tickeron.com/blogs/why-is-praxis-precision-medicines-prax-stock-up-9-53-today-71298/",
+    "https://www.benzinga.com/news/fda/26/12/64201481/fda-stalls-praxis-precision-epilepsy-therapy-analyst-still-calls-stock-undervalued"
+   ]
+  }
+ ]
+}
