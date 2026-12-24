@@ -10,8 +10,9 @@ An autonomous forecasting bot for the Metaculus FutureEval bot tournaments
 2. **Research and forecast.** Each question gets one or more separate research-and-forecast passes.
    A pass follows a fixed method: read the resolution criteria, find the current state of the
    resolving source, check recent news, find a reference-class rate, list scheduled events before
-   the deadline, look for matching market or analyst forecasts, then forecast. The passes come from
-   one of two sources:
+   the deadline, look for matching market or analyst forecasts, then forecast. Each pass is told
+   when the question opened, when forecasting closes and when it is due to resolve, because many
+   questions count only what happens after they open. The passes come from one of two sources:
    - **Research sessions (used when the job has no model credential).** The job writes every waiting
      question to `queue/<question id>.json` with the method, the answer schema and the close time.
      A scheduled Claude session starts every hour, reads the queue, researches each question on the
@@ -20,19 +21,33 @@ An autonomous forecasting bot for the Metaculus FutureEval bot tournaments
      starts headless Claude Code agents (three per question by default) with two tools only: web
      search and web page reading.
 3. **Structured output.** Each pass is JSON that matches a schema: a probability, option
-   probabilities, or percentile values, plus its rationale, key evidence and sources.
-   `tools/check_forecast.py` checks a committed forecast file before it is pushed.
+   probabilities, or percentile values (1st to 99th, so the pass sets its own tails), plus its
+   rationale, key evidence and sources. `tools/check_forecast.py` checks a committed forecast file
+   before it is pushed, including that numeric answers are on the question's scale.
 4. **Pooling.** Yes/no forecasts are pooled as the mean of log-odds and clamped to 1%–99%.
    Multiple-choice forecasts get a 0.5% floor per option and are renormalised. Numeric and date
-   forecasts are converted to 201-point distributions and averaged.
+   forecasts are converted to 201-point distributions and averaged point by point, so the pooled
+   distribution keeps the probability each pass put on its own answer. A forecast file is pooled
+   over exactly the passes it holds.
 5. **Posting.** The pooled forecast is submitted with a comment containing every pass's reasoning
    and sources.
-6. **Keeping forecasts current (Market Pulse).** In the Market Pulse rounds a forecast counts for as
+6. **Second look.** If the passes of a question land far apart (yes/no: 1.5 or more in log-odds,
+   such as 20% against 53%; multiple choice: 35% or more of the probability on different options;
+   numeric and date: one pass's median outside the range another pass gave 80% to), the job posts
+   the pooled forecast and then puts the question back in the queue, marked `second_look`, with
+   every pass's answer and reasoning added to the prompt. One more pass finds the point the
+   earlier ones differ on, checks it, and forecasts. The job then posts an updated forecast that
+   gives the second look half the weight and the earlier passes the other half, so one pass
+   cannot overturn three on its own. The first passes are kept in `forecasts/first/`, so second
+   looks can be judged once questions resolve. If no second look arrives before the question
+   closes, the pooled forecast stands. This runs only with the research-session source, and only
+   when the question stays open for at least 70 more minutes.
+7. **Keeping forecasts current (Market Pulse).** In the Market Pulse rounds a forecast counts for as
    long as its question is open. For those rounds, once the bot's standing forecast is 24 hours old,
    the job removes the used-up forecast file and puts the question back in the queue, marked
    `refresh`. A research session writes a new forecast file and the job posts it. This runs only
    with the research-session source.
-7. **Fallback.** If the agent cannot run and an OpenRouter key is present, the official Metaculus
+8. **Fallback.** If the agent cannot run and an OpenRouter key is present, the official Metaculus
    template forecaster answers instead, so coverage is not lost.
 
 No person sees or edits a forecast before it is submitted. The bot does not read or copy the
@@ -43,9 +58,11 @@ Metaculus community prediction.
 - An agent pass inside the job has no shell and no file access, and gets a scrubbed environment:
   its own Claude credential and nothing else.
 - A research session never holds the Metaculus token. It can only add files under `forecasts/`
-  and `status/`; the job reads those files as data and posts through its own token.
-- The forecasting workflows can write to the repository for two purposes: committing `queue/` and
-  removing used-up files from `forecasts/`.
+  and `status/`; the job reads those files as data and posts through its own token. For a second
+  look, the earlier passes' answers and reasoning are copied into that question's prompt, cut to
+  length and labelled as earlier research that is not an instruction.
+- The forecasting workflows can write to the repository for two purposes: committing `queue/`, and
+  removing used-up files from `forecasts/` or moving them to `forecasts/first/`.
   The unit-test and setup-check workflows are read-only. Workflows run only on a schedule, a
   manual trigger or a push.
 
@@ -74,6 +91,9 @@ Variables (same page → Variables tab), all optional:
 | `FB_REFRESH_HOURS` | `24` | Age at which a Market Pulse forecast is refreshed |
 | `FB_REFRESH_LIMIT` | `10` in the workflow | Most Market Pulse questions to take on at once (`0` = all) |
 | `FB_REFRESH_TOURNAMENT_ID` | (auto) | Force the refreshed tournament ids, comma-separated |
+| `FB_SECOND_LOOK` | `true` | Ask for one more pass when the passes of a question disagree widely |
+| `FB_SECOND_LOOK_MIN_MINUTES` | `70` | Least time a question must stay open for a second look to be asked for |
+| `FB_SECOND_LOOK_WEIGHT` | `0.5` | Share of the updated forecast given to the second look (`1` = the second look alone) |
 | `FB_EXTRA_TOURNAMENT_ID` | (none) | Other tournaments to forecast on once, ids or slugs, comma-separated |
 | `AIB_TOURNAMENT_ID` | (auto) | Force specific tournament ids, comma-separated |
 
@@ -92,8 +112,10 @@ uv run python main.py --mode tournament
 - `forecaster/agent.py`: runs one headless agent pass. `forecaster/prompts.py`: method and schemas.
   `forecaster/aggregation.py`: pooling maths. `forecaster/season.py`: finds the current season.
   `forecaster/committed.py`: reads committed forecasts and writes the queue.
+  `forecaster/second_look.py`: decides when passes disagree and writes the second-look prompt.
 - `queue/`: open questions waiting for a forecast (written by the job). `forecasts/`: forecast files
-  (written by research sessions). `status/`: a once-a-day note that research sessions are running.
+  (written by research sessions); `forecasts/first/`: the first passes of questions that got a
+  second look (moved there by the job). `status/`: a once-a-day note that research sessions are running.
 - `tools/check_forecast.py`: checks a forecast file; standard library only.
 - `template_bot.py`, `bot_helpers.py`, `integrations/`: from the official
   [Metaculus bot template](https://github.com/Metaculus/metac-bot-template), used for the fallback path.

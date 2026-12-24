@@ -8,6 +8,12 @@ and its reasoning. The passes are pooled (log-odds mean for yes/no questions,
 averaged distributions for numeric ones), and the forecast plus the reasoning of
 every pass is posted to Metaculus. No person sees or edits a forecast.
 
+When the job has no model credential it posts forecasts that a separate research
+session committed to forecasts/ instead (see forecaster/committed.py). In that mode,
+when the passes of a question disagree widely, one more pass is asked to settle the
+point they differ on, and the posted forecast is updated with that pass given half
+the weight (see forecaster/second_look.py).
+
 If the agent path is unavailable (no Claude credential, plan limit reached) and an
 OpenRouter key is set, the bot falls back to the official Metaculus template
 forecaster so questions are still covered.
@@ -43,9 +49,16 @@ from forecasting_tools import (  # noqa: E402
 )
 from forecasting_tools.data_models.multiple_choice_report import PredictedOption  # noqa: E402
 
-from forecaster import committed, prompts  # noqa: E402
+from forecaster import committed, prompts, second_look  # noqa: E402
 from forecaster.agent import AgentConfig, AgentUnavailable, agent_credentials_present, run_agent  # noqa: E402
-from forecaster.aggregation import aggregate_binary, clamp, clean_percentiles, normalize_options  # noqa: E402
+from forecaster.aggregation import (  # noqa: E402
+    aggregate_binary,
+    clamp,
+    clean_percentiles,
+    mean_cdf,
+    normalize_options,
+    within_reach,
+)
 from forecaster.season import current_tournaments, extra_tournaments, refresh_tournaments  # noqa: E402
 from template_bot import FallTemplateBot2026  # noqa: E402
 
@@ -59,6 +72,13 @@ RUNS_PER_QUESTION = int(os.getenv("FB_RUNS_PER_QUESTION", "3"))
 OPTION_FLOOR = float(os.getenv("FB_OPTION_FLOOR", "0.005"))
 REFRESH_HOURS = float(os.getenv("FB_REFRESH_HOURS", "24"))
 REFRESH_LIMIT = int(os.getenv("FB_REFRESH_LIMIT", "0") or 0)  # most questions to take on per refreshed tournament; 0 = all
+SECOND_LOOK = os.getenv("FB_SECOND_LOOK", "true").strip().lower() != "false"  # one more pass when the passes disagree
+# A second look is asked for only if the question stays open this long: the wait for the next
+# hourly research session, the research itself, and the posting run.
+SECOND_LOOK_MIN_MINUTES = float(os.getenv("FB_SECOND_LOOK_MIN_MINUTES", "70") or 70)
+# Share of the posted forecast that a second look gets; the passes it reconciles keep the rest.
+# Half is the cautious setting while there are no resolved questions to judge second looks by.
+SECOND_LOOK_WEIGHT = max(0.0, min(1.0, float(os.getenv("FB_SECOND_LOOK_WEIGHT", "0.5") or 0.5)))
 
 
 def has_fallback_llm() -> bool:
@@ -81,6 +101,7 @@ class AgentForecaster(FallTemplateBot2026):
         self._agent_cfg = agent_config or AgentConfig()
         self._fallback_research_cache: dict[str, str] = {}
         self._fallback_lock = asyncio.Lock()
+        self.second_look_pools: dict[int, list[dict[str, Any]]] = {}  # question id -> the earlier passes its second look is pooled with
 
     # ------------------------------------------------------------------ research
     async def run_research(self, question: MetaculusQuestion) -> str:
@@ -127,15 +148,37 @@ class AgentForecaster(FallTemplateBot2026):
             parts.append("Sources:\n" + "\n".join(f"- {s}" for s in sources))
         return "\n\n".join(p for p in parts if p)
 
+    def _earlier_predictions(self, question: MetaculusQuestion) -> list[PredictionTypes]:
+        """The earlier passes a second look on this question is pooled with, as predictions; empty for any other forecast."""
+        found = self.second_look_pools.get(int(question.id_of_question or 0))
+        usable: list[PredictionTypes] = []
+        for output in found if isinstance(found, list) else []:
+            try:
+                usable.append(to_prediction(output, question))
+            except Exception:  # an earlier pass that cannot be read is left out
+                continue
+        return usable
+
+    def _reasoning(self, question: MetaculusQuestion, headline: str, out: dict[str, Any]) -> str:
+        text = self._explain(headline, out)
+        earlier = len(self._earlier_predictions(question))
+        if earlier:
+            text += (
+                f"\n\nThis pass is a second look. The {earlier} earlier {'passes' if earlier > 1 else 'pass'} disagreed, and it was asked "
+                f"to settle the point they differ on. The posted forecast gives it {SECOND_LOOK_WEIGHT:.0%} of the weight and the earlier "
+                f"{'passes' if earlier > 1 else 'pass'} the rest."
+            )
+        return text
+
     # ------------------------------------------------------------------ binary
     async def _run_forecast_on_binary(self, question: BinaryQuestion, research: str) -> ReasonedPrediction[float]:
         try:
             res = await self._pass(question, prompts.binary_prompt(question), prompts.BINARY_SCHEMA)
         except AgentUnavailable as e:
             return await self._fallback(question, e, super()._run_forecast_on_binary)
-        p = clamp(float(res["output"]["probability_yes_percent"]) / 100.0, MIN_P, MAX_P)
+        p = read_binary(res["output"])
         logger.info(f"Agent pass for {question.page_url}: {p:.3f}")
-        return ReasonedPrediction(prediction_value=p, reasoning=self._explain(f"This pass: {p:.1%} Yes", res["output"]))
+        return ReasonedPrediction(prediction_value=p, reasoning=self._reasoning(question, f"This pass: {p:.1%} Yes", res["output"]))
 
     # ------------------------------------------------------------------ multiple choice
     async def _run_forecast_on_multiple_choice(
@@ -145,13 +188,9 @@ class AgentForecaster(FallTemplateBot2026):
             res = await self._pass(question, prompts.multiple_choice_prompt(question), prompts.MULTIPLE_CHOICE_SCHEMA)
         except AgentUnavailable as e:
             return await self._fallback(question, e, super()._run_forecast_on_multiple_choice)
-        raw = {str(o.get("option")): float(o.get("probability_percent") or 0.0) for o in res["output"].get("options", [])}
-        probs = normalize_options(raw, list(question.options), floor=OPTION_FLOOR)
-        prediction = PredictedOptionList(
-            predicted_options=[PredictedOption(option_name=o, probability=probs[o]) for o in question.options]
-        )
+        probs = read_options(res["output"], question)
         headline = "This pass: " + ", ".join(f"{o} {probs[o]:.0%}" for o in question.options)
-        return ReasonedPrediction(prediction_value=prediction, reasoning=self._explain(headline, res["output"]))
+        return ReasonedPrediction(prediction_value=option_list(probs, question), reasoning=self._reasoning(question, headline, res["output"]))
 
     # ------------------------------------------------------------------ numeric
     async def _run_forecast_on_numeric(
@@ -161,10 +200,9 @@ class AgentForecaster(FallTemplateBot2026):
             res = await self._pass(question, prompts.numeric_prompt(question), prompts.NUMERIC_SCHEMA)
         except AgentUnavailable as e:
             return await self._fallback(question, e, super()._run_forecast_on_numeric)
-        pairs = clean_percentiles((r.get("percentile"), r.get("value")) for r in res["output"].get("percentiles", []))
-        prediction = NumericDistribution.from_question([Percentile(percentile=p, value=v) for p, v in pairs], question)
+        pairs = read_percentiles(res["output"], question)
         headline = "This pass: " + ", ".join(f"p{round(p * 100)}={v:g}" for p, v in pairs)
-        return ReasonedPrediction(prediction_value=prediction, reasoning=self._explain(headline, res["output"]))
+        return ReasonedPrediction(prediction_value=distribution(pairs, question), reasoning=self._reasoning(question, headline, res["output"]))
 
     # ------------------------------------------------------------------ date
     async def _run_forecast_on_date(self, question: DateQuestion, research: str) -> ReasonedPrediction[NumericDistribution]:
@@ -172,24 +210,120 @@ class AgentForecaster(FallTemplateBot2026):
             res = await self._pass(question, prompts.date_prompt(question), prompts.DATE_SCHEMA)
         except AgentUnavailable as e:
             return await self._fallback(question, e, super()._run_forecast_on_date)
+        pairs = read_percentiles(res["output"], question)
+        headline = "This pass: " + ", ".join(
+            f"p{round(p * 100)}={datetime.fromtimestamp(v, timezone.utc).date().isoformat()}" for p, v in pairs
+        )
+        return ReasonedPrediction(prediction_value=distribution(pairs, question), reasoning=self._reasoning(question, headline, res["output"]))
+
+    # ------------------------------------------------------------------ pooling
+    async def _pool(self, predictions: list[PredictionTypes], question: MetaculusQuestion) -> PredictionTypes:
+        if isinstance(question, BinaryQuestion) and predictions and all(isinstance(p, (int, float)) for p in predictions):
+            return aggregate_binary([float(p) for p in predictions], MIN_P, MAX_P, EXTREMIZE)  # type: ignore[arg-type]
+        if (
+            isinstance(question, (NumericQuestion, DateQuestion))
+            and predictions
+            and all(isinstance(p, NumericDistribution) for p in predictions)
+        ):
+            try:
+                return pool_distributions(predictions, question)  # type: ignore[arg-type]
+            except ValueError as e:  # keep the question: the framework's own pooling is the fallback
+                logger.warning(f"Could not average the distributions for {question.page_url} ({e}); using the median instead.")
+        return await super()._aggregate_predictions(predictions, question)
+
+    async def _aggregate_predictions(self, predictions: list[PredictionTypes], question: MetaculusQuestion) -> PredictionTypes:
+        earlier = self._earlier_predictions(question)
+        if not earlier:
+            return await self._pool(predictions, question)
+        # A second look: pool it with the passes it was asked to reconcile, so that one pass cannot
+        # overturn three on its own. All passes go into one weighted pool. If that fails the error
+        # is raised, nothing is posted, and the forecast pooled from the earlier passes stands.
+        weights = [SECOND_LOOK_WEIGHT / len(predictions)] * len(predictions)
+        weights += [(1.0 - SECOND_LOOK_WEIGHT) / len(earlier)] * len(earlier)
+        return weighted_pool(list(predictions) + earlier, weights, question)
+
+
+def read_binary(output: dict[str, Any]) -> float:
+    return clamp(float(output["probability_yes_percent"]) / 100.0, MIN_P, MAX_P)
+
+
+def read_options(output: dict[str, Any], question: MultipleChoiceQuestion) -> dict[str, float]:
+    raw = {str(o.get("option")): float(o.get("probability_percent") or 0.0) for o in output.get("options", [])}
+    return normalize_options(raw, list(question.options), floor=OPTION_FLOOR)
+
+
+def option_list(probs: dict[str, float], question: MultipleChoiceQuestion) -> PredictedOptionList:
+    return PredictedOptionList(predicted_options=[PredictedOption(option_name=o, probability=probs[o]) for o in question.options])
+
+
+def read_percentiles(output: dict[str, Any], question: NumericQuestion | DateQuestion) -> list[tuple[float, float]]:
+    """A pass's (fraction, value) pairs, cleaned and kept within reach of the question's range; dates become timestamps."""
+    if isinstance(question, DateQuestion):
         rows = []
-        for r in res["output"].get("percentiles", []):
+        for r in output.get("percentiles", []):
             try:
                 rows.append((r.get("percentile"), _parse_date(str(r.get("date"))).timestamp()))
             except ValueError:
                 continue
-        pairs = clean_percentiles(rows)
-        prediction = NumericDistribution.from_question([Percentile(percentile=p, value=v) for p, v in pairs], question)
-        headline = "This pass: " + ", ".join(
-            f"p{round(p * 100)}={datetime.fromtimestamp(v, timezone.utc).date().isoformat()}" for p, v in pairs
-        )
-        return ReasonedPrediction(prediction_value=prediction, reasoning=self._explain(headline, res["output"]))
+        lower, upper = question.lower_bound.timestamp(), question.upper_bound.timestamp()
+    else:
+        rows = [(r.get("percentile"), r.get("value")) for r in output.get("percentiles", [])]
+        lower, upper = question.lower_bound, question.upper_bound
+    return within_reach(clean_percentiles(rows), lower, upper)
 
-    # ------------------------------------------------------------------ pooling
-    async def _aggregate_predictions(self, predictions: list[PredictionTypes], question: MetaculusQuestion) -> PredictionTypes:
-        if isinstance(question, BinaryQuestion) and predictions and all(isinstance(p, (int, float)) for p in predictions):
-            return aggregate_binary([float(p) for p in predictions], MIN_P, MAX_P, EXTREMIZE)  # type: ignore[arg-type]
-        return await super()._aggregate_predictions(predictions, question)
+
+def distribution(pairs: list[tuple[float, float]], question: NumericQuestion | DateQuestion) -> NumericDistribution:
+    return NumericDistribution.from_question([Percentile(percentile=p, value=v) for p, v in pairs], question)
+
+
+def to_prediction(output: dict[str, Any], question: MetaculusQuestion) -> PredictionTypes:
+    """One pass's answer as the value the framework posts for this type of question."""
+    if isinstance(question, BinaryQuestion):
+        return read_binary(output)
+    if isinstance(question, MultipleChoiceQuestion):
+        return option_list(read_options(output, question), question)
+    if isinstance(question, (NumericQuestion, DateQuestion)):
+        return distribution(read_percentiles(output, question), question)
+    raise ValueError(f"unsupported question type {type(question).__name__}")
+
+
+def pool_distributions(
+    predictions: list[NumericDistribution],
+    question: NumericQuestion | DateQuestion,
+    weights: list[float] | None = None,
+) -> NumericDistribution:
+    """Average the passes' distributions point by point (a mixture of the passes, equal parts by default).
+
+    The framework's default is a pointwise median, which follows the middle pass and drops the
+    probability the other passes put elsewhere.
+    """
+    curves = [p.get_cdf() for p in predictions]
+    points = [pt.value for pt in curves[0]]
+    if any([pt.value for pt in curve] != points for curve in curves[1:]):
+        raise ValueError("the distributions are not on the same points")
+    heights = mean_cdf([[pt.percentile for pt in curve] for curve in curves], weights)
+    return NumericDistribution.from_question(
+        [Percentile(percentile=h, value=v) for v, h in zip(points, heights)], question
+    )
+
+
+def weighted_pool(predictions: list[PredictionTypes], weights: list[float], question: MetaculusQuestion) -> PredictionTypes:
+    """Pool predictions of one kind with unequal weights: log-odds for yes/no, plain averages for the rest."""
+    if all(isinstance(p, (int, float)) for p in predictions):
+        return aggregate_binary([float(p) for p in predictions], MIN_P, MAX_P, EXTREMIZE, weights)  # type: ignore[arg-type]
+    if all(isinstance(p, PredictedOptionList) for p in predictions):
+        total = float(sum(weights))
+        names = [o.option_name for o in predictions[0].predicted_options]  # type: ignore[union-attr]
+        tables = [{o.option_name: o.probability for o in p.predicted_options} for p in predictions]  # type: ignore[union-attr]
+        return PredictedOptionList(
+            predicted_options=[
+                PredictedOption(option_name=name, probability=sum(w * t[name] for w, t in zip(weights, tables)) / total)
+                for name in names
+            ]
+        )
+    if all(isinstance(p, NumericDistribution) for p in predictions):
+        return pool_distributions(predictions, question, weights)  # type: ignore[arg-type]
+    raise ValueError("the predictions are not all of one kind")
 
 
 def _parse_date(text: str) -> datetime:
@@ -234,6 +368,48 @@ def describe(question: MetaculusQuestion) -> tuple[str, str, dict[str, Any]] | N
     return None
 
 
+def answer_range(question: MetaculusQuestion) -> dict[str, Any] | None:
+    """The range a numeric or date question accepts, for tools/check_forecast.py; None for other types."""
+    if not isinstance(question, (NumericQuestion, DateQuestion)):
+        return None
+    lower, upper = question.lower_bound, question.upper_bound
+    if isinstance(question, DateQuestion):
+        lower, upper = lower.isoformat(), upper.isoformat()
+    zero_point = getattr(question, "zero_point", None)
+    return {
+        "lower": lower,
+        "upper": upper,
+        "open_lower": bool(question.open_lower_bound),
+        "open_upper": bool(question.open_upper_bound),
+        "zero_point": zero_point if isinstance(zero_point, (int, float)) else None,
+    }
+
+
+def minutes_left(question: MetaculusQuestion, now: datetime) -> float | None:
+    """Minutes until the question closes to forecasts, or None if it has no close time."""
+    close = question.close_time
+    if close is None:
+        return None
+    close = close if close.tzinfo else close.replace(tzinfo=timezone.utc)
+    return (close - now).total_seconds() / 60.0
+
+
+async def post_committed(bot: Any, targets: list[MetaculusQuestion]) -> list[Any]:
+    """Post each question with as many predictions as its forecast file has passes.
+
+    A file with one pass (a refresh or a second look) then posts that pass once, and a file
+    with two passes weighs them equally, instead of repeating passes to make up three.
+    """
+    groups: dict[int, list[MetaculusQuestion]] = {}
+    for q in targets:
+        groups.setdefault(max(1, committed.pass_count(q.id_of_question)), []).append(q)
+    reports: list[Any] = []
+    for count in sorted(groups):
+        bot.predictions_per_research_report = count
+        reports += await bot.forecast_questions(groups[count], return_exceptions=True)
+    return reports
+
+
 def refresh_due(question: MetaculusQuestion, now: datetime, hours: float) -> datetime | None:
     """Time of this bot's standing forecast if it is old enough to refresh, otherwise None."""
     if not question.already_forecasted:
@@ -272,11 +448,15 @@ def run_committed(
     REFRESH_HOURS old. The used-up forecast file is removed here, so a research session sees the
     question as waiting and writes a new file; that file is posted because it is newer than the
     standing forecast.
+
+    A question whose passes disagree widely takes the same route once, straight after its pooled
+    forecast is posted: it is queued for a second look (see forecaster/second_look.py).
     """
     scope = "test" if test else "tournament"
     refresh = set(refresh_ids or [])
     optional = refresh | set(optional_ids or [])  # a tournament that fails to list is skipped, not fatal
     now = datetime.now(timezone.utc)
+    second_looks = {} if test else committed.queued_second_looks(scope)  # question id -> its queue entry, still waiting
     open_questions: list[tuple[Any, MetaculusQuestion, datetime | None]] = []
     seen_ids: set[int] = set()
     for tournament_id in tournaments:
@@ -293,13 +473,22 @@ def run_committed(
         for q in found:
             if q.id_of_question is None or int(q.id_of_question) in seen_ids:
                 continue
-            if test or not q.already_forecasted:
-                stale_since = None
+            qid = int(q.id_of_question)
+            waiting = second_looks.get(qid)
+            if test or (not q.already_forecasted and waiting is None):
+                stale_since = None  # a first forecast
             elif tournament_id in refresh and (stale_since := refresh_due(q, now, REFRESH_HOURS)) is not None:
-                pass
+                second_looks.pop(qid, None)  # a refresh that has fallen due replaces an unanswered second look
+            elif waiting is not None:
+                # The entry decides, not Metaculus's "already forecast" flag: the entry holds the only
+                # copy of the earlier passes, so one odd listing must not reset it.
+                stale_since = committed.parse_time(waiting.get("last_forecast_time"))
+                if second_look_posted(q, stale_since):
+                    del second_looks[qid]  # posted by a run whose queue update never reached main
+                    continue
             else:
                 continue
-            seen_ids.add(int(q.id_of_question))
+            seen_ids.add(qid)
             open_questions.append((tournament_id, q, stale_since))
     if test:  # a few questions, one per type where possible
         limit = int(os.getenv("FB_TEST_QUEUE_LIMIT", "3"))
@@ -309,40 +498,43 @@ def run_committed(
         open_questions = (with_forecast + [tq for tq in open_questions if tq not in with_forecast])[: max(limit, len(with_forecast))]
 
     targets = [q for _, q, stale_since in open_questions if forecast_ready(int(q.id_of_question), stale_since)]  # type: ignore[arg-type]
-    refreshes = retired = 0
+    updates = retired = 0
     for _, q, stale_since in open_questions:
         if stale_since is None:
             continue
-        refreshes += 1
+        updates += 1
         path = committed.forecast_path(int(q.id_of_question))  # type: ignore[arg-type]
         if path.exists() and not forecast_ready(int(q.id_of_question), stale_since):  # type: ignore[arg-type]
             path.unlink()  # the old forecast is used up; a research session writes the next one
             retired += 1
     print(
         f"Committed forecasts ready to post: {len(targets)} of {len(open_questions)} open questions "
-        f"({refreshes} due a refresh, {retired} old forecast files removed)"
+        f"({updates} due a refresh or second look, {retired} old forecast files removed)"
     )
     bot.skip_previously_forecasted_questions = False  # the list above is already filtered
-    reports: list[Any] = asyncio.run(bot.forecast_questions(targets, return_exceptions=True)) if targets else []
+    bot.required_successful_predictions = 0.0  # a file is not rewritten, so post whichever of its passes can be used
+    bot.second_look_pools = {qid: entry.get("earlier_passes") for qid, entry in second_looks.items()}
+    reports: list[Any] = asyncio.run(post_committed(bot, targets)) if targets else []
     posted = {int(r.question.id_of_question) for r in reports if not isinstance(r, BaseException) and r.question.id_of_question}
+    for q in targets:
+        if int(q.id_of_question) not in posted:  # type: ignore[arg-type]
+            # shown on the run's summary page; the file stays, so the next run tries again
+            print(f"::warning title=Forecast not posted::Question {q.id_of_question} ({q.page_url}): its forecast file could not be posted in this run.")
 
+    publishing = bool(getattr(bot, "publish_reports_to_metaculus", True))
     entries: dict[int, dict[str, Any]] = {}
+    asked = 0
     for tournament_id, q, stale_since in open_questions:
         qid = int(q.id_of_question)  # type: ignore[arg-type]
         described = describe(q)
-        if described is None or (qid in posted and not test):
+        if described is None:
             continue
         kind, prompt, schema = described
         prompt = committed.strip_clock(prompt)
         label = getattr(q, "group_question_option", None)
         if label:
             prompt += f"\n\nThis question is one part of a group of related questions. This part: {label}."
-        if stale_since is not None:
-            prompt += (
-                f"\n\nThis is an update. The bot last forecast this question at {stale_since.isoformat(timespec='minutes')}. "
-                "Find the latest published value and what has changed since then before you forecast."
-            )
-        entries[qid] = {
+        entry = {
             "question_id": qid,
             "post_id": q.id_of_post,
             "page_url": q.page_url,
@@ -350,17 +542,100 @@ def run_committed(
             "scope": scope,
             "type": kind,
             "title": q.question_text,
-            "group_label": getattr(q, "group_question_option", None),
+            "group_label": label,
+            "open_time": q.open_time.isoformat() if q.open_time else None,
             "close_time": q.close_time.isoformat() if q.close_time else None,
-            "passes_wanted": 1 if stale_since is not None else RUNS_PER_QUESTION,
-            "refresh": stale_since is not None,
-            "last_forecast_time": stale_since.isoformat() if stale_since is not None else None,
+            "range": answer_range(q),
+            "passes_wanted": RUNS_PER_QUESTION,
+            "refresh": False,
+            "second_look": False,
+            "earlier_passes": None,
+            "last_forecast_time": None,
             "prompt": prompt,
             "schema": schema,
         }
+        if qid in posted and not test:
+            if second_looks.pop(qid, None) is not None or not (SECOND_LOOK and publishing):
+                continue  # done: this was the second look, or second looks are off
+            try:
+                wanted = second_look_request(q, kind, now)
+            except Exception as e:  # never lose the queue over an optional step
+                print(f"Second look skipped for question {qid}: {type(e).__name__}: {str(e)[:200]}")
+                wanted = None
+            if wanted is None:
+                continue
+            note, passes = wanted
+            entry.update(
+                passes_wanted=1,
+                refresh=True,
+                second_look=True,
+                earlier_passes=passes,  # the second look is pooled with these when it is posted
+                last_forecast_time=datetime.now(timezone.utc).isoformat(timespec="seconds"),
+                prompt=prompt + "\n\n" + note,
+            )
+            entries[qid] = entry
+            committed.set_aside(qid)  # used up; the second look arrives as a new file
+            asked += 1
+            continue
+        if qid in second_looks:
+            entries[qid] = second_looks[qid]  # still waiting: leave the entry exactly as it was written
+            continue
+        if stale_since is not None:
+            entry.update(
+                passes_wanted=1,
+                refresh=True,
+                last_forecast_time=stale_since.isoformat(),
+                prompt=prompt
+                + f"\n\nThis is an update. The bot last forecast this question at {stale_since.isoformat(timespec='minutes')}. "
+                "Find the latest published value and what has changed since then before you forecast.",
+            )
+        entries[qid] = entry
+    for qid, waiting in second_looks.items():
+        # A second look whose question was not listed in this run (its tournament failed to list, or
+        # the refresh limit left it out). The entry cannot be rebuilt, so it is kept until the
+        # question's own close time.
+        closes = committed.parse_time(waiting.get("close_time"))
+        if qid not in seen_ids and closes is not None and closes > now:
+            entries[qid] = waiting
     written, removed = committed.write_queue(entries, scope)
-    print(f"Queue ({scope}): {len(entries)} waiting, {written} files written, {removed} removed")
+    print(f"Queue ({scope}): {len(entries)} waiting ({asked} newly sent for a second look), {written} files written, {removed} removed")
     return reports
+
+
+def second_look_posted(question: MetaculusQuestion, asked_at: datetime | None) -> bool:
+    """True if the second look committed for this question is already the standing forecast on Metaculus.
+
+    That is the case when a run posted it but its queue update did not reach main, or when a run
+    works from an older copy of the repository. Posting again would only repeat the comment.
+    """
+    made = committed.created_at(question.id_of_question)
+    if made is None or asked_at is None or made <= asked_at or not committed.has_forecast(question.id_of_question):
+        return False
+    try:
+        last = question.timestamp_of_my_last_forecast
+    except Exception:
+        return False
+    if last is None:
+        return False
+    last = last if last.tzinfo else last.replace(tzinfo=timezone.utc)
+    return last > made
+
+
+def second_look_request(question: MetaculusQuestion, kind: str, now: datetime) -> tuple[str, list[dict[str, Any]]] | None:
+    """For a just-posted question that should get a second look: the text to add to its prompt and the passes that disagreed. Otherwise None."""
+    left = minutes_left(question, now)
+    if left is not None and left < SECOND_LOOK_MIN_MINUTES:
+        return None  # too little time for another research session; the pooled forecast stands
+    qid = int(question.id_of_question)  # type: ignore[arg-type]
+    try:
+        passes = committed.load_passes(qid)
+    except committed.NoCommittedForecast:
+        return None
+    summary = second_look.disagreement(kind, passes, getattr(question, "options", None))
+    if summary is None:
+        return None
+    made = committed.created_at(qid) or now
+    return second_look.note(kind, passes, summary, made.strftime("%Y-%m-%d %H:%M UTC")), passes
 
 
 def check_setup() -> None:
