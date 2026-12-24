@@ -5,7 +5,7 @@ import pytest
 
 from forecaster import agent as agent_mod
 from forecaster.agent import AgentConfig, AgentError, AgentUnavailable, build_command, run_agent, scrubbed_env
-from forecaster.aggregation import aggregate_binary, clean_percentiles, normalize_options
+from forecaster.aggregation import aggregate_binary, clean_percentiles, mean_cdf, normalize_options, value_at, within_reach
 from forecaster.season import pick_season_ids
 from forecaster import prompts
 
@@ -39,6 +39,64 @@ def test_percentiles_are_sorted_scaled_and_strictly_increasing():
     assert all(b > a for a, b in zip(vs, vs[1:]))
     with pytest.raises(ValueError):
         clean_percentiles([(10, 1), (20, 2)])
+
+def test_the_first_percentile_is_kept_and_fractions_still_work():
+    assert clean_percentiles([(1, 5), (50, 20), (99, 40)]) == [(0.01, 5.0), (0.5, 20.0), (0.99, 40.0)]
+    assert clean_percentiles([(0.01, 5), (0.5, 20), (0.99, 40)]) == [(0.01, 5.0), (0.5, 20.0), (0.99, 40.0)]
+    assert [p for p, _ in clean_percentiles([(100, 9), (1, 5), (50, 20), (99, 40), (0, 1)])] == [0.01, 0.5, 0.99]
+
+def test_weights_give_runs_unequal_say():
+    assert math.isclose(aggregate_binary([0.9, 0.1], weights=[1, 1]), 0.5)
+    assert aggregate_binary([0.9, 0.1], weights=[3, 1]) > 0.7 and math.isclose(aggregate_binary([0.9, 0.1], weights=[1, 0]), 0.9)
+    assert mean_cdf([[0.0, 0.2, 1.0], [0.0, 0.6, 1.0]], [3, 1]) == pytest.approx([0.0, 0.3, 1.0])
+    for bad in ([1], [1, -1], [0, 0]):
+        with pytest.raises(ValueError):
+            aggregate_binary([0.9, 0.1], weights=bad)
+
+def test_distributions_pool_as_an_equal_mixture():
+    assert mean_cdf([[0.0, 0.2, 1.0], [0.0, 0.6, 1.0]]) == [0.0, 0.4, 1.0]
+    for bad in ([], [[0.1], [0.1, 0.2]]):
+        with pytest.raises(ValueError):
+            mean_cdf(bad)
+
+def test_value_at_interpolates_and_holds_the_end_values():
+    pairs = [(0.1, 10.0), (0.5, 30.0), (0.9, 50.0)]
+    assert value_at(pairs, 0.5) == 30.0 and math.isclose(value_at(pairs, 0.3), 20.0)
+    assert value_at(pairs, 0.01) == 10.0 and value_at(pairs, 0.99) == 50.0
+
+def test_values_far_beyond_the_range_are_pulled_in_and_stay_increasing():
+    pairs = [(0.01, -900.0), (0.5, 50.0), (0.95, 400.0), (0.99, 5000.0)]
+    fixed = within_reach(pairs, 0.0, 100.0)
+    values = [v for _, v in fixed]
+    assert [p for p, _ in fixed] == [0.01, 0.5, 0.95, 0.99]
+    assert all(-200.0 < v < 300.0 for v in values) and all(b > a for a, b in zip(values, values[1:]))
+    assert values[1] == 50.0
+    untouched = [(0.05, 10.0), (0.5, 50.0), (0.95, 120.0)]
+    assert within_reach(untouched, 0.0, 100.0) == untouched
+
+
+# ---------------------------------------------------------------- prompts
+def test_prompt_states_when_the_question_opened_and_closes():
+    from types import SimpleNamespace
+    q = SimpleNamespace(
+        question_text="Will X ship before January 7?", background_info="bg", resolution_criteria="after this question opens", fine_print="",
+        open_time=datetime(2026, 12, 23, 0, 0, tzinfo=timezone.utc), close_time=datetime(2026, 12, 23, 3, 0),   # naive means UTC
+        scheduled_resolution_time=datetime(2027, 1, 7, tzinfo=timezone.utc),
+    )
+    text = prompts.binary_prompt(q)
+    assert "- Question opened: 2026-12-23 00:00 UTC" in text and "- Forecasts close: 2026-12-23 03:00 UTC" in text
+    assert "- Scheduled resolution: 2027-01-07 00:00 UTC" in text and "use it rather than guessing one" in text
+    assert text.index("Fine print:") < text.index("\nTiming:\n") < text.index("Return the probability")
+    q.open_time = q.close_time = q.scheduled_resolution_time = None
+    assert "\nTiming:\n" not in prompts.binary_prompt(q)
+
+def test_numeric_prompt_asks_for_the_tails():
+    from types import SimpleNamespace
+    q = SimpleNamespace(
+        question_text="How many?", background_info="", resolution_criteria="", fine_print="", unit_of_measure="$",
+        lower_bound=0.0, upper_bound=10.0, open_lower_bound=False, open_upper_bound=True,
+    )
+    assert "percentiles 1, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 95 and 99" in prompts.numeric_prompt(q)
 
 
 # ---------------------------------------------------------------- season lookup

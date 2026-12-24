@@ -61,3 +61,27 @@ def test_plan_limit_without_fallback_fails_loudly_and_with_fallback_uses_templat
     report = asyncio.run(bot.forecast_questions([q], return_exceptions=True))[0]
     assert not isinstance(report, BaseException), repr(report)
     assert abs(report.prediction - 0.42) < 1e-6 and "fallback path" in report.explanation
+
+
+def test_numeric_passes_are_averaged_and_a_long_tail_does_not_lose_the_pass(bot):
+    from forecasting_tools import NumericQuestion
+    import main
+    q = NumericQuestion(question_text="How many?", lower_bound=0, upper_bound=100, open_lower_bound=False, open_upper_bound=True,
+                        page_url="https://example.org/q/5", background_info="", resolution_criteria="", fine_print="")
+
+    def dist(rows):  # the bot's own reading of a pass, as when it posts
+        return main.to_prediction({"percentiles": [{"percentile": p, "value": v} for p, v in rows]}, q)
+
+    low = dist([(1, 5), (5, 8), (50, 20), (95, 30), (99, 35)])
+    also_low = dist([(1, 8), (5, 10), (50, 24), (95, 34), (99, 40)])
+    high = dist([(1, 55), (5, 60), (50, 75), (95, 90), (99, 2000)])     # p99 is 19 range-widths out: clipped, not rejected
+    passes = [low, also_low, high]
+    pooled = asyncio.run(bot._aggregate_predictions(passes, q))
+    heights = [pt.percentile for pt in pooled.declared_percentiles]
+    curves = [[pt.percentile for pt in d.get_cdf()] for d in passes]
+    expected = [sum(column) / 3 for column in zip(*curves)]
+    assert len(heights) == 201 and max(abs(h - e) for h, e in zip(heights, expected)) < 1e-9
+    # A third of the probability stays with the pass that disagrees. A pointwise median would leave it almost none.
+    assert 0.62 < heights[100] < 0.70
+    assert pooled == main.pool_distributions(passes, q)
+    assert [round(pt.percentile, 2) for pt in low.declared_percentiles] == [0.01, 0.05, 0.5, 0.95, 0.99]   # the 1st percentile is kept

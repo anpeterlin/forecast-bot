@@ -72,7 +72,11 @@ it is submitted, so finish the job yourself.
 Research with your web tools before you forecast. Work in this order and stop when further searching
 stops changing your estimate (usually 6 to 15 tool calls):
 1. Resolution mechanics. Re-read the criteria and fine print. Identify the exact source, metric,
-   threshold, time zone and deadline that decide the outcome, and how edge cases resolve.
+   threshold, time zone and deadline that decide the outcome, and how edge cases resolve. If an
+   opening time is given under Timing, use it rather than guessing one: the question and its
+   background were written before it opened and may be out of date. Where the criteria count
+   only what happens after the question opens, or inside a stated window, an event before the
+   opening time or outside the window does not count, however recent it is.
 2. Current state. Find the latest value or status from the resolving source itself, or the closest
    primary source. Check whether the outcome is already determined or nearly so.
 3. Recent developments. Search for news from the last two weeks, then the last two days.
@@ -101,7 +105,10 @@ Reasoning:
 
 _NUMERIC_EXTRA = """
 For the distribution:
-- Give values at percentiles 5, 10, 20, 30, 40, 50, 60, 70, 80, 90 and 95, strictly increasing.
+- Give values at percentiles 1, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 95 and 99, strictly increasing.
+- The 1st and 99th percentiles are your tails: the outcome should fall beyond each about one time
+  in a hundred. Set them from how far this kind of number has moved in its worst comparable
+  periods, not from its typical move.
 - Answer in the question's own units and scale. Check whether it wants 1,500,000 or 1.5 (million).
 - Centre on the best current estimate, then widen: unknown unknowns are real and narrow intervals
   are the most common way forecasters lose points. If the value is already largely determined
@@ -110,9 +117,34 @@ For the distribution:
 """
 
 
+def _when(value: Any) -> str | None:
+    """A time as 'YYYY-MM-DD HH:MM UTC', or None if there is none."""
+    if value is None:
+        return None
+    try:
+        aware = value if value.tzinfo else value.replace(tzinfo=timezone.utc)
+        return aware.astimezone(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    except (AttributeError, ValueError, OverflowError):
+        return str(value)
+
+
+def _timing(q: Any) -> str | None:
+    """When the question opened, when forecasting closes and when it is due to resolve.
+
+    A pass cannot see the question page, so without these lines it has to guess when the question
+    opened. That matters whenever the criteria count only events "after this question opens".
+    """
+    rows = [
+        ("Question opened", _when(getattr(q, "open_time", None))),
+        ("Forecasts close", _when(getattr(q, "close_time", None))),
+        ("Scheduled resolution", _when(getattr(q, "scheduled_resolution_time", None))),
+    ]
+    rows = [(label, text) for label, text in rows if text]
+    return "Timing:\n" + "\n".join(f"- {label}: {text}" for label, text in rows) if rows else None
+
+
 def _header(q: Any) -> str:
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    close = getattr(q, "scheduled_resolution_time", None) or getattr(q, "close_time", None)
     lines = [
         f"Now: {today}",
         f"Question: {q.question_text}",
@@ -120,8 +152,9 @@ def _header(q: Any) -> str:
         f"Resolution criteria:\n{getattr(q, 'resolution_criteria', None) or '(none given)'}",
         f"Fine print:\n{getattr(q, 'fine_print', None) or '(none)'}",
     ]
-    if close:
-        lines.append(f"Scheduled resolution: {close}")
+    timing = _timing(q)
+    if timing:
+        lines.append(timing)
     return "\n\n".join(lines)
 
 

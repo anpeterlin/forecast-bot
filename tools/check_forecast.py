@@ -34,7 +34,42 @@ def _parse_date(text: str) -> datetime:
     return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
 
 
-def check_pass(kind: str, p: Any, options: list[str]) -> list[str]:
+def range_problems(kind: str, pts: list[tuple[float, float]], rng: Any) -> list[str]:
+    """Why the posting job could not use these values on a question with this range.
+
+    `pts` are (percentile, value) pairs sorted by percentile; dates are timestamps. `rng` is the
+    "range" object of the queue file. Only the two checks that the job's library also makes are
+    applied, so a pass that fails here would be dropped at posting time anyway. The usual cause
+    is a units or scale mix-up.
+    """
+    if not isinstance(rng, dict) or not pts:
+        return []
+    try:
+        if kind == "date":
+            lo, hi = _parse_date(rng.get("lower")).timestamp(), _parse_date(rng.get("upper")).timestamp()
+        else:
+            lo, hi = float(rng.get("lower")), float(rng.get("upper"))
+    except (TypeError, ValueError):
+        return []
+    if not hi > lo:
+        return []
+
+    def show(v: float) -> str:
+        return datetime.fromtimestamp(v, timezone.utc).date().isoformat() if kind == "date" else f"{v:g}"
+
+    span = hi - lo
+    values = [v for _, v in pts]
+    where = f"the question's range is {show(lo)} to {show(hi)}"
+    problems: list[str] = []
+    if not any(lo - 0.25 * span <= v <= hi + 0.25 * span for v in values):
+        problems.append(f"no value is in or near the range ({where}); check the units and scale")
+    zero = rng.get("zero_point")
+    if kind == "numeric" and _num(zero) and any(v < zero for v in values):
+        problems.append(f"values below {zero:g} cannot be placed on this question's scale")
+    return problems
+
+
+def check_pass(kind: str, p: Any, options: list[str], rng: Any = None) -> list[str]:
     if not isinstance(p, dict):
         return ["pass is not an object"]
     errors: list[str] = []
@@ -78,6 +113,7 @@ def check_pass(kind: str, p: Any, options: list[str]) -> list[str]:
             errors.append("a percentile is repeated")
         if any(b[1] <= a[1] for a, b in zip(pts, pts[1:])):
             errors.append("values must strictly increase with the percentile")
+        errors += range_problems(kind, pts, rng)
     return errors
 
 
@@ -102,6 +138,7 @@ def check(qid: int, root: Path = ROOT) -> list[str]:
     except (TypeError, ValueError, AttributeError):
         errors.append("created_at must be the UTC time the file was written, in ISO 8601 form")
     options: list[str] = []
+    rng: Any = None
     if qpath.exists():
         try:
             queue = json.loads(qpath.read_text(encoding="utf-8"))
@@ -110,12 +147,13 @@ def check(qid: int, root: Path = ROOT) -> list[str]:
         if queue.get("type") and kind != queue.get("type"):
             errors.append(f"type is {kind!r} but the queue file says {queue.get('type')!r}")
         options = options_in_prompt(str(queue.get("prompt") or ""))
+        rng = queue.get("range")
     passes = data.get("passes")
     if not isinstance(passes, list) or not passes:
         return errors + ["passes must be a non-empty list"]
     if kind in TYPES:
         for i, p in enumerate(passes, 1):
-            errors += [f"pass {i}: {e}" for e in check_pass(kind, p, options)]
+            errors += [f"pass {i}: {e}" for e in check_pass(kind, p, options, rng)]
     return errors
 
 

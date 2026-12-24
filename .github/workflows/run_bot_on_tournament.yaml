@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write # the job commits queue/ and removes used-up files from forecasts/
+  contents: write # the job commits queue/ and removes or sets aside used-up files in forecasts/
 
 jobs:
   forecast:
@@ -38,6 +38,10 @@ jobs:
           fi
       - uses: actions/checkout@v4
         if: steps.setup.outputs.ready == 'true'
+        with:
+          # The branch as it is when this run starts. By default a run that waited behind another
+          # gets the commit it was queued with, and would work from an out-of-date queue/ and forecasts/.
+          ref: ${{ github.ref }}
       - uses: actions/setup-python@v5
         if: steps.setup.outputs.ready == 'true'
         with:
@@ -76,6 +80,9 @@ jobs:
           FB_REFRESH_HOURS: ${{ vars.FB_REFRESH_HOURS || '24' }}
           FB_REFRESH_LIMIT: ${{ vars.FB_REFRESH_LIMIT || '10' }} # trial size for the round ending 31 Dec 2026; raise for the next round
           FB_REFRESH_TOURNAMENT_ID: ${{ vars.FB_REFRESH_TOURNAMENT_ID }}
+          FB_SECOND_LOOK: ${{ vars.FB_SECOND_LOOK || 'true' }} # one more pass when the passes of a question disagree widely
+          FB_SECOND_LOOK_MIN_MINUTES: ${{ vars.FB_SECOND_LOOK_MIN_MINUTES || '70' }}
+          FB_SECOND_LOOK_WEIGHT: ${{ vars.FB_SECOND_LOOK_WEIGHT || '0.5' }}
           FB_EXTRA_TOURNAMENT_ID: ${{ vars.FB_EXTRA_TOURNAMENT_ID }} # one-off contests that pay bots, e.g. the ACX yearly contest once it opens
           AIB_TOURNAMENT_ID: ${{ vars.AIB_TOURNAMENT_ID }}
       - name: Save the question queue

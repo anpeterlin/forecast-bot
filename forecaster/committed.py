@@ -8,6 +8,10 @@ Some tournaments need a forecast kept up to date while its question stays open. 
 the job puts a question back in the queue, marked "refresh", once its standing forecast is
 old enough, and removes the used-up forecast file. A research session writes a new file,
 and the job posts it because it is newer than the standing forecast.
+
+The same route gives a question a second look when its passes disagree (see second_look.py):
+the queue entry is marked "second_look", keeps the passes that disagreed, and stays as it is
+until the new forecast is posted.
 """
 from __future__ import annotations
 
@@ -68,16 +72,64 @@ def has_forecast(question_id: int | None) -> bool:
     return True
 
 
+def set_aside(question_id: int) -> None:
+    """Move a used-up forecast file to forecasts/first/, so a second look can arrive as a new file.
+
+    The first passes stay on record there: they are what a second look is judged against once
+    the question resolves.
+    """
+    path = forecast_path(question_id)
+    if not path.exists():
+        return
+    kept = FORECAST_DIR / "first"
+    kept.mkdir(parents=True, exist_ok=True)
+    path.replace(kept / path.name)
+
+
+def pass_count(question_id: int | None) -> int:
+    """How many usable passes the committed forecast for a question holds."""
+    if question_id is None:
+        return 0
+    try:
+        return len(load_passes(question_id))
+    except NoCommittedForecast:
+        return 0
+
+
+def parse_time(text: Any) -> datetime | None:
+    """An ISO 8601 time as an aware datetime (UTC if no zone is given), or None if it cannot be read."""
+    try:
+        made = datetime.fromisoformat(str(text).strip().replace("Z", "+00:00"))
+    except (ValueError, TypeError):
+        return None
+    return made if made.tzinfo else made.replace(tzinfo=timezone.utc)
+
+
 def created_at(question_id: int | None) -> datetime | None:
     """When the committed forecast for a question was written, or None if unknown."""
     if question_id is None:
         return None
     try:
         data = json.loads(forecast_path(question_id).read_text(encoding="utf-8"))
-        made = datetime.fromisoformat(str(data["created_at"]).strip().replace("Z", "+00:00"))
+        return parse_time(data["created_at"])
     except (OSError, ValueError, KeyError, TypeError):
         return None
-    return made if made.tzinfo else made.replace(tzinfo=timezone.utc)
+
+
+def queued_second_looks(scope: str) -> dict[int, dict[str, Any]]:
+    """Queue entries of this scope that are waiting for a second look, by question id."""
+    found: dict[int, dict[str, Any]] = {}
+    for path in QUEUE_DIR.glob("*.json"):
+        try:
+            entry = json.loads(path.read_text(encoding="utf-8"))
+            if not isinstance(entry, dict) or entry.get("scope") != scope or entry.get("second_look") is not True:
+                continue
+            if parse_time(entry.get("last_forecast_time")) is None:
+                continue
+            found[int(entry["question_id"])] = entry
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+    return found
 
 
 def next_pass(question_id: int) -> dict[str, Any]:
@@ -100,6 +152,7 @@ def write_queue(entries: dict[int, dict[str, Any]], scope: str) -> tuple[int, in
     for qid, entry in entries.items():
         path = QUEUE_DIR / f"{int(qid)}.json"
         text = json.dumps(entry, indent=2, sort_keys=True, ensure_ascii=False, default=str) + "\n"
+        text = text.encode("utf-8", "replace").decode("utf-8")  # pass text may hold characters that cannot be written
         if not path.exists() or path.read_text(encoding="utf-8") != text:
             path.write_text(text, encoding="utf-8")
             written += 1
