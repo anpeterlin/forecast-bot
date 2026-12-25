@@ -140,9 +140,13 @@ For the distribution:
   in a hundred. Set them from how far this kind of number has moved in its worst comparable
   periods, not from its typical move.
 - Answer in the question's own units and scale. Check whether it wants 1,500,000 or 1.5 (million).
-- Centre on the best current estimate, then widen: unknown unknowns are real and narrow intervals
-  are the most common way forecasters lose points. If the value is already largely determined
-  (the period is mostly over, or the figure is published), be correspondingly narrow.
+- Build the spread from three numbers and state them in your rationale: the latest value from the
+  resolving source, the date that value refers to (not the date it was published), and how far this
+  figure has typically moved over a stretch as long as the one left. Set the middle from the first
+  and the width from the third. If the latest value is old, widen toward the figure's long-run range.
+- Narrow intervals are the most common way forecasters lose points on numeric questions, so do not
+  go narrower than that history supports. Do not pad either: if the value is already largely
+  determined (the period is mostly over, or the figure is published), be correspondingly narrow.
 - Respect hard bounds. Where a bound is open, some probability may sit beyond it.
 """
 

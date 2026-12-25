@@ -322,3 +322,14 @@ def test_committed_discrete_and_numeric_forecasts_go_through_the_framework(tmp_p
     posted = [pt.percentile for pt in by_id[42].prediction.get_cdf()]
     assert postable(posted, True, True) is None and len(posted) == 201
     assert 39 < next(pt.value for pt in by_id[42].prediction.get_cdf() if pt.percentile >= 0.5) < 41.5
+
+
+def test_minibench_asks_for_fewer_passes(monkeypatch):
+    assert main.passes_wanted(33121) == main.RUNS_PER_QUESTION == 3
+    assert main.passes_wanted("minibench") == 2
+    monkeypatch.setattr(main, "MINIBENCH_RUNS", 5)
+    assert main.passes_wanted("MiniBench") == 3          # never more than the main setting
+
+def test_numeric_prompt_asks_for_the_three_anchor_numbers():
+    text = prompts.numeric_prompt(rate_question())
+    assert "the date that value refers to" in text and "Do not pad either" in text
