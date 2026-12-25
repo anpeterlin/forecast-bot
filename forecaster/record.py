@@ -144,6 +144,53 @@ def note_rescue(ledger: dict[str, Any], question_id: int, info: dict[str, Any], 
     del log[:-500]  # the last 500 attempts are plenty for the monthly budget and for a look back
 
 
+# The Claude plan's included API credit: a fixed amount each cycle, and what is not used is lost.
+API_MONTHLY_USD = float(os.getenv("FB_API_MONTHLY_USD", "100") or 100)
+API_CYCLE_DAY = min(28, max(1, int(os.getenv("FB_API_CYCLE_DAY", "25") or 25)))  # day of the month the credit renews
+
+
+def cycle_bounds(now: datetime, day: int | None = None) -> tuple[datetime, datetime]:
+    """Start and end (UTC) of the credit cycle that `now` falls in."""
+    day = API_CYCLE_DAY if day is None else day
+    start = now.replace(day=day, hour=0, minute=0, second=0, microsecond=0)
+    if start > now:
+        start = start.replace(year=start.year - 1, month=12) if start.month == 1 else start.replace(month=start.month - 1)
+    end = start.replace(year=start.year + 1, month=1) if start.month == 12 else start.replace(month=start.month + 1)
+    return start, end
+
+
+def note_api_pass(ledger: dict[str, Any], question_id: int, info: dict[str, Any], now: datetime) -> None:
+    """Record one extra pass the job ran through the Claude API and what it cost, used or not."""
+    log = ledger.setdefault("api_extra", [])
+    log.append({
+        "at": _iso(now),
+        "question_id": int(question_id),
+        "usd": round(float(info.get("cost_usd") or 0.0), 4),
+        "used": bool(info.get("used")),
+        "model": info.get("model"),
+        "error": info.get("error"),
+    })
+    del log[:-3000]
+
+
+def api_cycle_spend(ledger: dict[str, Any], now: datetime) -> dict[str, Any]:
+    """Estimated USD spent through the API in the current credit cycle, by purpose."""
+    start, end = cycle_bounds(now)
+    spent = {"last_resort": 0.0, "api_extra": 0.0}
+    passes = 0
+    for key in spent:
+        for row in ledger.get(key) or []:
+            when = _time(row.get("at"))
+            if when is not None and start <= when < end:
+                spent[key] += float(row.get("usd") or 0.0)
+                passes += 1 if key == "api_extra" and row.get("used") else 0
+    return {
+        "cycle_start": start.date().isoformat(), "cycle_end": end.date().isoformat(), "budget_usd": API_MONTHLY_USD,
+        "last_resort_usd": round(spent["last_resort"], 2), "extra_passes_usd": round(spent["api_extra"], 2),
+        "total_usd": round(spent["last_resort"] + spent["api_extra"], 2), "extra_passes_used": passes,
+    }
+
+
 def rescue_spend(ledger: dict[str, Any], now: datetime) -> tuple[float, float]:
     """Estimated USD spent on last-resort attempts so far today and so far this calendar month (UTC)."""
     day = month = 0.0
@@ -271,6 +318,8 @@ def summarise(ledger: dict[str, Any], now: datetime) -> dict[str, Any]:
             "estimated_usd_this_month": rescue_spend(ledger, now)[1],
             "estimated_usd_in_all": round(sum(float(a.get("usd") or 0.0) for a in attempts), 2),
         }
+    if attempts or ledger.get("api_extra"):
+        out["api_credit"] = api_cycle_spend(ledger, now)
     kinds: dict[str, Any] = {}
     for kind in sorted({str(e.get("type")) for e in scored}):
         rows = [e["score"] for e in scored if str(e.get("type")) == kind]
@@ -344,6 +393,12 @@ def scorecard_text(summary: dict[str, Any]) -> str:
         lines.append(
             f"- Last-resort forecasts (the job's own, when no research session answered in time): {rescue['forecasts_posted']} posted "
             f"in {rescue['attempts']} attempts; estimated API cost ${rescue['estimated_usd_this_month']:.2f} this month, ${rescue['estimated_usd_in_all']:.2f} in all"
+        )
+    credit = summary.get("api_credit")
+    if credit:
+        lines.append(
+            f"- API credit, cycle {credit['cycle_start']} to {credit['cycle_end']}: estimated ${credit['total_usd']:.2f} of ${credit['budget_usd']:.0f} used "
+            f"(${credit['extra_passes_usd']:.2f} on {credit['extra_passes_used']} extra passes, ${credit['last_resort_usd']:.2f} on last-resort forecasts)"
         )
     lines += ["", "## Scores on resolved questions", ""]
     kinds = summary.get("baseline_points_by_type") or {}

@@ -122,6 +122,18 @@ RESCUE_MAX_PER_RUN = max(1, int(os.getenv("FB_RESCUE_MAX_PER_RUN", "3") or 3))
 # Estimated spend at which last-resort forecasts stop for the day and for the calendar month.
 RESCUE_DAILY_USD = float(os.getenv("FB_RESCUE_DAILY_USD", "15") or 15)
 RESCUE_MONTHLY_USD = float(os.getenv("FB_RESCUE_MONTHLY_USD", "80") or 80)
+# The Claude plan's included API credit renews each cycle and what is unused is lost, so the job
+# spends it on purpose: besides last-resort forecasts it adds passes of its own to forecasts the
+# research sessions wrote, paced so the whole credit is used by the end of the cycle
+# (forecaster/record.py: FB_API_MONTHLY_USD, FB_API_CYCLE_DAY). FB_API_RESERVE_USD is held back for
+# last-resort forecasts until the last two days of the cycle.
+EXTRA_API = os.getenv("FB_API_EXTRA", "true").lower() != "false"
+API_RESERVE_USD = float(os.getenv("FB_API_RESERVE_USD", "10") or 10)
+EXTRA_MAX_PER_RUN = max(1, int(os.getenv("FB_API_EXTRA_MAX_PER_RUN", "4") or 4))      # passes started in one job run
+EXTRA_MIN_MINUTES = float(os.getenv("FB_API_EXTRA_MIN_MINUTES", "40") or 40)        # leave questions closing sooner alone
+EXTRA_RUN_SECONDS = float(os.getenv("FB_API_EXTRA_RUN_SECONDS", "480") or 480)      # stop starting passes after this long
+EXTRA_PASS_SECONDS = float(os.getenv("FB_API_EXTRA_PASS_SECONDS", "300") or 300)    # one pass may take this long
+EXTRA_FINAL_HOURS = float(os.getenv("FB_API_EXTRA_FINAL_HOURS", "6") or 6)          # a refresh this close to the close is the scored one
 
 
 def has_fallback_llm() -> bool:
@@ -168,7 +180,8 @@ class AgentForecaster(FallTemplateBot2026):
         if backend() == "committed":
             return {
                 "forecaster": COMMITTED_MODEL,
-                "method": "independent passes, each with its own web research, written by scheduled Claude sessions and pooled by this job",
+                "method": "independent passes, each with its own web research, written by scheduled Claude sessions; on some questions the "
+                "posting job adds passes of its own through the Claude API, each with its own web search; all pooled by this job",
             }
         if agent_credentials_present():
             cfg = getattr(self, "_agent_cfg", None) or AgentConfig()  # the framework asks before __init__ has finished
@@ -712,6 +725,11 @@ def run_committed(
     bot.skip_previously_forecasted_questions = False  # the list above is already filtered
     bot.required_successful_predictions = 0.0  # a file is not rewritten, so post whichever of its passes can be used
     bot.second_look_pools = {qid: entry.get("earlier_passes") for qid, entry in second_looks.items()}
+    if not test and bool(getattr(bot, "publish_reports_to_metaculus", True)):
+        try:  # an extra pass that fails must never cost a forecast that is ready to post
+            run_extra_passes(open_questions, targets, refresh, one_off, now)
+        except Exception as e:
+            print(f"::warning title=Extra passes failed::{type(e).__name__}: {str(e)[:200]}")
     reports: list[Any] = asyncio.run(post_committed(bot, targets)) if targets else []
     posted = {int(r.question.id_of_question) for r in reports if not isinstance(r, BaseException) and r.question.id_of_question}
     for q in targets:
@@ -847,6 +865,114 @@ def second_look_request(question: MetaculusQuestion, kind: str, now: datetime) -
     return second_look.note(kind, passes, summary, made.strftime("%Y-%m-%d %H:%M UTC")), passes
 
 
+def extra_tier(spent: float, now: datetime, start: datetime, end: datetime, budget: float, reserve: float) -> int:
+    """How freely the job may add passes of its own, from the credit used so far against an even pace.
+
+    0: none (ahead of pace, or the usable credit is spent). 1: one pass on each new season question.
+    2: also MiniBench, one-off contests and the last refresh before a Market Pulse close.
+    3: two passes each, to catch up. The reserve is released in the last two days of the cycle.
+    """
+    total = (end - start).total_seconds()
+    left = (end - now).total_seconds()
+    usable = budget - (reserve if left > 2 * 86400 else min(reserve, 3.0))  # always room for a couple of last resorts
+    if total <= 0 or spent >= usable:
+        return 0
+    behind = usable * (1.0 - left / total) - spent  # dollars under the even-pace line
+    day = usable * 86400 / total
+    if behind < -day:
+        return 0
+    if behind < 5.0:
+        return 1
+    return 2 if behind < 15.0 else 3
+
+
+def run_extra_passes(
+    open_questions: list[tuple[Any, MetaculusQuestion, datetime | None]],
+    targets: list[MetaculusQuestion],
+    refresh: set[Any],
+    one_off: set[Any],
+    now: datetime,
+) -> int:
+    """Before posting, add passes run through the Claude API to forecast files the sessions wrote. Returns how many were added.
+
+    Each pass uses the question's own prompt and answer shape from its queue file and is appended
+    to the file's passes, so it is pooled, posted and later scored like the others. Nothing is
+    added when any forecast waiting to be posted closes within EXTRA_MIN_MINUTES: posting comes first.
+    """
+    if not (EXTRA_API and rescue_available()) or not targets:
+        return 0
+    waiting = {int(q.id_of_question): q for q in targets if q.id_of_question is not None}
+    lefts = [minutes_left(q, now) for q in waiting.values()]
+    if any(left is not None and left < EXTRA_MIN_MINUTES for left in lefts):
+        return 0
+    ledger = record.load()
+    start, end = record.cycle_bounds(now)
+    began = datetime.now(timezone.utc)
+    cfg = api_pass.ApiConfig()
+    cfg = __import__("dataclasses").replace(cfg, deadline_s=min(cfg.deadline_s, EXTRA_PASS_SECONDS))
+    added = started = 0
+    for tournament_id, q, stale_since in open_questions:
+        qid = int(q.id_of_question or 0)
+        if qid not in waiting or started >= EXTRA_MAX_PER_RUN:
+            continue
+        clock = datetime.now(timezone.utc)
+        if (clock - began).total_seconds() > EXTRA_RUN_SECONDS:
+            break
+        tier = extra_tier(record.api_cycle_spend(ledger, clock)["total_usd"], clock, start, end, record.API_MONTHLY_USD, API_RESERVE_USD)
+        if tier == 0:
+            break
+        path = committed.forecast_path(qid)
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            entry = json.loads((committed.QUEUE_DIR / f"{qid}.json").read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue  # no queue file to take the prompt from: post the forecast as it is
+        if not isinstance(data, dict) or data.get("api_passes") is not None or str(data.get("written_by") or "").startswith("last-resort"):
+            continue
+        prompt, schema = entry.get("prompt"), entry.get("schema")
+        if not prompt or not isinstance(schema, dict) or entry.get("second_look"):
+            continue
+        left = minutes_left(q, clock)
+        have = len(data.get("passes") or [])
+        if stale_since is None and tournament_id not in refresh:
+            season = tournament_id not in one_off and str(tournament_id).lower() != "minibench"
+            wanted = (1 if tier >= (1 if season else 2) else 0) + (1 if tier >= 3 else 0)
+            wanted = max(wanted, int(entry.get("passes_wanted") or 0) - have)  # a session that wrote fewer passes than asked
+        elif tournament_id in refresh and left is not None and left <= EXTRA_FINAL_HOURS * 60:
+            wanted = 1 if tier >= 2 else 0  # the forecast that will be scored
+        else:
+            wanted = 0
+        wanted = min(2, wanted, EXTRA_MAX_PER_RUN - started)
+        if wanted <= 0:
+            continue
+        outputs: list[dict[str, Any]] = []
+        for _ in range(wanted):
+            started += 1
+            info: dict[str, Any] = {"model": cfg.model, "used": False, "cost_usd": 0.0, "error": None}
+            try:
+                result = api_pass.run_pass(f"Now: {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC\n\n{prompt}", schema, cfg)
+                info.update(cost_usd=float(result.get("cost_usd") or 0.0), used=True)
+                outputs.append(result["output"])
+            except api_pass.ApiPassError as e:
+                info.update(cost_usd=float(e.spent_usd or 0.0), error=f"{type(e).__name__}: {str(e)[:200]}")
+            record.note_api_pass(ledger, qid, info, datetime.now(timezone.utc))
+            record.save(ledger)  # after every pass, so the spend is on record even if a later step fails
+            if info["error"]:
+                print(f"Extra pass for question {qid} failed: {info['error']} (estimated cost ${info['cost_usd']:.2f}).")
+                if "ApiUnavailable" in info["error"]:
+                    return added  # key rejected, no credit or a spend limit: stop for this run
+                break
+        if outputs:
+            data["passes"] = list(data.get("passes") or []) + outputs
+            data["api_passes"] = len(outputs)
+            data["api_model"] = cfg.model
+            data["pass_sources"] = ["session"] * have + ["api"] * len(outputs)
+            path.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+            added += len(outputs)
+            print(f"Extra passes: question {qid} now has {have + len(outputs)} passes ({len(outputs)} added here with {cfg.model}).")
+    return added
+
+
 def rescue_available() -> bool:
     return RESCUE and api_pass.key_present()
 
@@ -930,7 +1056,8 @@ def run_rescues(
         qid = int(q.id_of_question)  # type: ignore[arg-type]
         clock = datetime.now(timezone.utc)
         day, month = record.rescue_spend(ledger, clock)
-        if day >= RESCUE_DAILY_USD or month >= RESCUE_MONTHLY_USD:
+        cycle = record.api_cycle_spend(ledger, clock)["total_usd"]
+        if day >= RESCUE_DAILY_USD or month >= RESCUE_MONTHLY_USD or cycle >= record.API_MONTHLY_USD:
             print(f"::warning title=Last-resort budget reached::Estimated spend is ${day:.2f} today and ${month:.2f} this month; question {qid} is left unanswered.")
             break
         left = minutes_left(q, clock) or 0.0

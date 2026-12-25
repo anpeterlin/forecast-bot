@@ -91,6 +91,10 @@ jobs:
           # close with no forecast. It is passed under this name, not as ANTHROPIC_API_KEY, so that nothing
           # else in the job (the agent path, the template fallback) picks it up.
           FB_RESCUE_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          FB_API_EXTRA: ${{ vars.FB_API_EXTRA || 'true' }} # the job adds passes of its own so the monthly API credit is used, not lost
+          FB_API_MONTHLY_USD: ${{ vars.FB_API_MONTHLY_USD || '100' }}
+          FB_API_CYCLE_DAY: ${{ vars.FB_API_CYCLE_DAY || '25' }} # day of the month the credit renews
+          FB_API_RESERVE_USD: ${{ vars.FB_API_RESERVE_USD || '10' }} # held for last-resort forecasts until the last two days
           FB_RESCUE: ${{ vars.FB_RESCUE || 'true' }}
           FB_RESCUE_MODEL: ${{ vars.FB_RESCUE_MODEL || 'claude-fable-5-2' }}
           FB_RESCUE_RUNS: ${{ vars.FB_RESCUE_RUNS || '2' }}
