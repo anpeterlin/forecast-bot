@@ -76,6 +76,10 @@ MIN_P = float(os.getenv("FB_MIN_PROB", "0.01"))
 MAX_P = float(os.getenv("FB_MAX_PROB", "0.99"))
 EXTREMIZE = float(os.getenv("FB_EXTREMIZE", "1.0"))
 RUNS_PER_QUESTION = int(os.getenv("FB_RUNS_PER_QUESTION", "3"))
+# MiniBench sends about 60 questions in a few days, each open about three hours, and there
+# coverage decides the ranking before accuracy does. Two passes a question keeps the research
+# sessions inside their time and usage, so fewer questions close unanswered.
+MINIBENCH_RUNS = max(1, int(os.getenv("FB_MINIBENCH_RUNS", "2") or 2))
 OPTION_FLOOR = float(os.getenv("FB_OPTION_FLOOR", "0.005"))
 REFRESH_HOURS = float(os.getenv("FB_REFRESH_HOURS", "24"))
 REFRESH_LIMIT = int(os.getenv("FB_REFRESH_LIMIT", "0") or 0)  # most questions to take on per refreshed tournament; 0 = all
@@ -479,6 +483,11 @@ def describe(question: MetaculusQuestion) -> tuple[str, str, dict[str, Any]] | N
     return None
 
 
+def passes_wanted(tournament_id: Any) -> int:
+    """How many independent passes a research session is asked for on a question of this tournament."""
+    return min(RUNS_PER_QUESTION, MINIBENCH_RUNS) if str(tournament_id).lower() == "minibench" else RUNS_PER_QUESTION
+
+
 def answer_range(question: MetaculusQuestion) -> dict[str, Any] | None:
     """The range a numeric or date question accepts, for tools/check_forecast.py; None for other types."""
     if not isinstance(question, (NumericQuestion, DateQuestion)):
@@ -663,7 +672,7 @@ def run_committed(
             "open_time": q.open_time.isoformat() if q.open_time else None,
             "close_time": q.close_time.isoformat() if q.close_time else None,
             "range": answer_range(q),
-            "passes_wanted": RUNS_PER_QUESTION,
+            "passes_wanted": passes_wanted(tournament_id),
             "refresh": False,
             "second_look": False,
             "earlier_passes": None,

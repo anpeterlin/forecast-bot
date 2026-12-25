@@ -93,6 +93,7 @@ Variables (same page → Variables tab), all optional:
 | `FB_FALLBACK_MODEL` | `opus,sonnet` | Models tried if the first is unavailable |
 | `FB_EFFORT` | `high` | Reasoning effort |
 | `FB_RUNS_PER_QUESTION` | `3` | Independent passes per question |
+| `FB_MINIBENCH_RUNS` | `2` | Independent passes per MiniBench question (about 60 questions arrive in a few days, each open about three hours) |
 | `FB_AGENT_CONCURRENCY` | `3` | Passes running at once |
 | `FB_RUN_MINIBENCH` | `true` | Also forecast on MiniBench |
 | `FB_RUN_MARKET_PULSE` | `true` | Also forecast on the open Market Pulse round and keep those forecasts current |

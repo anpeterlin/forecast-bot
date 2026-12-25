@@ -43,6 +43,7 @@ jobs:
           FB_RUNS_PER_QUESTION: ${{ vars.FB_RUNS_PER_QUESTION || '3' }}
           FB_AGENT_CONCURRENCY: ${{ vars.FB_AGENT_CONCURRENCY || '3' }}
           FB_RUN_MINIBENCH: ${{ vars.FB_RUN_MINIBENCH || 'true' }}
+          FB_TEST_QUEUE_LIMIT: ${{ vars.FB_TEST_QUEUE_LIMIT || '6' }} # one test question of each type, so every posting path is exercised
           AIB_TOURNAMENT_ID: ${{ vars.AIB_TOURNAMENT_ID }}
       - name: Save the question queue
         run: |

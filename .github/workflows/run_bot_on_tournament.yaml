@@ -74,6 +74,7 @@ jobs:
           FB_FALLBACK_MODEL: ${{ vars.FB_FALLBACK_MODEL || 'opus,sonnet' }}
           FB_EFFORT: ${{ vars.FB_EFFORT || 'high' }}
           FB_RUNS_PER_QUESTION: ${{ vars.FB_RUNS_PER_QUESTION || '3' }}
+          FB_MINIBENCH_RUNS: ${{ vars.FB_MINIBENCH_RUNS || '2' }} # passes per MiniBench question: coverage decides that ranking
           FB_AGENT_CONCURRENCY: ${{ vars.FB_AGENT_CONCURRENCY || '3' }}
           FB_RUN_MINIBENCH: ${{ vars.FB_RUN_MINIBENCH || 'true' }}
           FB_RUN_MARKET_PULSE: ${{ vars.FB_RUN_MARKET_PULSE || 'true' }}
