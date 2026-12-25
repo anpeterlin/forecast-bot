@@ -247,6 +247,18 @@
    "tournament": "33121",
    "type": "numeric",
    "url": "https://www.metaculus.com/questions/47257"
+  },
+  "47504": {
+   "close_time": "2026-12-25T21:00:00+00:00",
+   "first_seen": "2026-12-25T18:16:34+00:00",
+   "open_time": "2026-12-25T18:00:00+00:00",
+   "post_id": 47258,
+   "resolve_time": "2027-01-01T00:00:00+00:00",
+   "status": "waiting",
+   "title": "Will South Korea’s National Assembly pass at least 20 bills in the last six days of 2026?",
+   "tournament": "33121",
+   "type": "binary",
+   "url": "https://www.metaculus.com/questions/47258"
   }
  }
 }
