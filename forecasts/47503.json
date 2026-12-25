@@ -1,0 +1,276 @@
+{
+ "question_id": 47503,
+ "type": "numeric",
+ "created_at": "2026-12-25T15:59:29Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "percentiles": [
+    {
+     "percentile": 1,
+     "value": 26.8
+    },
+    {
+     "percentile": 5,
+     "value": 27.08
+    },
+    {
+     "percentile": 10,
+     "value": 27.2
+    },
+    {
+     "percentile": 20,
+     "value": 27.34
+    },
+    {
+     "percentile": 30,
+     "value": 27.43
+    },
+    {
+     "percentile": 40,
+     "value": 27.5
+    },
+    {
+     "percentile": 50,
+     "value": 27.57
+    },
+    {
+     "percentile": 60,
+     "value": 27.64
+    },
+    {
+     "percentile": 70,
+     "value": 27.71
+    },
+    {
+     "percentile": 80,
+     "value": 27.8
+    },
+    {
+     "percentile": 90,
+     "value": 27.96
+    },
+    {
+     "percentile": 95,
+     "value": 28.1
+    },
+    {
+     "percentile": 99,
+     "value": 28.42
+    }
+   ],
+   "rationale": "Resolution: TURKSTAT's first-published annual change in indicator C for December 2026, due 4 Jan 2027. Arithmetic: annual = 1.2792 x (1+m)/1.0063 - 1, where m is December's unadjusted monthly C change; each 0.1pp of m moves the annual rate about 0.13pp, and m = 0.63% leaves it at 27.92.\n\nDecisive evidence is the December seasonal gap. In December 2025, C rose 0.63% unadjusted but 2.0% seasonally adjusted (Akbank, BBVA), a gap of about -1.37pp from clothing discounts (-3.05%) and seasonally weak services (0.89% unadjusted vs 2.92% s.a.). The November gap was stable across years (about -0.78pp in both 2025 and 2026), so the December gap should roughly repeat. The s.a. C trend is now about 1.6-1.7% (CBRT 1.72%, BBVA 1.6%), versus 2.0% a year ago. A flat trend implies m of roughly 0.25-0.4%, giving an annual rate of about 27.45-27.65.\n\nCorroboration: the CBRT's MPC summary (17 Dec) says leading indicators show flat s.a. services and moderate core goods in December, and that annual B and C are expected to keep declining. Headline consensus (0.70-0.79% m/m) with food near 2.5-2.9% and falling fuel prices backs out to C of roughly 0.25-0.5%. EUR/TRY has been flat since August and USD/TRY is crawling about 1.5-1.9% a month, while car dealers are running year-end discounts, so core goods pressure is weak.\n\nOther side: the December 2025 s.a. figure embedded concurrent re-estimation, so the true gap may be nearer -1.2 to -1.3, which pushes m toward 0.4-0.5. A normal-sized clothing discount (last year's was unusually large) or a services rebound could put m at or above 0.63. I put about 12% on the annual rate rising above 27.92. Last year consensus overestimated December core (0.80% forecast vs 0.63% actual).\n\nNot found: no published core-C consensus for December 2026. The trbase page and the CBRT November Price Developments PDF could not be opened (permission blocked), so the 27.92 and 0.94% figures rest on the question text, BBVA and the CBRT summary. Median 27.57, standard deviation about 0.3pp.",
+   "key_evidence": [
+    "Nov 2026 (published 3 Dec 2026): C annual 27.92%, unadjusted monthly 0.94%; s.a. monthly C 1.72% per CBRT and 1.6% per BBVA; average of underlying trend indicators 1.7%.",
+    "Dec 2025 (Akbank, 5 Jan 2026): C +0.63% unadjusted vs 2.0% s.a.; clothing -3.05%; services 0.89% unadjusted vs 2.92% s.a.; C annual 31.08%. The December seasonal gap is about -1.37pp.",
+    "Nov 2025: C about 1.22% unadjusted vs 2.0% s.a. (BBVA), the same -0.78pp gap as Nov 2026, so seasonal gaps look stable year to year.",
+    "CBRT MPC summary (meeting 10 Dec, published 17 Dec 2026): December leading indicators show flat s.a. services inflation and moderate core goods; annual B and C expected to keep declining.",
+    "Headline December 2026 consensus: CBRT survey 0.79% (7-9 Dec), Matriks median 0.73% and ForInvest median 0.70% (both 25 Dec); TEPAV food index +2.91% for 1-24 Dec; fuel prices falling. Implied C is roughly 0.25-0.5%.",
+    "FX: EUR/TRY about flat since August (55.97 end-Aug, 55.09 on 3 Dec); USD/TRY +0.77% from 1 to 14 Dec; car dealers running year-end discount campaigns."
+   ],
+   "sources": [
+    "https://www.bbvaresearch.com/wp-content/uploads/2026/12/1126_Inf_Pulse.pdf",
+    "https://www.bbvaresearch.com/en/publicaciones/turkiye-benign-core-ahead-of-new-year-adjustments/",
+    "https://www.bbvaresearch.com/wp-content/uploads/2026/01/1225_Inf_Pulse-1.pdf",
+    "https://www.bbvaresearch.com/wp-content/uploads/2025/12/1125_Inf_Pulse.pdf",
+    "https://www.akbankinvestorrelations.com/tr/images/pdf/2025_01_05_Aralik_Enflasyon_Gelismeleri.pdf",
+    "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Ozetleri/DUY2026-55",
+    "https://www.sozcu.com.tr/merkez-bankasindan-aralik-enflasyonunda-dusus-beklentisi-p390447",
+    "https://paratic.com/tcmb-enflasyonun-ana-egilimi-kasimda-yuzde-1-7ye-geriledi/",
+    "https://www.haberturk.com/bilgi/foto/tcmb-aralik-2026-enflasyon-beklentisi-aciklandi-merkez-bankasi-anket-sonuclarina-gore-aralik-ayi-enflasyon-tahmini-ne-oldu-3936818",
+    "https://www.hurriyetdailynews.com/amp/turkish-year-end-inflation-expectations-fall-to-29-93-percent-in-december-230428",
+    "https://www.hisse.net/haber/yilin-son-enflasyonu-icin-kritik-tahmin-2027-beklentisi-de-degisti-113722",
+    "https://paratic.com/ekonomistlerin-aralik-ayi-tufe-tahmini-aciklandi/",
+    "https://www.haberturk.com/ekonomi/gida-enflasyonu-aralikta-hizlandi-3937709",
+    "https://www.sozcu.com.tr/ekonomistlerin-aralik-ayi-enflasyon-tahmini-belli-oldu-p278404",
+    "https://www.endeks24.com/dolar-endeksi-21-ayin-zirvesindeyken-dolar-tl-rekor-kapanisin-uzerine-cikti",
+    "https://www.hisse.net/haber/amp/2026-doviz-karnesi-yilbasindan-bugune-euro-ve-dolarda-aylik-degisim-110164",
+    "https://paraajansi.com.tr/ekonomi/merkez-bankasi-faizi-degistirmeden-fonlamayi-3-puan-pahalilastirdi-22232100h",
+    "https://www.yenisafak.com/aralik-2026-enflasyon-beklentisi-yuzde-kac-resmi-veri-ne-zaman-aciklanacak-h-4885517",
+    "https://www.turkgun.com/ekonomi/aralik-2026-enflasyon-beklentisi-ne-zaman-aciklanacak/427137",
+    "https://uzmanpara.milliyet.com.tr/uzmanpara/enflasyon-aralik-2026-beklentisi-nedir-enflasyon-ne-zaman-aciklanacak-7727828"
+   ]
+  },
+  {
+   "percentiles": [
+    {
+     "percentile": 1,
+     "value": 26.82
+    },
+    {
+     "percentile": 5,
+     "value": 27.06
+    },
+    {
+     "percentile": 10,
+     "value": 27.17
+    },
+    {
+     "percentile": 20,
+     "value": 27.28
+    },
+    {
+     "percentile": 30,
+     "value": 27.35
+    },
+    {
+     "percentile": 40,
+     "value": 27.41
+    },
+    {
+     "percentile": 50,
+     "value": 27.46
+    },
+    {
+     "percentile": 60,
+     "value": 27.51
+    },
+    {
+     "percentile": 70,
+     "value": 27.57
+    },
+    {
+     "percentile": 80,
+     "value": 27.65
+    },
+    {
+     "percentile": 90,
+     "value": 27.77
+    },
+    {
+     "percentile": 95,
+     "value": 27.88
+    },
+    {
+     "percentile": 99,
+     "value": 28.12
+    }
+   ],
+   "rationale": "Resolution: annual change of TURKSTAT indicator C for December 2026, first print on 4 Jan 2027. Nothing is published yet, so this is a forecast of December's unadjusted monthly C change against a 0.62-0.63% base (Dec 2025). Annual is roughly 27.92 + 1.27 x (m - 0.625): m=0.22% gives 27.41, m=0.35% gives 27.57, m=0.62% gives 27.92.\n\nDecisive evidence:\n(1) Analyst consensus. The EKOTURK survey (24-25 Dec 2026, 6-8 respondents on core) has median December C at 0.22% m/m and 27.41% y/y. Headline consensus is 0.67-0.73% m/m (EKOTURK, ForInvest, Matriks) versus 0.89% a year earlier.\n(2) The CBRT's 10 Dec MPC summary says December leading indicators point to flat seasonally adjusted services inflation, moderate core goods, and a continued fall in annual B and C. That argues against the naive status quo of 27.9.\n(3) My own seasonal cross-check. Seasonally adjusted C was about 2.0% in both Nov and Dec 2025 against unadjusted 1.22% and 0.63%, so the December seasonal gap is about -1.37pp versus -0.78pp in November. November 2026 fits the same gap (1.72% adjusted, 0.94% unadjusted). A flat 1.72% trend gives about 0.35% (27.57%); a trend easing to 1.6% gives about 0.23%.\n\nI centre between the consensus and my estimate, at about 27.46.\n\nUncertainty: the same surveys missed annual C by -0.21pp (Oct 2026), +0.12pp (Nov 2026) and about -0.25pp (Dec 2025, forecast 31.31-31.36 versus actual 31.08). That supports a standard deviation near 0.2pp. December has surprised to the downside two years running, but analysts have already cut forecasts sharply this year, so I keep the tails roughly symmetric, slightly wider on the upside toward the status quo. The lira is in controlled depreciation (USD/TRY about 51.5 on 23 Dec), with no shock visible.\n\nWhat would change my mind: evidence of December price hikes in durables or services, or a lira jump, would push toward 27.8-28.0; unusually deep clothing or auto discounting would push toward 27.1.\n\nNot found: the TRBase page and the CBRT November Price Developments PDF were blocked, so the November figures come from secondary reports (BloombergHT, BBVA, the MPC summary). No item-level December data was available.",
+   "key_evidence": [
+    "24-25 Dec 2026 EKOTURK survey: median December C forecast 0.22% m/m, 27.41% y/y (6-8 respondents); headline median 0.67% m/m.",
+    "25 Dec 2026 ForInvest and Matriks surveys: headline December CPI median 0.70-0.73% m/m (range 0.45-1.21%), versus 0.89% in Dec 2025.",
+    "CBRT MPC summary (meeting 10 Dec, published 17 Dec 2026): December leading indicators show flat seasonally adjusted services, moderate core goods, and a continued decline in annual B and C.",
+    "Dec 2025 base: C +0.63% m/m unadjusted (services +0.89%, core goods +0.30%, clothing about -3%), with seasonally adjusted C about 2.0% in both Nov and Dec 2025, implying a December seasonal gap of about -1.37pp versus -0.78pp in November.",
+    "Nov 2026: C +0.94% m/m unadjusted, 1.72% seasonally adjusted, 27.92% y/y; services +1.19%, core goods +0.52%; underlying trend average 1.70%.",
+    "Consensus track record on annual C: Oct 2026 forecast 28.49 vs actual 28.28; Nov 2026 forecast 27.80 vs actual 27.92; Dec 2025 forecast 31.31-31.36 vs actual 31.08."
+   ],
+   "sources": [
+    "https://www.ekoturk.com/ekoturk-ozel/ekoturk-enflasyon-anketi-sonuclandi-1",
+    "https://haber.doviz.com/gundem-haberleri/memur-zamminda-gozler-son-veride-ekonomistlerin-aralik-ayi-enflasyon-tahmini-belli-oldu/973961",
+    "https://www.ekoturk.com/ekoturk-ozel/anket",
+    "https://www.ekoturk.com/ekonomi-verileri/ekoturk-ekim-ayi-enflasyon-anketi-sonuclandi",
+    "https://www.ekoturk.com/ekonomi-verileri/aralik-enflasyonu-ve-dolar-tl-beklentileri-netlesti",
+    "https://www.sozcu.com.tr/ekonomistlerin-aralik-ayi-enflasyon-tahmini-belli-oldu-p278404",
+    "https://www.foreks.com/haber/detay/6b2e7036f36a95291d7efdd9/PICNEWS/tr/forinvest-haber-anketi-aralik-ayi-medyan-tufe-beklentisi-aylik-0-7-oldu-25-12-26/",
+    "https://www.hisse.net/haber/yilin-son-enflasyonu-icin-kritik-tahmin-2027-beklentisi-de-degisti-113722",
+    "https://paratic.com/ekonomistlerin-aralik-ayi-tufe-tahmini-aciklandi/",
+    "https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/PPK/PPK+Toplanti+Ozetleri/DUY2026-55",
+    "https://www.borsagundem.com.tr/tcmb-aralikta-yillik-enflasyonda-dusus-bekliyor",
+    "https://www.sozcu.com.tr/merkez-bankasindan-aralik-enflasyonunda-dusus-beklentisi-p390447",
+    "https://www.bbvaresearch.com/wp-content/uploads/2026/12/1126_Inf_Pulse.pdf",
+    "https://bloomberght.com/tcmb-enflasyonun-ana-egilimi-kasim-da-geriledi-3796674",
+    "https://www.ekonomigazetesi.com/ekonomi/tcmb-raporu-aralikta-enflasyonunun-ana-egilimi-gerilemeye-isaret-etti-69233",
+    "https://www.sbb.gov.tr/?p=62406",
+    "https://www.akbankinvestorrelations.com/tr/images/pdf/2025_01_05_Aralik_Enflasyon_Gelismeleri.pdf",
+    "https://think.ing.com/articles/monitoring-turkey-reserve-pressures-delay-monetary-easing/",
+    "https://www.diken.com.tr/dolar-ve-avro-gune-nasil-basladi-23-aralik-2026/",
+    "https://www.cnbce.com/piyasalar/tcmbden-iki-kritik-karar-repo-ihalelerine-ara-verildi-zorunlu-karsilik-faizi-artirildi-h42727",
+    "https://paratic.com/ekonomistler-2025-aralik-icin-enflasyon-tahminlerini-paylasti/",
+    "https://uzmanpara.milliyet.com.tr/uzmanpara/enflasyon-aralik-2026-beklentisi-nedir-enflasyon-ne-zaman-aciklanacak-7727828"
+   ]
+  },
+  {
+   "percentiles": [
+    {
+     "percentile": 1,
+     "value": 26.85
+    },
+    {
+     "percentile": 5,
+     "value": 27.05
+    },
+    {
+     "percentile": 10,
+     "value": 27.15
+    },
+    {
+     "percentile": 20,
+     "value": 27.27
+    },
+    {
+     "percentile": 30,
+     "value": 27.35
+    },
+    {
+     "percentile": 40,
+     "value": 27.41
+    },
+    {
+     "percentile": 50,
+     "value": 27.46
+    },
+    {
+     "percentile": 60,
+     "value": 27.52
+    },
+    {
+     "percentile": 70,
+     "value": 27.59
+    },
+    {
+     "percentile": 80,
+     "value": 27.68
+    },
+    {
+     "percentile": 90,
+     "value": 27.82
+    },
+    {
+     "percentile": 95,
+     "value": 27.94
+    },
+    {
+     "percentile": 99,
+     "value": 28.2
+    }
+   ],
+   "rationale": "Resolution: TURKSTAT's first-published annual change in indicator C for December 2026, due 4 Jan 2027. Nothing is published yet, so this is a forecast of December's unadjusted monthly C change.\n\nMechanics: C index was 140.32 in November 2026 with a Dec-to-date change of 27.13%, so annual(Dec) = 1.2713 x (1+m) - 1. That gives m=0.00% -> 27.13, 0.22% -> 27.41, 0.27% -> 27.47, 0.40% -> 27.64, 0.62% -> 27.92, 0.80% -> 28.15. The base month (Dec 2025) was 0.62-0.63%.\n\nDecisive evidence points below the status-quo 27.92:\n- EKOTURK survey (24-25 Dec 2026): median C forecast 0.22% m/m, 27.41% y/y (8 respondents). Headline medians are 0.67-0.73% versus 0.89% in Dec 2025.\n- Web-scraped tracker webtufe.com (finalised 24 Dec): C +0.27% m/m, services +0.27%, core goods +0.28%. I could not check its track record.\n- CBRT MPC summary (17 Dec): leading indicators suggest annual B and C declines continue in December.\n- A month earlier the Matriks survey already had year-end C at 27.45%.\n- Fundamentals agree: services annual is 36% versus 44% a year ago and core goods 16% versus 18%, so unadjusted December prints should sit below last year's (services 0.89%, core goods 0.30%).\n\nConsensus accuracy for monthly C in four recent checks: Dec 2025 -0.17pp, Sep 2026 +0.01, Oct 2026 -0.13, Nov 2026 +0.12. That is an RMS of about 0.13pp with no consistent bias. I centre on m of about 0.26% (27.46) and use a wider sigma of about 0.2pp monthly (0.26pp annual), because this is the first December on the 2025=100 basket and only 8 forecasters gave a core number. The upper tail is slightly fatter to allow for November's upside miss and possible year-end price adjustments.\n\nWhat would change my mind: an Istanbul Chamber of Commerce or AA survey showing stronger services or clothing prices, or a sharp lira move. Neither was found.\n\nNot retrieved: trbase.net core page and the CBRT November Price Developments PDF (both blocked), so seasonally adjusted figures come from BBVA and press summaries.",
+   "key_evidence": [
+    "3 Dec 2026 TURKSTAT: C index 140.32 in November, +0.94% m/m, 27.92% y/y, 27.13% Dec-to-date, implying a Dec 2025 base of 0.62%.",
+    "24-25 Dec 2026 EKOTURK survey: median December C forecast 0.22% m/m and 27.41% y/y (8 respondents); headline median 0.67% m/m.",
+    "24-25 Dec 2026 webtufe.com tracker: December C +0.27% m/m, services +0.27%, core goods +0.28%.",
+    "17 Dec 2026 CBRT MPC summary: leading indicators point to continued annual declines in B and C in December; seasonally adjusted services flat, core goods moderate.",
+    "Consensus monthly C errors: Dec 2025 0.80 forecast vs 0.63 actual; Sep 2026 2.13 vs 2.14; Oct 2026 2.20 vs 2.07; Nov 2026 0.82 vs 0.94.",
+    "Dec 2025 composition: core goods +0.30%, services +0.89%, clothing -2.94%; Nov 2026 annual rates are core goods 16.24% and services 36.21%, both lower than a year earlier."
+   ],
+   "sources": [
+    "https://www.ekoturk.com/ekoturk-ozel/ekoturk-enflasyon-anketi-sonuclandi-1",
+    "https://haber.doviz.com/gundem-haberleri/memur-zamminda-gozler-son-veride-ekonomistlerin-aralik-ayi-enflasyon-tahmini-belli-oldu/973961",
+    "https://www.webtufe.com/",
+    "https://www.sozcu.com.tr/merkez-bankasindan-aralik-enflasyonunda-dusus-beklentisi-p390447",
+    "https://www.alomaliye.com/2026/12/03/enflasyon-rakamlari-tufe-kasim-2026/",
+    "https://www.alomaliye.com/2026/11/03/enflasyon-rakamlari-tufe-ekim-2026/",
+    "https://www.alomaliye.com/2026/10/05/enflasyon-rakamlari-tufe-eylul-2026/",
+    "https://www.alomaliye.com/2026/01/05/aralik-2025-tufe-enflasyon-rakamlari/",
+    "https://www.sbb.gov.tr/aralik-2025-enflasyon-verileri/",
+    "https://www.sbb.gov.tr/2026-yili-kasim-ayi-tuketici-ve-uretici-fiyat-gelismeleri-aciklandi/",
+    "https://www.bbvaresearch.com/wp-content/uploads/2026/12/1126_Inf_Pulse.pdf",
+    "https://www.bbvaresearch.com/wp-content/uploads/2026/11/1026_Inf_Pulse.pdf",
+    "https://www.hisse.net/haber/yilin-son-enflasyonu-icin-kritik-tahmin-2027-beklentisi-de-degisti-113722",
+    "https://www.dunya.com/ekonomi/aralik-enflasyonu-beklentisi-belli-oldu-2027-tahmini-yukseldi-dolar-beklentisi-geriledi-haberi-852197",
+    "https://paratic.com/ekonomistlerin-aralik-ayi-tufe-tahmini-aciklandi/",
+    "https://www.yenisafak.com/aralik-2026-enflasyon-beklentisi-yuzde-kac-resmi-veri-ne-zaman-aciklanacak-h-4885517",
+    "https://www.hisse.net/haber/enflasyonda-yukselis-beklentisi-guclendi-108970",
+    "https://www.imzagazetesi.com/2026-2027-ve-2028-yil-sonu-enflasyon-ve-dolartl-beklentileri-belli-oldu",
+    "https://www.dunya.com/ekonomi/ekim-enflasyonu-icin-kritik-tahmin-dolar-ve-yil-sonu-beklentileri-de-belli-oldu-haberi-845452",
+    "https://www.ekoturk.com/ekonomi-verileri/ekoturk-enflasyon-anketi-sonuclandi-4/",
+    "https://www.sozcu.com.tr/ekonomistlerin-aralik-ayi-enflasyon-tahmini-belli-oldu-p278404",
+    "https://www.tradingview.com/news/matriks:6971417:0/?mobileapp_new=true",
+    "https://www.qnbinvest.com.tr/investodak/qnbarastirma/kasim-ayi-enflasyonu-beklentilerin-altinda-gerceklesti",
+    "https://www.ing.com.tr/F/Documents/pdf/Ekonomi_Sayfasi/Ekonomi_Notlari/20260105-Ekonomi_Notu_Enflasyon.pdf",
+    "https://hurriyetdailynews.com/turkish-year-end-inflation-expectations-fall-to-29-93-percent-in-december-230428"
+   ]
+  }
+ ]
+}
