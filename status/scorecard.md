@@ -1,14 +1,23 @@
 # Scorecard
 
-Written by the posting job. Last updated 2026-12-25T17:30:58+00:00.
+Written by the posting job. Last updated 2026-12-25T23:50:32+00:00.
 
 ## Coverage
 
-- Questions seen: 19 (missed 1, posted 18)
-- Closed questions answered: 17 of 18 (94.4%)
+- Questions seen: 20 (missed 1, posted 19)
+- Closed questions answered: 19 of 20 (95.0%)
 - Missed question ids: [47501]
-- Minutes from a question opening to its forecast being posted: mean 59.71, worst 60.9
+- Minutes from a question opening to its forecast being posted: mean 58.11, worst 60.9
 
 ## Scores on resolved questions
 
 No question the bot answered has resolved yet.
+
+## Prize tournaments the bot is not in
+
+Open now on Metaculus with prize money. Read each one's rules before entering: whether a bot can be paid is decided there.
+
+| Id | Tournament | Prize pool | Bots ranked | Forecasting ends | Share of its window gone | Questions |
+|---|---|---|---|---|---|---|
+| 32880 | ACX 2026 Prediction Contest | $10,000 | no | 2027-01-01 | 98% | 33 |
+| 33016 | Animal Futures Tournament | $3,400 | yes | 2027-07-01 | 51% | 21 |

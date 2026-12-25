@@ -2,21 +2,41 @@
  "baseline_points_by_type": {},
  "by_status": {
   "missed": 1,
-  "posted": 18
+  "posted": 19
  },
- "checked": "2026-12-25T17:30:58+00:00",
- "closed_answered": 17,
- "closed_questions": 18,
- "coverage_percent": 94.4,
+ "checked": "2026-12-25T23:50:32+00:00",
+ "closed_answered": 19,
+ "closed_questions": 20,
+ "coverage_percent": 95.0,
  "metaculus_scores": {},
  "minutes_from_open_to_posted": {
-  "mean": 59.71,
+  "mean": 58.11,
   "worst": 60.9
  },
  "missed_ids": [
   47501
  ],
- "questions_seen": 19,
+ "prize_tournaments_not_entered": [
+  {
+   "bots_ranked": false,
+   "forecasting_ends": "2027-01-01",
+   "id": 32880,
+   "name": "ACX 2026 Prediction Contest",
+   "prize_pool_usd": 10000.0,
+   "questions": 33,
+   "share_of_window_gone": 0.98
+  },
+  {
+   "bots_ranked": true,
+   "forecasting_ends": "2027-07-01",
+   "id": 33016,
+   "name": "Animal Futures Tournament",
+   "prize_pool_usd": 3400.0,
+   "questions": 21,
+   "share_of_window_gone": 0.51
+  }
+ ],
+ "questions_seen": 20,
  "resolved_and_scored": 0,
- "updated": "2026-12-25T17:30:58+00:00"
+ "updated": "2026-12-25T23:50:32+00:00"
 }
