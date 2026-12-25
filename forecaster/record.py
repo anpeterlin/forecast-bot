@@ -372,4 +372,15 @@ def scorecard_text(summary: dict[str, Any]) -> str:
     if site:
         lines += ["", "## Scores from Metaculus", "", "| Score | Questions | Mean | Sum |", "|---|---|---|---|"]
         lines += [f"| {key} | {v['count']} | {v['mean']} | {v['sum']} |" for key, v in site.items()]
+    others = summary.get("prize_tournaments_not_entered") or []
+    if others:
+        lines += [
+            "", "## Prize tournaments the bot is not in", "",
+            "Open now on Metaculus with prize money. Read each one's rules before entering: whether a bot can be paid is decided there.",
+            "", "| Id | Tournament | Prize pool | Bots ranked | Forecasting ends | Share of its window gone | Questions |", "|---|---|---|---|---|---|---|",
+        ]
+        lines += [
+            f"| {o['id']} | {o['name']} | ${o['prize_pool_usd']:,.0f} | {'yes' if o['bots_ranked'] else 'no'} | {o['forecasting_ends']} | {o['share_of_window_gone']:.0%} | {o['questions']} |"
+            for o in others
+        ]
     return "\n".join(lines) + "\n"

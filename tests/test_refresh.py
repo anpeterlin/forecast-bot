@@ -105,6 +105,7 @@ def test_old_forecasts_are_queued_for_refresh_and_newer_files_are_posted(dirs, m
 def test_extra_tournaments_are_read_from_the_setting(monkeypatch):
     from forecaster.season import extra_tournaments
     monkeypatch.delenv("FB_EXTRA_TOURNAMENT_ID", raising=False)
+    monkeypatch.setenv("FB_RUN_ACX", "false")  # the live lookup has its own test
     assert extra_tournaments() == []
     monkeypatch.setenv("FB_EXTRA_TOURNAMENT_ID", " ACX2027 , 12345 ,")
     assert extra_tournaments() == ["ACX2027", 12345]

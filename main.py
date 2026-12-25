@@ -71,6 +71,7 @@ from forecaster.aggregation import (  # noqa: E402
     within_reach,
 )
 from forecaster.season import current_tournaments, extra_tournaments, refresh_tournaments  # noqa: E402
+from forecaster import season  # noqa: E402
 from template_bot import FallTemplateBot2026  # noqa: E402
 
 dotenv.load_dotenv()
@@ -87,6 +88,11 @@ MINIBENCH_RUNS = max(1, int(os.getenv("FB_MINIBENCH_RUNS", "2") or 2))
 OPTION_FLOOR = float(os.getenv("FB_OPTION_FLOOR", "0.005"))
 REFRESH_HOURS = float(os.getenv("FB_REFRESH_HOURS", "24"))
 REFRESH_LIMIT = int(os.getenv("FB_REFRESH_LIMIT", "0") or 0)  # most questions to take on per refreshed tournament; 0 = all
+# A one-off contest such as the ACX yearly contest opens dozens of questions at once, all open for
+# weeks. Only this many of its unanswered questions wait in the queue at a time, so the research
+# sessions still give every question its full set of passes and the three-hour tournament
+# questions are never crowded out. 0 = no limit.
+EXTRA_QUEUE_LIMIT = int(os.getenv("FB_EXTRA_QUEUE_LIMIT", "3") or 0)
 SECOND_LOOK = os.getenv("FB_SECOND_LOOK", "true").strip().lower() != "false"  # one more pass when the passes disagree
 # A second look is asked for only if the question stays open this long: the wait for the next
 # hourly research session, the research itself, and the posting run.
@@ -615,7 +621,8 @@ def run_committed(
     """
     scope = "test" if test else "tournament"
     refresh = set(refresh_ids or [])
-    optional = refresh | set(optional_ids or [])  # a tournament that fails to list is skipped, not fatal
+    one_off = set(optional_ids or [])  # contests forecast once, a few questions at a time
+    optional = refresh | one_off  # a tournament that fails to list is skipped, not fatal
     now = datetime.now(timezone.utc)
     second_looks = {} if test else committed.queued_second_looks(scope)  # question id -> its queue entry, still waiting
     open_questions: list[tuple[Any, MetaculusQuestion, datetime | None]] = []
@@ -628,9 +635,14 @@ def run_committed(
                 raise
             print(f"Could not list tournament {tournament_id}: {type(e).__name__}: {str(e)[:200]}")
             continue
+        far = datetime.max.replace(tzinfo=timezone.utc)
         if tournament_id in refresh and REFRESH_LIMIT > 0:  # keep the ones already answered, then the soonest to close
-            far = datetime.max.replace(tzinfo=timezone.utc)
             found = sorted(found, key=lambda q: (not q.already_forecasted, q.close_time or far, q.id_of_question or 0))[:REFRESH_LIMIT]
+        if tournament_id in one_off and EXTRA_QUEUE_LIMIT > 0 and not test:  # a few at a time, soonest to close first
+            unanswered = sorted((q for q in found if not q.already_forecasted), key=lambda q: (q.close_time or far, q.id_of_question or 0))
+            ready = [q for q in unanswered if q.id_of_question is not None and committed.has_forecast(int(q.id_of_question))]
+            waiting_ones = [q for q in unanswered if q not in ready][:EXTRA_QUEUE_LIMIT]
+            found = [q for q in found if q.already_forecasted] + ready + waiting_ones
         for q in found:
             if q.id_of_question is None or int(q.id_of_question) in seen_ids:
                 continue
@@ -1126,6 +1138,11 @@ def update_scores(client: MetaculusClient, tournaments: list[Any], now: datetime
             scored += 1
     summary = record.summarise(ledger, now)
     summary["checked"] = now.isoformat(timespec="seconds")
+    try:  # prize tournaments the bot is not in, for a work session to read the rules of
+        summary["prize_tournaments_not_entered"] = season.prize_tournaments_to_review(
+            season.fetch_projects(os.getenv("METACULUS_TOKEN")), now, list(tournaments))
+    except Exception as e:  # a notice only: never fail the scorecard over it
+        print(f"Could not list prize tournaments: {type(e).__name__}: {str(e)[:200]}")
     record.save(ledger)
     record.save(summary, record.SCORECARD)
     record.save_text(record.scorecard_text(summary))

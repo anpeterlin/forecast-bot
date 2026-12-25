@@ -95,7 +95,9 @@ jobs:
           FB_RESCUE_AT_MINUTES: ${{ vars.FB_RESCUE_AT_MINUTES || '55' }}
           FB_RESCUE_DAILY_USD: ${{ vars.FB_RESCUE_DAILY_USD || '15' }}
           FB_RESCUE_MONTHLY_USD: ${{ vars.FB_RESCUE_MONTHLY_USD || '80' }}
-          FB_EXTRA_TOURNAMENT_ID: ${{ vars.FB_EXTRA_TOURNAMENT_ID }} # one-off contests that pay bots, e.g. the ACX yearly contest once it opens
+          FB_EXTRA_TOURNAMENT_ID: ${{ vars.FB_EXTRA_TOURNAMENT_ID }} # other one-off contests that pay bots; the ACX yearly contest is found by itself
+          FB_RUN_ACX: ${{ vars.FB_RUN_ACX || 'true' }}
+          FB_EXTRA_QUEUE_LIMIT: ${{ vars.FB_EXTRA_QUEUE_LIMIT || '3' }} # how many of a one-off contest's questions wait at once
           AIB_TOURNAMENT_ID: ${{ vars.AIB_TOURNAMENT_ID }}
       - name: Save the question queue and the record
         if: steps.setup.outputs.ready == 'true'
