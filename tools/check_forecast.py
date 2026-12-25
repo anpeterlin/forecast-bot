@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
-TYPES = ("binary", "multiple_choice", "numeric", "date")
+TYPES = ("binary", "multiple_choice", "numeric", "discrete", "date")
 
 
 def _num(x: Any) -> bool:
@@ -69,6 +69,51 @@ def range_problems(kind: str, pts: list[tuple[float, float]], rng: Any) -> list[
     return problems
 
 
+def outcome_problems(p: dict[str, Any], rng: Any) -> list[str]:
+    """Problems with a pass that gives a probability per outcome.
+
+    `rng` is the "range" object of the queue file; its "outcomes" list holds the allowed values.
+    """
+    rows = p.get("outcomes")
+    if not isinstance(rows, list) or not rows:
+        return ["outcomes must be a non-empty list of {value, probability_percent}"]
+    allowed = rng.get("outcomes") if isinstance(rng, dict) else None
+    allowed = [float(v) for v in allowed] if isinstance(allowed, list) and all(_num(v) for v in allowed) else []
+    step = (allowed[-1] - allowed[0]) / (len(allowed) - 1) if len(allowed) > 1 else 1.0
+    total = 0.0
+    seen: set[float] = set()
+    for r in rows:
+        if not isinstance(r, dict) or not _num(r.get("value")):
+            return ["every outcome needs a numeric value"]
+        share = r.get("probability_percent")
+        if not _num(share) or share < 0 or share > 100:
+            return ["every probability_percent must be a number from 0 to 100"]
+        value = float(r["value"])
+        if allowed:
+            nearest = min(allowed, key=lambda v: abs(v - value))
+            if abs(nearest - value) > 0.26 * abs(step):
+                return [f"{value:g} is not one of the question's outcomes ({allowed[0]:g} to {allowed[-1]:g} in steps of {step:g})"]
+            value = nearest
+        if value in seen:
+            return [f"outcome {value:g} is listed twice"]
+        seen.add(value)
+        total += float(share)
+    errors: list[str] = []
+    for key, is_open in (("below_range_percent", "open_lower"), ("above_range_percent", "open_upper")):
+        extra = p.get(key)
+        if extra is None:
+            continue
+        if not _num(extra) or extra < 0 or extra > 100:
+            errors.append(f"{key} must be a number from 0 to 100")
+        elif isinstance(rng, dict) and not rng.get(is_open) and extra > 0:
+            errors.append(f"{key} must be 0 or left out: that end of the range is closed")
+        else:
+            total += float(extra)
+    if not errors and abs(total - 100) > 1.0:
+        errors.append(f"the probabilities sum to {total:g}, not 100")
+    return errors
+
+
 def check_pass(kind: str, p: Any, options: list[str], rng: Any = None) -> list[str]:
     if not isinstance(p, dict):
         return ["pass is not an object"]
@@ -91,6 +136,8 @@ def check_pass(kind: str, p: Any, options: list[str], rng: Any = None) -> list[s
             errors.append(f"option probabilities sum to {sum(values):g}, not 100")
         if options and sorted(names) != sorted(options):
             errors.append(f"option names must be exactly {options}; got {names}")
+    elif kind == "discrete":
+        errors += outcome_problems(p, rng)
     else:
         rows = p.get("percentiles")
         if not isinstance(rows, list) or len(rows) < 5:
