@@ -80,3 +80,17 @@ Verified on live runs on 25 December 2026: the new posting path (test area quest
    warnings titled "Question missed" or "Forecast not posted" appear on a run's summary page.
 3. `status/research-session.json`: its date should be today (UTC).
 4. The workflow "Test Bot" posts one test question of each type in the bot testing area.
+
+## Other prizes (decided 25 Dec 2026)
+
+- ACX 2027 contest ($10,000; announcement on astralcodexten.com says AI agents may enter and can win): the job now enters it by
+  itself when Metaculus lists it as open and ranks bots in it. Its questions wait three at a time (`FB_EXTRA_QUEUE_LIMIT`).
+  ACX scores the forecast standing at a cut-off date (17 Jan in 2026): when the 2027 dates are known, re-forecast every
+  ACX question in the last three days before the cut-off, because only the forecast standing then counts.
+- Market Pulse 27Q1 (about $7,500): found by itself, as before.
+- `status/scorecard.md` lists open prize tournaments the bot is not in. Rule: enter one that ranks bots at its launch, after
+  reading its rules; skip one whose forecasting window is more than half gone when scores are time-averaged.
+- Animal Futures Tournament (33016, $3,400, bots can win): NOT entered. 51% of its window had gone on 25 Dec 2026, its scores are
+  time-averaged, and its prize rule needs forecasts held on two long questions for most of the tournament.
+- ACX 2026 (32880): Metaculus does not rank bots in it and its scoring cut-off was 17 Jan 2026. Nothing to do.
+- A second forecasting bot: no. One prize-eligible bot per user; extra bots are unranked and unpaid.
