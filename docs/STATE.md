@@ -40,11 +40,16 @@ Verified on live runs on 25 December 2026: the new posting path (test area quest
    of the Summer 2026 season found missed questions to be significantly linked to lower scores.
    Built on 25 December (pull request 10): the job now forecasts a question itself when 55 minutes
    or less remain and nothing has been committed, through the Claude API with a key of its own
-   (`forecaster/api_pass.py`). It is off until the repository secret `ANTHROPIC_API_KEY` exists.
-   The workflow "Check last-resort forecaster" proves the key works and prints the cost of a pass.
-   Costs in the code are estimates from Anthropic's price list of 25 December 2026; after the
-   first real pass, compare with the Claude Console and adjust `FB_RESCUE_RUNS` or
-   `FB_RESCUE_MODEL` so a month of last resorts fits the API credit.
+   (`forecaster/api_pass.py`). ON since 25 December 2026, 20:09 UTC: the repository secret
+   `ANTHROPIC_API_KEY` exists and the job log says "Last-resort forecaster: ready".
+   Verified live at 20:12 UTC with the workflow "Check last-resort forecaster": one pass with
+   claude-fable-5-2 on a test-area question ran in about 30 seconds, used 3 searches and 1 page
+   fetch, returned a structured answer, and was posted with its comment. Reported usage: 51,107
+   cache-write tokens, 40,072 cache-read tokens, 2,352 output tokens; cost by the code's price
+   table $0.64, so a two-pass last resort is about $1.30. The key is paid from the Max plan's
+   included API credit ($100 a month, no card charged, API stops when it is used up).
+   Not yet checked: the amount the Claude Console itself shows for that pass, and a last resort
+   on a real tournament question (the first one will appear in `status/scorecard.md`).
 2. **Research runs hourly; questions are open about three hours.** A question gets two real
    attempts. A second scheduled session at minute 14 would double that. It needs the account
    owner's approval to create.
