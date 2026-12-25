@@ -333,3 +333,60 @@ def test_minibench_asks_for_fewer_passes(monkeypatch):
 def test_numeric_prompt_asks_for_the_three_anchor_numbers():
     text = prompts.numeric_prompt(rate_question())
     assert "the date that value refers to" in text and "Do not pad either" in text
+
+
+# ---------------------------------------------------------------- the ACX yearly contest
+def test_the_yearly_contest_is_found_only_while_it_is_open(monkeypatch):
+    from forecaster import season
+    projects = [
+        {"id": 40001, "name": "ACX 2027 Prediction Contest", "slug": "ACX2027", "start_date": "2027-01-08T00:00:00Z", "forecasting_end_date": "2027-02-01T00:00:00Z", "bot_leaderboard_status": "include", "prize_pool": "10000.00"},
+        {"id": 39001, "name": "ACX 2026 Prediction Contest", "slug": "ACX2026", "start_date": "2026-01-10T00:00:00Z", "forecasting_end_date": "2026-02-01T00:00:00Z", "bot_leaderboard_status": "include", "prize_pool": "10000.00"},
+        {"id": 39002, "name": "ACX 2027 Human Track", "slug": "ACX2027-humans", "start_date": "2027-01-08T00:00:00Z", "forecasting_end_date": "2027-02-01T00:00:00Z", "bot_leaderboard_status": "exclude_and_show", "prize_pool": "5000.00"},
+        {"id": 33121, "name": "Fall 2026 FutureEval", "slug": "fall-aib-2026", "start_date": "2026-09-01T00:00:00Z", "forecasting_end_date": "2027-01-16T00:00:00Z", "bot_leaderboard_status": "bots_only", "prize_pool": "50000.00"},
+        {"id": 33016, "name": "Animal Futures Tournament", "slug": None, "start_date": "2026-06-12T00:00:00Z", "forecasting_end_date": "2027-07-01T00:00:00Z", "bot_leaderboard_status": "include", "prize_pool": "3400.00", "questions_count": 21},
+        {"id": 50000, "name": "Practical tactics", "slug": "tactics", "start_date": "2027-01-01T00:00:00Z", "forecasting_end_date": "2027-03-01T00:00:00Z", "bot_leaderboard_status": "exclude_and_show", "prize_pool": "5000.00"},
+    ]
+    during, before = datetime(2027, 1, 15, tzinfo=timezone.utc), datetime(2026, 12, 25, tzinfo=timezone.utc)
+    assert season.pick_yearly_contest_ids(projects, during) == [40001]
+    assert season.pick_yearly_contest_ids(projects, before) == []
+    # the notice: prize tournaments that rank bots and are not entered, and an ACX contest that does not rank them
+    listed = season.prize_tournaments_to_review(projects, during, [33121, "minibench", 40001])
+    assert [(r["id"], r["bots_ranked"]) for r in listed] == [(39002, False), (33016, True)]
+    assert listed[1]["share_of_window_gone"] == 0.57 and listed[1]["forecasting_ends"] == "2027-07-01"
+    page = record.scorecard_text({"prize_tournaments_not_entered": listed})
+    assert "| 33016 | Animal Futures Tournament | $3,400 | yes | 2027-07-01 | 57% | 21 |" in page
+    monkeypatch.setattr(season, "fetch_projects", lambda token: projects)
+    monkeypatch.setenv("FB_EXTRA_TOURNAMENT_ID", "777, some-slug")
+    class Fixed(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return during
+    monkeypatch.setattr(season, "datetime", Fixed)
+    assert season.extra_tournaments() == [777, "some-slug", 40001]
+    monkeypatch.setenv("FB_RUN_ACX", "false")
+    assert season.extra_tournaments() == [777, "some-slug"]
+
+def test_a_one_off_contest_enters_the_queue_a_few_questions_at_a_time(tmp_path, monkeypatch):
+    monkeypatch.setattr(committed, "FORECAST_DIR", tmp_path / "forecasts")
+    monkeypatch.setattr(committed, "QUEUE_DIR", tmp_path / "queue")
+    for key in ("CLAUDE_CODE_OAUTH_TOKEN", "ANTHROPIC_API_KEY", "OPENROUTER_API_KEY", "OPENAI_API_KEY", "FB_BACKEND", "FB_RESCUE_API_KEY"):
+        monkeypatch.delenv(key, raising=False)
+    from forecasting_tools import BinaryQuestion
+    def question(qid, days):
+        return BinaryQuestion(question_text=f"Q{qid}?", id_of_question=qid, id_of_post=qid, page_url=f"https://example.test/{qid}",
+                              open_time=NOW - timedelta(days=1), close_time=datetime.now(timezone.utc) + timedelta(days=days), api_json={})
+    yearly = [question(100 + i, 30 - i) for i in range(10)]          # ten open at once, all for weeks
+    season_question = question(1, 0.1)
+    class Client:
+        def get_all_open_questions_from_tournament(self, tournament_id):
+            return [season_question] if tournament_id == "season" else yearly
+    class Bot:
+        publish_reports_to_metaculus = True
+        second_look_pools = {}
+        async def forecast_questions(self, questions, return_exceptions=True):
+            return []
+    main.run_committed(Bot(), Client(), ["season", "acx"], test=False, optional_ids=["acx"])
+    queued = sorted(int(p.stem) for p in (tmp_path / "queue").glob("*.json"))
+    assert queued == [1, 107, 108, 109]            # the season question and the three soonest to close
+    waiting_ids = [k for k, e in record.load()["questions"].items() if e["status"] == "waiting"]
+    assert sorted(waiting_ids) == ["1", "107", "108", "109"]

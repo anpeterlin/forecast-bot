@@ -15,6 +15,7 @@ from urllib.request import Request, urlopen
 logger = logging.getLogger(__name__)
 TOURNAMENTS_URL = "https://www.metaculus.com/api/projects/tournaments/"
 MINIBENCH_ID = "minibench"
+BOTS_RANKED = ("include", "bots_only")  # Metaculus's own flag: bots appear in the ranking that pays
 
 
 def _parse(ts: str | None) -> datetime | None:
@@ -67,6 +68,65 @@ def pick_market_pulse_ids(projects: list[dict[str, Any]], now: datetime) -> list
     return [pid for _, pid in sorted(picked, reverse=True)]
 
 
+def _is_yearly_contest(name: str, slug: str) -> bool:
+    return "acx" in slug or "acx" in name.split() or "astral codex" in name
+
+
+def prize_tournaments_to_review(projects: list[dict[str, Any]], now: datetime, entered: list[Any]) -> list[dict[str, Any]]:
+    """Open tournaments with prize money that the bot is not in and that a person should read the rules of.
+
+    Listed: every one that ranks bots, and any ACX yearly contest that does not (its announcement
+    may still allow AI entrants). Nothing here is entered automatically, because whether a bot can
+    be paid is in each tournament's own rules.
+    """
+    mine = {str(e).lower() for e in entered}
+    rows: list[dict[str, Any]] = []
+    for p in projects:
+        name, slug = (p.get("name") or ""), (p.get("slug") or "")
+        try:
+            prize = float(p.get("prize_pool") or 0)
+        except (TypeError, ValueError):
+            prize = 0.0
+        ranked = p.get("bot_leaderboard_status") in BOTS_RANKED
+        if prize <= 0 or not (ranked or _is_yearly_contest(name.lower(), slug.lower())):
+            continue
+        if str(p.get("id")).lower() in mine or (slug and slug.lower() in mine):
+            continue
+        start = _parse(p.get("start_date"))
+        end = _parse(p.get("forecasting_end_date")) or _parse(p.get("close_date"))
+        if start is None or end is None or not (start <= now <= end):
+            continue
+        share = (now - start) / (end - start) if end > start else 1.0
+        rows.append({
+            "id": p.get("id"), "name": name, "prize_pool_usd": prize, "bots_ranked": ranked,
+            "forecasting_ends": end.date().isoformat(), "share_of_window_gone": round(share, 2),
+            "questions": p.get("questions_count"),
+        })
+    return sorted(rows, key=lambda r: -r["prize_pool_usd"])
+
+
+def pick_yearly_contest_ids(projects: list[dict[str, Any]], now: datetime) -> list[int]:
+    """The ACX yearly prediction contest, while it is accepting forecasts.
+
+    Astral Codex Ten's announcement for 2027 says AI forecasting agents may enter and can win
+    prizes ($10,000 pool). Its questions are open for weeks and are forecast once.
+    """
+    picked: list[tuple[datetime, int]] = []
+    for p in projects:
+        name = (p.get("name") or "").lower()
+        slug = (p.get("slug") or "").lower()
+        if not _is_yearly_contest(name, slug):
+            continue
+        if p.get("bot_leaderboard_status") not in BOTS_RANKED:  # the 2026 contest showed bots but did not rank them
+            continue
+        start = _parse(p.get("start_date"))
+        end = _parse(p.get("forecasting_end_date")) or _parse(p.get("close_date"))
+        if start is None or end is None or not (start <= now <= end):
+            continue
+        picked.append((start, int(p["id"])))
+    return [pid for _, pid in sorted(picked, reverse=True)]
+
+
 def fetch_projects(token: str | None, timeout: int = 30) -> list[dict[str, Any]]:
     headers = {"User-Agent": "forecast-bot/1.0", "Accept": "application/json"}
     if token:
@@ -109,6 +169,18 @@ def refresh_tournaments() -> list[int | str]:
 
 
 def extra_tournaments() -> list[int | str]:
-    """One-off tournaments to forecast on once, named in FB_EXTRA_TOURNAMENT_ID (comma-separated ids or slugs)."""
+    """Contests outside the season that pay bots and are forecast once.
+
+    Those named in FB_EXTRA_TOURNAMENT_ID (comma-separated ids or slugs), plus the ACX yearly
+    contest found by live lookup while it is open (set FB_RUN_ACX=false to leave it out).
+    """
     raw = os.getenv("FB_EXTRA_TOURNAMENT_ID", "").strip()
-    return [int(x) if x.strip().isdigit() else x.strip() for x in raw.split(",") if x.strip()]
+    ids: list[int | str] = [int(x) if x.strip().isdigit() else x.strip() for x in raw.split(",") if x.strip()]
+    if os.getenv("FB_RUN_ACX", "true").lower() != "false":
+        try:
+            for found in pick_yearly_contest_ids(fetch_projects(os.getenv("METACULUS_TOKEN")), datetime.now(timezone.utc)):
+                if found not in ids:
+                    ids.append(found)
+        except Exception as e:  # never crash the run over an optional contest
+            logger.warning(f"Yearly contest lookup failed ({e}); skipping it this run.")
+    return ids

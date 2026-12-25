@@ -113,6 +113,8 @@ Variables (same page → Variables tab), all optional:
 | `FB_SECOND_LOOK_MIN_MINUTES` | `70` | Least time a question must stay open for a second look to be asked for |
 | `FB_SECOND_LOOK_WEIGHT` | `0.5` | Share of the updated forecast given to the second look (`1` = the second look alone) |
 | `FB_EXTRA_TOURNAMENT_ID` | (none) | Other tournaments to forecast on once, ids or slugs, comma-separated |
+| `FB_RUN_ACX` | `true` | Enter the ACX yearly prediction contest by itself while it is open (AI agents can win prizes there) |
+| `FB_EXTRA_QUEUE_LIMIT` | `3` | How many unanswered questions of a one-off contest wait in the queue at once |
 | `FB_DISCRETE_LIST_MAX` | `40` | Largest number of outcomes a discrete question may have and still be answered one outcome at a time |
 | `FB_COMMITTED_MODEL` | `claude-fable-5-2` | The model of the research sessions, named in posted comments |
 | `FB_SCORE_HOURS` | `6` | How often resolved questions are looked up and scored |
