@@ -1,0 +1,95 @@
+{
+ "question_id": 47504,
+ "type": "binary",
+ "created_at": "2026-12-25T18:54:22Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "probability_yes_percent": 3,
+   "rationale": "Resolution needs at least 20 bills (법률안) passed in plenary between Dec 26 and Dec 31 KST; motions such as troop-deployment consents do not count. Only one plenary is planned in the window, on Dec 29, and reports describe it as likely the last of the year.\n\nThe planned Dec 29 agenda is 8 sunset bills plus 4 overseas-deployment extension motions. So even if the People Power Party (PPP) dropped its filibuster completely, the planned slate yields at most 8 countable bills. (One Seoul Economic Daily piece counts it as 4 sunset bills plus 4 motions, which is lower still.)\n\nThe PPP has said it will filibuster all 8 sunset bills in protest at the impeachment of Chief Justice Cho Hee-dae. Each filibustered bill takes about 24 hours to close, so Korean press estimates 1 to 2 bills can pass by Dec 31. The Dec 22-23 plenary passed only one bill before adjourning automatically, after floor-leader talks failed.\n\nYes therefore requires two things: the PPP abandoning the filibuster, and a new deal to table 12 or more extra non-sunset bills from the backlog of about 175 within three days. No source reports talks about a wider slate. The PPP's precondition is withdrawal of the impeachment, which the Democratic Party rejects. The extraordinary session runs to Jan 8, so other bills can wait.\n\nThe case for Yes is the precedent of Jan 28-29, 2026, when the PPP dropped a blanket filibuster and about 90 non-contentious bills passed, and the fact that year-end sessions in normal years often clear well over 20 bills. The PPP holds a party meeting on Dec 28 and may soften under pressure from editorials and the Prime Minister. I put filibuster withdrawal at roughly 15-20%, and a slate widened to 20 or more given withdrawal at roughly 20%, giving about 3%.\n\nWhat would change my mind: a floor-leader agreement on Dec 28-29 to process non-contentious livelihood bills in bulk.\n\nNot read: the Dec 14 Seoul Economic Daily background article (fetch blocked) and the Nate-hosted Dec 25 articles (robots-blocked); I read the Dec 25 Maeil Business piece via a mirror instead. I did not check the National Assembly bill database directly, and found no prediction market on this question.",
+   "key_evidence": [
+    "Dec 24, 2026 (Yonhap, Chunji Ilbo, Jeonguk Maeil): the Democratic Party plans a Dec 29 plenary to pass 8 remaining sunset bills and 4 troop-deployment extension motions; no plenary is scheduled for Dec 30 or 31.",
+    "Dec 23-24, 2026: the PPP widened its filibuster from one bill to all sunset bills; the plenary passed only the Corporate Restructuring Promotion Act and adjourned automatically at midnight on Dec 24 after floor-leader talks failed.",
+    "Dec 24, 2026 (Sidae, Kukinews): each filibustered bill takes about 24 hours to close, so at most 1-2 bills can be voted by year-end; all 8 would need about 8 days.",
+    "Dec 25, 2026 (Maeil Business): the PPP says the impeachment must be withdrawn first and will set its plenary response at a party meeting on Dec 28; the extraordinary session runs to Jan 8, 2027.",
+    "Dec 24-25, 2026: no report of any negotiation to add non-sunset bills to the Dec 29 agenda; the planned slate tops out at 8 countable bills even with no filibuster.",
+    "Precedent, Jan 28-29, 2026: the PPP dropped a blanket filibuster and the parties passed about 90 non-contentious bills, so a late grand deal is possible but is not currently signalled."
+   ],
+   "sources": [
+    "https://view.asiae.co.kr/en/article/2026122310175614880",
+    "https://www.newscj.com/news/articleView.html?idxno=3460389",
+    "https://www.jeonmae.co.kr/news/articleView.html?idxno=1326025",
+    "https://kr.headtopics.com/news/3328744325057511137902-91004412",
+    "https://www.sidae.com/article/2026122414150175984",
+    "https://seoul.co.kr/news/editOpinion/editorial/2026/12/25/20261225027007",
+    "https://m.sedaily.com/article/20130891",
+    "https://biz.heraldcorp.com/article/10979458",
+    "https://kiosknews.app/article/36ab60eaf57d101e",
+    "https://www.kukinews.com/article/view/kuk202612240108",
+    "https://www.sedaily.com/article/20129885",
+    "https://newneek.co/@newneek/article/49677",
+    "https://mobile.newsis.com/view/NISX20261221_0003918068"
+   ]
+  },
+  {
+   "probability_yes_percent": 3,
+   "rationale": "Resolution needs at least 20 법률안 passed in plenary between Dec 26 and 31 KST. Troop-dispatch consent motions do not count.\n\nCurrent state: the only plenary planned in the window is Dec 29, and no session is planned before it. Its agenda is the 8 remaining sunset bills plus the troop-dispatch extension motions. So even full opposition cooperation on the announced agenda gives 8 bills, well short of 20.\n\nThe PPP has announced a filibuster on all 8 sunset bills in protest at the impeachment of Chief Justice Cho Hee-dae. Cloture can only be voted 24 hours after it is filed, so Korean press estimates at most 1 or 2 bills could pass by Dec 31. On Dec 23 only one bill passed before the session lapsed.\n\nA Yes needs a broader deal that also releases a dozen or more of the 200+ bills waiting for a plenary vote. Nothing points to that. The PPP's condition for normalisation is withdrawal of the impeachment, which the DP rejects. No concrete talks are reported as of Dec 25 evening KST. Even on Dec 22, when the PPP briefly limited itself to one filibuster, the agenda held only the 9 sunset bills.\n\nBase rate: in the comparable Dec 2025 to Jan 2026 standoff, as I recall it rather than from a source read today, non-contentious bills stayed blocked for weeks and were released only by a late-January deal. Year-end output this year is already described as the lowest in a decade.\n\nArguing the other side: Korean year-end deals do sometimes appear at the last minute, the PPP decides its strategy on Dec 28-29, and observers expect it may soften. But the softening under discussion covers the sunset bills only, which caps the count at 8. A grand bargain passing 20+ in three days is a small tail.\n\nI could not read the question's background article (en.sedaily.com, blocked by a permission prompt) or the official bill database. The forecast rests on Korean press from Dec 20-25. A Dec 28-29 announcement of a deal covering non-contentious bills would change my mind.",
+   "key_evidence": [
+    "Dec 23: only the Corporate Restructuring Promotion Act amendment passed; the PPP then extended its filibuster to all 8 remaining sunset bills, the Speaker declared a recess and the session lapsed at midnight.",
+    "Dec 24: the DP said the next plenary is Dec 29, with none before it, to take up the 8 sunset bills plus troop-dispatch extension motions.",
+    "Dec 24-25 (fnnews, Sidae, News1): cloture needs 24 hours per bill, so at most 1 or 2 bills can pass by Dec 31 if the filibuster holds.",
+    "Dec 24: the PPP floor leader tied normalisation to withdrawing the Chief Justice impeachment; the DP refuses, and no concrete talks are reported.",
+    "Dec 22-23: 200 to 220 bills await a plenary vote, but only the 9 sunset bills were tabled even when the PPP briefly limited itself to one filibuster.",
+    "Dec 25, 18:25 KST (News1): both parties still trading blame, no deal; the PPP decides its strategy at a meeting on Dec 28-29."
+   ],
+   "sources": [
+    "https://www.fnnews.com/news/202612250601156624",
+    "https://www.fnnews.com/news/202612241127392139",
+    "https://m.sedaily.com/article/20130891",
+    "https://www.jeonmae.co.kr/news/articleView.html?idxno=1326025",
+    "https://www.fnnews.com/news/202612231500032641",
+    "https://www.fnnews.com/news/202612231818344584",
+    "https://www.m-i.kr/news/articleView.html?idxno=2034774",
+    "https://kr.headtopics.com/news/3328744325057511137902-91004412",
+    "https://www.news1.kr/politics/assembly/6398823",
+    "https://www.sidae.com/article/2026122414150175984",
+    "https://www.sidae.com/article/2026122214331368849",
+    "https://www.segye.com/newsView/20261224512363",
+    "https://www.metroseoul.co.kr/article/20261220500425",
+    "https://www.idaegu.co.kr/news/articleView.html?idxno=569507"
+   ]
+  },
+  {
+   "probability_yes_percent": 4,
+   "rationale": "Resolution needs at least 20 bills (법률안) passed in plenary between Dec 26 and Dec 31 KST; motions and resolutions don't count. The only plenary planned in the window is Dec 29, described as likely the last of the year.\n\nThe Dec 29 agenda as reported on Dec 24-25 is eight sunset bills plus four troop-deployment extension motions (one outlet counts four sunset bills plus four motions). So even if every item passes, that is at most 8 countable bills, well short of 20.\n\nThe People Power Party (PPP) has said it will filibuster every sunset bill in protest at the Chief Justice's impeachment. Ending each filibuster takes 24 hours, so Korean press and the Democratic Party both put the ceiling at about two bill votes by year-end if the filibuster holds. The Dec 22-23 plenary shows the pattern: one bill passed, then the session recessed and adjourned automatically.\n\nYes therefore needs a broad deal that both lifts the filibuster and adds 12 or more of the roughly 175 bills waiting at plenary. No outlet reports such a deal or any plan to add other bills. The PPP is boycotting Assembly business, is running a street campaign, and its floor leader said this is \"not the time to pass bills in bulk.\" Its condition for cooperating is a vote on a resolution to withdraw the impeachment.\n\nThe case for Yes: year-end pressure is high, the PPP caucus meets Dec 28-29, and the Democrats could cheaply concede a vote on the resolution. A similar standoff ended with 90 bills passed on Jan 29, 2026, but only after weeks. I put a deal on the sunset bills at roughly 40%, and a deal wide enough to reach 20 at about a tenth of that.\n\nA reported floor-leader agreement to pass a batch of non-contentious bills on Dec 29-31 would change my mind.\n\nNot read: the Dec 14 Seoul Economic Daily English article in the question (fetch blocked; I read its Korean version instead) and two Nate news pages (robots-disallowed). I found no prediction market on this.",
+   "key_evidence": [
+    "Dec 24-25, 2026 (Herald, Segye, Seoul Shinmun, SBS): the Democratic Party plans a Dec 29 plenary for eight remaining sunset bills plus four troop-deployment motions; no other bills are reported on the agenda.",
+    "Dec 23-24, 2026: the plenary passed only the Corporate Restructuring Promotion Act, then recessed and adjourned automatically at midnight after the PPP extended its filibuster to all sunset bills.",
+    "Dec 24-25, 2026 (Sidae, News1): with a 24-hour wait to end each filibuster, at most about two bills can be voted by year-end if the PPP persists; the Democratic spokesperson said the same.",
+    "Dec 24, 2026 (Financial News, Dailian): the PPP will decide its response at a caucus on Dec 28-29 and demands a vote on a resolution to withdraw the Chief Justice's impeachment; no deal is reported.",
+    "Dec 14, 2026 (Seoul Economic Daily, Korean edition): 189 items are referred to plenary, 175 of them bills, so a broad deal could exceed 20, but the PPP is boycotting and filibustering every bill.",
+    "Reference case: a similar standoff over non-contentious bills ended with 90 bills passed on Jan 29, 2026, after weeks of negotiation."
+   ],
+   "sources": [
+    "https://www.fnnews.com/news/202612250601156624",
+    "https://biz.heraldcorp.com/article/10979458",
+    "https://en.sedaily.com/politics/2026/12/24/ruling-party-to-retry-sunset-bill-passage-on-dec-29",
+    "https://www.jeonmae.co.kr/news/articleView.html?idxno=1326025",
+    "https://www.newscj.com/news/articleView.html?idxno=3460389",
+    "https://en.sedaily.com/politics/2026/12/23/livelihood-bills-stall-amid-chief-justice-impeachment-clash",
+    "https://en.sedaily.com/politics/2026/12/22/where-do-you-see-insurrection-assembly-erupts-housing-bills",
+    "https://www.sidae.com/article/2026122414150175984",
+    "https://www.dailian.co.kr/news/view/1731647/%EC%9D%BC%EB%AA%B0%EB%B2%95%EC%95%88-8%EA%B1%B4-%EC%97%B0%EB%82%B4-%EC%B2%98%EB%A6%AC-%EA%B8%B0%EB%A1%9C%EC%A0%95%EC%A0%90%EC%8B%9D-2026",
+    "https://www.news1.kr/politics/assembly/6398748",
+    "https://www.segye.com/newsView/20261224512363",
+    "https://m.sedaily.com/article/20130891",
+    "https://news.sbs.co.kr/english/article.do?news_id=N1008909409",
+    "https://seoul.co.kr/news/editOpinion/editorial/2026/12/25/20261225027007",
+    "https://m.sedaily.com/article/20126161",
+    "https://www.fnnews.com/news/202612220502098636",
+    "https://www.news1.kr/politics/assembly/6392480",
+    "https://www.polinews.co.kr/news/articleView.html?idxno=751238"
+   ]
+  }
+ ]
+}
