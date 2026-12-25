@@ -1,0 +1,281 @@
+{
+ "question_id": 47502,
+ "type": "numeric",
+ "created_at": "2026-12-25T12:57:28Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "percentiles": [
+    {
+     "percentile": 1,
+     "value": 30.0
+    },
+    {
+     "percentile": 5,
+     "value": 33.6
+    },
+    {
+     "percentile": 10,
+     "value": 35.2
+    },
+    {
+     "percentile": 20,
+     "value": 37.1
+    },
+    {
+     "percentile": 30,
+     "value": 38.4
+    },
+    {
+     "percentile": 40,
+     "value": 39.5
+    },
+    {
+     "percentile": 50,
+     "value": 40.4
+    },
+    {
+     "percentile": 60,
+     "value": 41.3
+    },
+    {
+     "percentile": 70,
+     "value": 42.4
+    },
+    {
+     "percentile": 80,
+     "value": 43.8
+    },
+    {
+     "percentile": 90,
+     "value": 45.9
+    },
+    {
+     "percentile": 95,
+     "value": 47.8
+    },
+    {
+     "percentile": 99,
+     "value": 52.0
+    }
+   ],
+   "rationale": "Resolution: turnout in RIK's first formal preliminary-results decision for the 27 Dec first round. By law RIK must publish preliminary results within 24 hours of polls closing (by 20:00 on 28 Dec). In October the preliminary figure (68.78% on 8,077 of 8,392 stations) was within about 0.1 point of the final 68.89%, so preliminary-versus-final noise is negligible.\n\nBase: on 25 Oct, 4,444,310 of 6,451,292 registered voters turned out; Student List 2,354,417, Vučić list 1,731,323, all others about 300k. The register is now 6,448,062. SNS (3 Dec) and SRS are boycotting; only Saičić, Dačić and Karić are on the ballot.\n\nBottom-up: 80-90% retention of Student List voters (foregone result, holiday week, muted campaign after the Barič explosion) gives about 1.9-2.1M. Add 10-25% of Vučić-list voters turning out (mostly for Dačić or Karić, or spoiling) and roughly half of the rest, and the total is about 2.4-2.7M, or 37-42%.\n\nExternal estimates agree. Latenta (fieldwork 8-16 Dec) projects 2.59M voters, 40.1%. Vukadinović of NSPM (24 Dec) expects 2.5-2.9M, i.e. 38.8-45%. Polymarket's turnout market has 35-40% at about 34% and 40-45% at about 37%, median near 41, and it drifted down over the last 24 hours. Demostat's Panović frames 50% as a 'success' benchmark, not an expectation. Serbia's low-contest presidential votes in Dec 2002 and Nov 2003 drew 45.2% and 38.8% (from memory, not re-checked).\n\nMedian 40.4, with a standard deviation of about 4 points. Latenta says its boycott adjustment was a judgment call and that SNS voters are 'very confused'. October turnout also surprised on the upside.\n\nTails: below 34% needs Student List retention under about 73% and near-total SNS abstention. Above 47% needs near-full student retention plus substantial SNS-voter participation.\n\nWhat would change my mind: a last-minute SNS signal to vote or spoil ballots (up), or severe weather or disruption (down). I found neither. I found no pollster other than Latenta publishing a turnout figure. I could not open Polymarket's own turnout page (the guessed URL polymarket.com/event/serbia-presidential-election-first-round-turnout-lower-strikes was blocked), so the prices come from an aggregator mirror.",
+   "key_evidence": [
+    "5 Nov 2026 (RIK final, via N1): October parliamentary election had 4,444,310 voters of 6,451,292 registered (68.89%); Student List 2,354,417 votes, Vučić list 1,731,323.",
+    "3 Dec 2026: SNS main board voted unanimously to boycott and Vučić told supporters to stay home on the 27th; SRS also called a boycott. Three candidates are on the ballot; the register is 6,448,062.",
+    "22 Dec 2026: Latenta poll (fieldwork 8-16 Dec, n=2,315) projects about 2.59M voters, 40.1% turnout; Saičić 76.7%, Dačić 11.9%, Karić 7.6%; only 24.2% of October Vučić-list voters would vote.",
+    "24 Dec 2026: Vukadinović (NSPM) expects 2.5 to 2.8-2.9 million voters (about 39-45%) and says Saičić is above 80% among those who will vote, while the share certain to vote is falling.",
+    "About 24-25 Dec 2026: Polymarket turnout brackets (via aggregator): under 30% 1%, 30-35% 9%, 35-40% 34%, 40-45% 37%, 45-50% 16%, 50-55% 7%, 55%+ 1%; lower brackets gained over the previous 24 hours.",
+    "26 Oct 2026: RIK's preliminary October turnout was 68.78% on 8,077 of 8,392 stations, against 68.89% final; RIK must publish preliminary presidential results within 24 hours of polls closing."
+   ],
+   "sources": [
+    "https://n1info.rs/vesti/istrazivanje-saicicu-76-odsto-glasova-na-predsednickim-izborima-ali-znatan-pad-izlaznosti/",
+    "https://www.b92.net/info/politika/295720/latenta-saicic-pobednik-izbora-u-prvom-krugu/vest",
+    "https://tportal.hr/vijesti/clanak/tko-ce-biti-novi-predsjednik-srbije-nova-anketa-predvida-premocnu-pobjedu-ovog-kandidata-20261223",
+    "https://newunionpost.eu/2026/12/22/serbia-presidential-election-2026-guide/",
+    "https://n1info.rs/vesti/rik-proglasio-konacne-rezultate-parlamentarnih-izbora/",
+    "https://n1info.rs/vesti/popesku-po-nasim-procenama-vucic-je-izgubio-oko-petine-glasaca-podrska-sns-u-ce-vremenom-da-se-kruni/",
+    "https://n1info.rs/vesti/vukadinovic-predsednicki-izbor-saicic-prognoza/",
+    "https://nova.rs/vesti/politika/vukadinovic-dok-raste-procenat-podrske-saicicu-opada-procenat-onih-koji-ce-sigurno-izaci-na-izbore",
+    "https://slavija-info.com/vukadinovic-izlaznost-na-predsednickim-izborima-izmedju-40-i-45-odsto/",
+    "https://n1info.rs/vesti/vukadinovic-predsednicki-izbori-u-senci-parlamentarnih-izlaznost-bi-mogla-da-bude-izmedju-40-i-65-odsto",
+    "https://www.nedeljnik.rs/vukadinovic-osetno-niza-izlaznost-na-predsednickim-izborima-vucic-zeli-da-gubitak-pretvori-u-prednost/",
+    "https://n1info.rs/vesti/predsednicka-kampanja-u-srbiji-2026",
+    "https://www.danas.rs/vesti/politika/zoran-panovic-demostat-o-izlaznosti-u-nedelju-moze-li-saicic-vise-od-vuciceve-liste/",
+    "https://www.b92.net/info/politika/296289/direktor-demostata-izneo-analizu-predstojecih-predsednickih-izbora/vest",
+    "https://n1info.rs/vesti/zoran-panovic-predsednicki-izbori-ce-biti-referendum-o-interegnumu/",
+    "https://www.frenzycap.com/predictions/event/polymarket/serbia-presidential-election-first-round-turnout-lower-strikes",
+    "https://polymarket.com/predictions/serbia",
+    "https://polymarket.com/event/serbia-presidential-election-first-round-radomir-saicic-vote-share-higher-strikes",
+    "https://balkans.aljazeera.net/news/balkan/2026/12/22/predsednicki-izbori-u-srbiji-2026-kada-se-odrzavaju-i-ko-su-kandidati",
+    "https://www.politika.rs/sr/clanak/814137/predsednicki-izbori-u-znaku-bojkota-sns-a",
+    "https://n1info.rs/english/news/election-commission-confirms-landslide-victory-for-student-list-in-preliminary-count/",
+    "https://vreme.com/izbori-2026/cesid-na-400-birackih-mesta-ali-ovog-puta-bez-projekcija-i-izlaznosti",
+    "https://n1info.rs/vesti/u-kakvoj-atmosferi-srbija-docekuje-predsednicke-izbore/",
+    "https://n1info.rs/vesti/baucal-vazno-je-izaci-na-predsednicke-izbore-i-potvrditi-pobedu/",
+    "https://n1info.rs/vesti/predsednicki-izbori-kandidati-predsednik/",
+    "https://en.wikipedia.org/wiki/2026_Serbian_presidential_election",
+    "https://sondagio.com/en/serbia-presidential-election-2026/",
+    "https://www.danas.rs/vesti/politika/vukadinovic-nspm-prvo-istrazivanje-predsednicki-izbori/"
+   ]
+  },
+  {
+   "percentiles": [
+    {
+     "percentile": 1,
+     "value": 27.5
+    },
+    {
+     "percentile": 5,
+     "value": 31.5
+    },
+    {
+     "percentile": 10,
+     "value": 33.4
+    },
+    {
+     "percentile": 20,
+     "value": 35.6
+    },
+    {
+     "percentile": 30,
+     "value": 37.0
+    },
+    {
+     "percentile": 40,
+     "value": 38.1
+    },
+    {
+     "percentile": 50,
+     "value": 39.0
+    },
+    {
+     "percentile": 60,
+     "value": 39.9
+    },
+    {
+     "percentile": 70,
+     "value": 40.9
+    },
+    {
+     "percentile": 80,
+     "value": 42.3
+    },
+    {
+     "percentile": 90,
+     "value": 44.5
+    },
+    {
+     "percentile": 95,
+     "value": 46.7
+    },
+    {
+     "percentile": 99,
+     "value": 51.5
+    }
+   ],
+   "rationale": "Resolution: turnout (voters who turned out / registered voters) in RIK's first formal preliminary-results decision for the 27 Dec 2026 first round. In October RIK's preliminary count (96% of stations) gave 68.78% against a final 68.89%, so preliminary-versus-final noise is about 0.1-0.2 points. The vote has not happened; no official turnout exists yet.\n\nBase: in October 4,444,310 of 6,451,292 voted. Student List voters were 36.5% of the register, Vucic's list 26.8%, everyone else about 5.6%. SNS and SRS are boycotting; only Saicic, Dacic and Karic are on the ballot.\n\nDecomposition (my estimate): Student-voter retention about 78% (range 65-90%) gives 28.5 points; SNS-voter participation about 18-23% gives 5-6; others and new voters 3.5-4. Total roughly 37-40%.\n\nOutside forecasts: the only published projection (Latenta, fieldwork 8-16 Dec) is 40.1%, about 2.59m voters, but its SNS-voter adjustment was a judgment call. Vukadinovic (24 Dec) expects 2.5-2.9m voters, i.e. 38.8-45.0%. A Student List MP hopes for 40-50%. I found no prediction market or bookmaker line on turnout.\n\nI centre slightly below Latenta (median 39.0) because:\n- stated turnout intention usually overshoots in low-salience or boycotted votes;\n- the campaign was near-silent and overshadowed by the Baric explosions;\n- diaspora registration fell about 75% from October;\n- Vucic's disciplined base may comply with the boycott more than online polls capture.\n\nUpside case: turnout is framed as the real contest, the student movement has a strong ground game, arrests of SNS figures may energise supporters, and in December 2000 the anti-regime bloc kept nearly all its voters three months on. That keeps meaningful mass at 42-47%.\n\nTails: below 30% needs Student retention near 60% plus a near-total SNS boycott; above 50% needs near-full retention plus a third of SNS voters turning out.\n\nWhat would change my mind: a late Vucic endorsement of Dacic (up), or bad weather and visible apathy on the day (down).",
+   "key_evidence": [
+    "5 Nov 2026 (RIK final, October parliamentary election): 6,451,292 registered, 4,444,310 voted (68.89%); Student List 2,354,417 votes, Vucic's United Serbia 1,731,323.",
+    "3 Dec 2026: SNS Main Board voted unanimously not to take part; Vucic told supporters to stay home on the 27th. SRS also called a boycott on 5 Dec. Only three candidates are on the ballot.",
+    "22 Dec 2026 (Latenta poll, fieldwork 8-16 Dec, n=2,315): projected turnout 40.1%, about 2.59m voters; Saicic 76.7%, Dacic 11.9%, Karic 7.6%. It assumes roughly 380-420k of Vucic-list voters still vote; 63.2% said they would surely vote, which the pollster discounted.",
+    "24 Dec 2026: Vukadinovic (NSPM) expects 2.5-2.9m voters (about 39-45%) and says the share certain to vote is falling as Saicic's support rises. In early December he had said about 55%.",
+    "5-6 Dec 2026: about 25,000 registered to vote abroad, against more than 100,000 for October, a sign of weaker mobilisation among the pro-student diaspora.",
+    "24 Dec 2026 (Vreme, N1): campaign described as the quietest ever, suspended after the 12 Dec Baric factory explosions; registered voters for this election 6,448,062 (New Union Post, 22 Dec)."
+   ],
+   "sources": [
+    "https://n1info.rs/vesti/istrazivanje-saicicu-76-odsto-glasova-na-predsednickim-izborima-ali-znatan-pad-izlaznosti/",
+    "https://nova.rs/vesti/politika/najnovije-istrazivanje-javnog-mnjenja-agencije-latenta-radomir-saicic-ubedljivo-pobedjuje-u-prvom-krugu-sa-767-odsto-glasova-ali-postoji-caka/",
+    "https://n1info.rs/vesti/popesku-po-nasim-procenama-vucic-je-izgubio-oko-petine-glasaca-podrska-sns-u-ce-vremenom-da-se-kruni/",
+    "https://nova.rs/vesti/politika/sad-kad-smo-dobili-ime-buduceg-premijera-vratimo-fokus-na-predsednicke-izbore-zasto-je-vazna-velika-izlaznost",
+    "https://nova.rs/vesti/politika/vukadinovic-dok-raste-procenat-podrske-saicicu-opada-procenat-onih-koji-ce-sigurno-izaci-na-izbore",
+    "https://www.danas.rs/vesti/politika/vukadinovic-izlaznost-rezultat-izbora-za-predsednika/",
+    "https://www.danas.rs/vesti/politika/zoran-panovic-demostat-o-izlaznosti-u-nedelju-moze-li-saicic-vise-od-vuciceve-liste/",
+    "https://www.b92.net/info/politika/296289/direktor-demostata-izneo-analizu-predstojecih-predsednickih-izbora/vest",
+    "https://n1info.rs/vesti/predsednicka-kampanja-u-srbiji-2026",
+    "https://vreme.com/en/vesti/predsednicka-kampanja-u-srbiji/",
+    "https://vreme.com/izbori-2026/cesid-na-400-birackih-mesta-ali-ovog-puta-bez-projekcija-i-izlaznosti/",
+    "https://n1info.rs/english/news/election-commission-announces-final-results-of-parliamentary-elections/",
+    "https://n1info.rs/english/news/election-commission-confirms-landslide-victory-for-student-list-in-preliminary-count/",
+    "https://n1info.rs/english/news/serbias-presidential-election-25000-voters-have-registered-to-vote-abroad/",
+    "https://www.novosti.rs/vesti/politika/1677984/manji-odziv-dijaspore-istekao-rok-registrovanje-biraca-inostranstva",
+    "https://en.wikipedia.org/wiki/2026_Serbian_presidential_election",
+    "https://newunionpost.eu/2026/12/22/serbia-presidential-election-2026-guide/",
+    "https://n1info.rs/vesti/vukadinovic-predsednicki-izbor-saicic-prognoza/",
+    "https://n1info.rs/vesti/predsednicki-izbori-kandidati-predsednik/",
+    "https://www.krstarica.com/vesti/izlaznost-na-izborima-27-decembra-rekord",
+    "https://n1info.rs/vesti/cemu-ankete-kada-toliko-grese/",
+    "https://europeanwesternbalkans.com/2026/10/30/anatomy-of-a-landslide-how-serbias-electorate-shifted/",
+    "https://nashaniva.com/en/412410",
+    "https://n1info.rs/english/news/presidential-candidate-saicic-dont-downplay-presidential-vote-stay-vigilant/"
+   ]
+  },
+  {
+   "percentiles": [
+    {
+     "percentile": 1,
+     "value": 27.0
+    },
+    {
+     "percentile": 5,
+     "value": 30.8
+    },
+    {
+     "percentile": 10,
+     "value": 32.6
+    },
+    {
+     "percentile": 20,
+     "value": 34.8
+    },
+    {
+     "percentile": 30,
+     "value": 36.3
+    },
+    {
+     "percentile": 40,
+     "value": 37.5
+    },
+    {
+     "percentile": 50,
+     "value": 38.6
+    },
+    {
+     "percentile": 60,
+     "value": 39.7
+    },
+    {
+     "percentile": 70,
+     "value": 40.9
+    },
+    {
+     "percentile": 80,
+     "value": 42.4
+    },
+    {
+     "percentile": 90,
+     "value": 44.6
+    },
+    {
+     "percentile": 95,
+     "value": 46.6
+    },
+    {
+     "percentile": 99,
+     "value": 51.0
+    }
+   ],
+   "rationale": "Resolution: turnout (voters who turned out / registered voters) in the electoral commission's first formal preliminary-results decision for the 27 Dec first round. That decision may cover only processed polling stations, which should differ from the final figure by well under a point. The vote has not happened yet, so this is a pure forecast.\n\nBaseline: in October 4,444,310 of 6,451,292 voted (68.89%), the highest this century. The Student List took 2,354,417 votes (36.5% of the register) and Vučić's list 1,731,323 (26.8%). The register for December is 6,448,062.\n\nDecisive evidence: the only quantitative projection I found is Latenta's (fieldwork 8-16 Dec): about 2.59M voters, 40.1%. It assumes 24.2% of October SNS voters still vote, and implies roughly 80% of Student List voters return (my calculation). Stated intention to vote was 63.2%, discounted by the pollster's expert judgment, so model error is large.\n\nAnalyst views cluster around or below that. Vukadinović calls 40-45% \"good\" and under 40% a point for Vučić; his 1.55-2.0M votes for Saičić at 80%+ implies roughly 30-39%. Faktor Plus (3 Dec) said turnout would hardly pass 2M (~31%). Only Panović cites 50% as a success benchmark.\n\nMy component model: Student List retention 70-90% (1.65-2.1M), SNS leakage 12-25% (0.2-0.43M), others about 0.2M. That gives roughly 33-43%, centred near 37-38%.\n\nDownside factors: a near-absent campaign (halted after the 12 Dec Barič explosion), a foregone result, Vučić repeating the stay-home call on 24 Dec, and voters registered abroad falling from about 102k to 38k. Upside factors: the student movement's grassroots mobilisation, and October turnout beating expectations. Weather is benign.\n\nI centre slightly below Latenta at 38.6, with a 5-95% range of about 31-47%. Reliable last-minute polling showing much stronger or weaker Student List mobilisation, or a late Vučić endorsement of Dačić, would move this. I found no prediction market on turnout for this election.",
+   "key_evidence": [
+    "5 Nov 2026: final October parliamentary results - 4,444,310 of 6,451,292 registered voted (68.89%); Student List 2,354,417, Vučić's list 1,731,323.",
+    "11 Dec 2026: voter register closed at 6,448,062 (CRTA); voters registered abroad 38,289, which is 63,858 fewer than October; three candidates on the ballot (Saičić, Dačić, Karić).",
+    "22-23 Dec 2026: Latenta poll (fieldwork 8-16 Dec, n=2,315) projects about 2.59M voters, 40.1% turnout; 24.2% of October SNS voters expected to vote; stated intention 63.2% before discounting; Saičić 76.7%.",
+    "21 Dec 2026: Vukadinović (NSPM) says 40-45% would be good for the students and under 40% a point for Vučić; expects Saičić at 1.55-2.0M votes with 80%+ share. Faktor Plus (3 Dec) said turnout would hardly exceed 2M.",
+    "12 Dec 2026: Barič factory explosion (16 dead) suspended all candidates' campaigns; no TV election programming; N1 calls it the quietest campaign ever (23-24 Dec).",
+    "3 Dec and 24 Dec 2026: SNS main board voted to sit out the election and Vučić repeated his call for supporters to stay home on Sunday; SRS and the NDSS coalition are also not taking part."
+   ],
+   "sources": [
+    "https://n1info.rs/vesti/istrazivanje-saicicu-76-odsto-glasova-na-predsednickim-izborima-ali-znatan-pad-izlaznosti/",
+    "https://nova.rs/vesti/politika/najnovije-istrazivanje-javnog-mnjenja-agencije-latenta-radomir-saicic-ubedljivo-pobedjuje-u-prvom-krugu-sa-767-odsto-glasova-ali-postoji-caka/",
+    "https://www.b92.net/info/politika/295720/latenta-saicic-pobednik-izbora-u-prvom-krugu/vest",
+    "https://n1info.rs/english/news/election-commission-announces-final-results-of-parliamentary-elections/",
+    "https://crta.plus/elections-voting-integrity/elections-2026/presidential-elections/",
+    "https://en.wikipedia.org/wiki/2026_Serbian_presidential_election",
+    "https://n1info.rs/vesti/knjiga-spala-na-jedno-slovo-kolika-ce-biti-izlaznost-u-nedelju-i-kakvog-cemo-predsednika-dobiti",
+    "https://srpskainfo.com/politika/ispod-40-odsto-bio-bi-poen-za-vucica-ova-cetiri-faktora-mogu-uticati-na-izlaznost-na-izborima-evo-koliko-bi-mogao-osvojiti-glasova-saicic/",
+    "https://una.rs/vesti/izbori-u-srbiji/vukadinovic-izneo-procenu-pred-predsednicke-izbore-otkrio-koliko-bi-saicic-mogao-da-osvoji-glasova-jedan-faktor-presudan",
+    "https://www.kurir.rs/vesti/politika/10180558/kako-odluka-sns-a-utice-na-izlaznost-na-predsednicke-izbore",
+    "https://www.danas.rs/vesti/politika/zoran-panovic-demostat-o-izlaznosti-u-nedelju-moze-li-saicic-vise-od-vuciceve-liste/",
+    "https://www.pressserbia.com/svi-govore-o-pobedi-saicica-izlaznost-izbori-2026/",
+    "https://vreme.com/en/vesti/predsednicka-kampanja-u-srbiji/",
+    "https://theloop.ecpr.eu/serbias-presidential-election-a-paradox-of-democratisation/",
+    "https://n1info.rs/vesti/u-kakvoj-atmosferi-srbija-docekuje-predsednicke-izbore/",
+    "https://n1info.rs/vesti/popesku-po-nasim-procenama-vucic-je-izgubio-oko-petine-glasaca-podrska-sns-u-ce-vremenom-da-se-kruni/",
+    "https://n1info.rs/vesti/vukadinovic-predsednicki-izbor-saicic-prognoza/",
+    "https://www.danas.rs/vesti/politika/vukadinovic-nspm-prvo-istrazivanje-predsednicki-izbori/",
+    "https://kurir.rs/vesti/drustvo/10198322/vremenska-prognoza-rhmz-hladnoca-i-sneg-stizu-u-srbiju",
+    "https://n1info.rs/vesti/cemu-ankete-kada-toliko-grese/"
+   ]
+  }
+ ]
+}
