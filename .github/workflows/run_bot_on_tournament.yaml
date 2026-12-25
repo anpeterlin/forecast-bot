@@ -78,7 +78,9 @@ jobs:
           FB_AGENT_CONCURRENCY: ${{ vars.FB_AGENT_CONCURRENCY || '3' }}
           FB_RUN_MINIBENCH: ${{ vars.FB_RUN_MINIBENCH || 'true' }}
           FB_RUN_MARKET_PULSE: ${{ vars.FB_RUN_MARKET_PULSE || 'true' }}
-          FB_REFRESH_HOURS: ${{ vars.FB_REFRESH_HOURS || '24' }}
+          FB_REFRESH_HOURS: ${{ vars.FB_REFRESH_HOURS || '168' }} # oldest a standing forecast may get while the close is far off
+          FB_REFRESH_CHECKPOINTS: ${{ vars.FB_REFRESH_CHECKPOINTS || '72,24,5' }} # hours before the close at which it is refreshed once more
+          FB_EXTRA_RUNS: ${{ vars.FB_EXTRA_RUNS || '2' }} # passes per question of a one-off contest such as ACX
           FB_REFRESH_LIMIT: ${{ vars.FB_REFRESH_LIMIT || '10' }} # trial size for the round ending 31 Dec 2026; raise for the next round
           FB_REFRESH_TOURNAMENT_ID: ${{ vars.FB_REFRESH_TOURNAMENT_ID }}
           FB_SECOND_LOOK: ${{ vars.FB_SECOND_LOOK || 'true' }} # one more pass when the passes of a question disagree widely
