@@ -51,8 +51,16 @@ An autonomous forecasting bot for the Metaculus FutureEval bot tournaments
    with the research-session source.
 8. **Fallback.** If the agent cannot run and an OpenRouter key is present, the official Metaculus
    template forecaster answers instead, so coverage is not lost.
+9. **Last resort.** Research sessions share one Claude plan allowance with everything else on the
+   account, and when it is used up none of them can work. So if a question has 55 minutes or less
+   left and no forecast has been committed for it, and the repository has a Claude API key
+   (`ANTHROPIC_API_KEY`), the job forecasts the question itself: two passes through the Claude API
+   with the same research method, Anthropic's web search and web fetch tools, and the same pooling.
+   The passes are kept in `forecasts/` like any others, and the posted comment says it was a last
+   resort and names the model. Estimated spend stops at a daily and a monthly limit, and the API
+   answers nothing once the account's API credit is used up, so it cannot overspend.
 
-9. **The bot's own record.** The job keeps `status/coverage.json`: every question it has seen, when
+10. **The bot's own record.** The job keeps `status/coverage.json`: every question it has seen, when
    it was queued and posted, and any question that closed with no forecast (also shown as a warning
    on the run's page). Every six hours it looks up resolved questions and writes
    `status/scorecard.md`: coverage, the score of the posted forecast, of each pass alone and of the
@@ -81,6 +89,7 @@ Secrets (repository → Settings → Secrets and variables → Actions → Secre
 | Name | Needed | Purpose |
 |---|---|---|
 | `METACULUS_TOKEN` | yes | The bot account's Metaculus API token |
+| `ANTHROPIC_API_KEY` | optional | Claude API key for last-resort forecasts only (the job receives it as `FB_RESCUE_API_KEY`, so nothing else uses it) |
 | `CLAUDE_CODE_OAUTH_TOKEN` | optional | Claude subscription token from `claude setup-token`; makes the job run its own agent passes |
 | `OPENROUTER_API_KEY` | optional | Enables the fallback forecaster |
 | `ASKNEWS_CLIENT_ID`, `ASKNEWS_SECRET` | optional | News search for the fallback forecaster |
@@ -107,6 +116,11 @@ Variables (same page → Variables tab), all optional:
 | `FB_DISCRETE_LIST_MAX` | `40` | Largest number of outcomes a discrete question may have and still be answered one outcome at a time |
 | `FB_COMMITTED_MODEL` | `claude-fable-5-2` | The model of the research sessions, named in posted comments |
 | `FB_SCORE_HOURS` | `6` | How often resolved questions are looked up and scored |
+| `FB_RESCUE` | `true` | Make last-resort forecasts when an API key is set |
+| `FB_RESCUE_MODEL` | `claude-fable-5-2` | Model for last-resort passes |
+| `FB_RESCUE_RUNS` | `2` | Passes per last-resort forecast |
+| `FB_RESCUE_AT_MINUTES` | `55` | A question with this many minutes or fewer left and no forecast is taken on |
+| `FB_RESCUE_DAILY_USD`, `FB_RESCUE_MONTHLY_USD` | `15`, `80` | Estimated spend at which last-resort forecasts stop for the day and the month |
 | `AIB_TOURNAMENT_ID` | (auto) | Force specific tournament ids, comma-separated |
 
 ## Run and test
@@ -116,7 +130,10 @@ uv sync --locked
 uv run --with pytest pytest -q          # offline tests, no keys needed
 uv run python main.py --mode test_questions --dry-run
 uv run python main.py --mode tournament
+uv run python main.py --mode rescue_check   # one last-resort pass on a test-area question; needs FB_RESCUE_API_KEY
 ```
+
+The workflow "Check last-resort forecaster" runs that last command with the repository's secrets.
 
 ## Files
 
@@ -126,6 +143,7 @@ uv run python main.py --mode tournament
   `forecaster/committed.py`: reads committed forecasts and writes the queue.
   `forecaster/second_look.py`: decides when passes disagree and writes the second-look prompt.
   `forecaster/record.py`: the coverage record and the scorecard.
+  `forecaster/api_pass.py`: one research pass through the Claude API, for last-resort forecasts.
 - `queue/`: open questions waiting for a forecast (written by the job). `forecasts/`: forecast files
   (written by research sessions); `forecasts/first/`: the first passes of questions that got a
   second look (moved there by the job). `status/`: the coverage record and scorecard (written by the

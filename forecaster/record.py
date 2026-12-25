@@ -128,6 +128,35 @@ def close_out(ledger: dict[str, Any], now: datetime) -> list[tuple[int, dict[str
     return missed
 
 
+# ------------------------------------------------------------------------------ last-resort forecasts
+def note_rescue(ledger: dict[str, Any], question_id: int, info: dict[str, Any], now: datetime) -> None:
+    """Record one last-resort attempt and what it cost, whether or not it ended in a posted forecast."""
+    log = ledger.setdefault("last_resort", [])
+    log.append({
+        "at": _iso(now),
+        "question_id": int(question_id),
+        "usd": round(float(info.get("cost_usd") or 0.0), 4),
+        "posted": bool(info.get("posted")),
+        "passes": int(info.get("passes") or 0),
+        "model": info.get("model"),
+        "error": info.get("error"),
+    })
+    del log[:-500]  # the last 500 attempts are plenty for the monthly budget and for a look back
+
+
+def rescue_spend(ledger: dict[str, Any], now: datetime) -> tuple[float, float]:
+    """Estimated USD spent on last-resort attempts so far today and so far this calendar month (UTC)."""
+    day = month = 0.0
+    for row in ledger.get("last_resort") or []:
+        when = _time(row.get("at"))
+        if when is None or (when.year, when.month) != (now.year, now.month):
+            continue
+        month += float(row.get("usd") or 0.0)
+        if when.date() == now.date():
+            day += float(row.get("usd") or 0.0)
+    return round(day, 4), round(month, 4)
+
+
 def minutes_between(start: Any, end: Any) -> float | None:
     a, b = _time(start), _time(end)
     return None if a is None or b is None else (b - a).total_seconds() / 60.0
@@ -234,6 +263,14 @@ def summarise(ledger: dict[str, Any], now: datetime) -> dict[str, Any]:
         "minutes_from_open_to_posted": {"mean": _mean(waits), "worst": round(max(waits), 1) if waits else None},
         "resolved_and_scored": len(scored),
     }
+    attempts = ledger.get("last_resort") or []
+    if attempts:
+        out["last_resort"] = {
+            "attempts": len(attempts),
+            "forecasts_posted": sum(1 for a in attempts if a.get("posted")),
+            "estimated_usd_this_month": rescue_spend(ledger, now)[1],
+            "estimated_usd_in_all": round(sum(float(a.get("usd") or 0.0) for a in attempts), 2),
+        }
     kinds: dict[str, Any] = {}
     for kind in sorted({str(e.get("type")) for e in scored}):
         rows = [e["score"] for e in scored if str(e.get("type")) == kind]
@@ -302,6 +339,12 @@ def scorecard_text(summary: dict[str, Any]) -> str:
     waits = summary.get("minutes_from_open_to_posted") or {}
     if waits.get("mean") is not None:
         lines.append(f"- Minutes from a question opening to its forecast being posted: mean {waits['mean']}, worst {waits['worst']}")
+    rescue = summary.get("last_resort")
+    if rescue:
+        lines.append(
+            f"- Last-resort forecasts (the job's own, when no research session answered in time): {rescue['forecasts_posted']} posted "
+            f"in {rescue['attempts']} attempts; estimated API cost ${rescue['estimated_usd_this_month']:.2f} this month, ${rescue['estimated_usd_in_all']:.2f} in all"
+        )
     lines += ["", "## Scores on resolved questions", ""]
     kinds = summary.get("baseline_points_by_type") or {}
     if not kinds:

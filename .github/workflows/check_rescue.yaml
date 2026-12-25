@@ -1,0 +1,32 @@
+name: Check last-resort forecaster
+
+# Runs one last-resort pass on a question in the bot testing area and posts it there. It proves the
+# Claude API key, the model, web search and posting all work, and prints what the pass cost.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10.3.0
+        with:
+          version: "0.13.1"
+      - name: Install dependencies
+        run: uv sync --locked
+      - name: Run one last-resort pass in the bot testing area
+        run: uv run python main.py --mode rescue_check
+        env:
+          METACULUS_TOKEN: ${{ secrets.METACULUS_TOKEN }}
+          FB_RESCUE_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          FB_RESCUE_MODEL: ${{ vars.FB_RESCUE_MODEL || 'claude-fable-5-2' }}

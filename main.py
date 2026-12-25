@@ -14,6 +14,10 @@ when the passes of a question disagree widely, one more pass is asked to settle 
 point they differ on, and the posted forecast is updated with that pass given half
 the weight (see forecaster/second_look.py).
 
+Last resort: if a question is close to closing and no research session has committed a forecast
+for it, and the job has a Claude API key of its own, the job researches and forecasts the
+question itself through the Claude API (see forecaster/api_pass.py) so that it is not missed.
+
 The job also keeps the bot's own record in status/ (see forecaster/record.py): every question
 it has seen, whether it was answered or missed, and how the answers scored once resolved.
 
@@ -54,7 +58,7 @@ from forecasting_tools import (  # noqa: E402
 )
 from forecasting_tools.data_models.multiple_choice_report import PredictedOption  # noqa: E402
 
-from forecaster import committed, prompts, record, second_look  # noqa: E402
+from forecaster import api_pass, committed, prompts, record, second_look  # noqa: E402
 from forecaster.agent import AgentConfig, AgentUnavailable, agent_credentials_present, run_agent  # noqa: E402
 from forecaster.aggregation import (  # noqa: E402
     aggregate_binary,
@@ -94,6 +98,17 @@ SECOND_LOOK_WEIGHT = max(0.0, min(1.0, float(os.getenv("FB_SECOND_LOOK_WEIGHT", 
 # tournament requires to describe the bot truthfully.
 COMMITTED_MODEL = os.getenv("FB_COMMITTED_MODEL", "claude-fable-5-2").strip() or "claude-fable-5-2"
 SCORE_HOURS = float(os.getenv("FB_SCORE_HOURS", "6") or 6)  # how often resolved questions are looked up and scored
+# Last-resort forecasts. A question is taken on when this many minutes or fewer remain and no
+# research session has answered it. 55 leaves both hourly sessions their chance first; below
+# RESCUE_MIN_MINUTES there is no time left to research and post.
+RESCUE = os.getenv("FB_RESCUE", "true").strip().lower() != "false"
+RESCUE_AT_MINUTES = float(os.getenv("FB_RESCUE_AT_MINUTES", "55") or 55)
+RESCUE_MIN_MINUTES = float(os.getenv("FB_RESCUE_MIN_MINUTES", "12") or 12)
+RESCUE_RUNS = max(1, int(os.getenv("FB_RESCUE_RUNS", "2") or 2))
+RESCUE_MAX_PER_RUN = max(1, int(os.getenv("FB_RESCUE_MAX_PER_RUN", "3") or 3))
+# Estimated spend at which last-resort forecasts stop for the day and for the calendar month.
+RESCUE_DAILY_USD = float(os.getenv("FB_RESCUE_DAILY_USD", "15") or 15)
+RESCUE_MONTHLY_USD = float(os.getenv("FB_RESCUE_MONTHLY_USD", "80") or 80)
 
 
 def has_fallback_llm() -> bool:
@@ -111,9 +126,15 @@ def backend() -> str:
 class AgentForecaster(FallTemplateBot2026):
     """Agent-first forecaster. The parent class is used only as the fallback path."""
 
-    def __init__(self, *args: Any, agent_config: AgentConfig | None = None, **kwargs: Any) -> None:
+    def __init__(
+        self, *args: Any, agent_config: AgentConfig | None = None, api_config: api_pass.ApiConfig | None = None, **kwargs: Any
+    ) -> None:
+        self._api_cfg = api_config  # set before the framework's own __init__, which already asks for make_llm_dict()
         super().__init__(*args, **kwargs)
         self._agent_cfg = agent_config or AgentConfig()
+        self.api_results: dict[int, list[dict[str, Any]]] = {}  # question id -> the passes this job ran itself through the Claude API
+        self.api_spent_usd = 0.0  # including passes that failed
+        self.api_unavailable: str | None = None  # why the API could not be used at all, if that happened
         self._fallback_research_cache: dict[str, str] = {}
         self._fallback_lock = asyncio.Lock()
         self.second_look_pools: dict[int, list[dict[str, Any]]] = {}  # question id -> the earlier passes its second look is pooled with
@@ -124,6 +145,13 @@ class AgentForecaster(FallTemplateBot2026):
         The framework's own version lists the template's default models, which this bot does not
         use. The comment has to describe the bot as it is.
         """
+        api_cfg = getattr(self, "_api_cfg", None)
+        if api_cfg is not None:
+            return {
+                "forecaster": api_cfg.model,
+                "method": "last-resort passes run by the posting job through the Claude API, each with its own web search and "
+                "page reading, because no research session answered this question in time; pooled by this job",
+            }
         if backend() == "committed":
             return {
                 "forecaster": COMMITTED_MODEL,
@@ -164,6 +192,17 @@ class AgentForecaster(FallTemplateBot2026):
         return result
 
     async def _pass(self, question: MetaculusQuestion, prompt: str, schema: dict[str, Any]) -> dict[str, Any]:
+        if self._api_cfg is not None:
+            try:
+                result = await asyncio.to_thread(api_pass.run_pass, prompt, schema, self._api_cfg)
+            except api_pass.ApiPassError as e:
+                self.api_spent_usd += e.spent_usd
+                if isinstance(e, api_pass.ApiUnavailable):
+                    self.api_unavailable = str(e)
+                raise
+            self.api_spent_usd += float(result.get("cost_usd") or 0.0)
+            self.api_results.setdefault(int(question.id_of_question or 0), []).append(result)
+            return result
         if backend() == "committed":
             try:
                 return committed.next_pass(int(question.id_of_question or 0))
@@ -445,7 +484,7 @@ def _parse_date(text: str) -> datetime:
     return dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
 
 
-def build_bot(publish: bool) -> AgentForecaster:
+def build_bot(publish: bool, api_config: api_pass.ApiConfig | None = None) -> AgentForecaster:
     llms: dict[str, Any] | None = None
     if os.getenv("OPENROUTER_API_KEY"):  # fallback path only
         has_asknews = bool(os.getenv("ASKNEWS_CLIENT_ID") and os.getenv("ASKNEWS_SECRET"))
@@ -465,6 +504,7 @@ def build_bot(publish: bool) -> AgentForecaster:
         skip_previously_forecasted_questions=True,
         extra_metadata_in_explanation=True,
         llms=llms,
+        api_config=api_config,
     )
 
 
@@ -641,9 +681,15 @@ def run_committed(
         if int(q.id_of_question) not in posted:  # type: ignore[arg-type]
             # shown on the run's summary page; the file stays, so the next run tries again
             print(f"::warning title=Forecast not posted::Question {q.id_of_question} ({q.page_url}): its forecast file could not be posted in this run.")
+    rescued: dict[int, dict[str, Any]] = {}
     if not test and bool(getattr(bot, "publish_reports_to_metaculus", True)):
+        try:  # a failed last resort must never cost the queue or the record
+            rescued = run_rescues(open_questions, posted, refresh, now)
+        except Exception as e:
+            print(f"::warning title=Last-resort forecast failed::{type(e).__name__}: {str(e)[:200]}")
+        posted |= set(rescued)
         try:  # the record must never cost a forecast or the queue
-            record_run(open_questions, posted, set(bot.second_look_pools), now)
+            record_run(open_questions, posted, set(bot.second_look_pools), now, rescued)
         except Exception as e:
             print(f"::warning title=Record not updated::{type(e).__name__}: {str(e)[:200]}")
 
@@ -764,6 +810,131 @@ def second_look_request(question: MetaculusQuestion, kind: str, now: datetime) -
     return second_look.note(kind, passes, summary, made.strftime("%Y-%m-%d %H:%M UTC")), passes
 
 
+def rescue_available() -> bool:
+    return RESCUE and api_pass.key_present()
+
+
+def rescue_one(question: MetaculusQuestion, kind: str, left: float, cfg: api_pass.ApiConfig, publish: bool = True) -> dict[str, Any]:
+    """Research, forecast and post one question from inside the job. Returns what happened and what it cost."""
+    import dataclasses
+
+    qid = int(question.id_of_question)  # type: ignore[arg-type]
+    limit = max(120.0, min(cfg.deadline_s, (left - 6.0) * 60.0))  # leave six minutes to pool and post
+    bot = build_bot(publish, api_config=dataclasses.replace(cfg, deadline_s=limit))
+    bot.predictions_per_research_report = RESCUE_RUNS
+    bot.skip_previously_forecasted_questions = False
+    bot.required_successful_predictions = 0.5 / RESCUE_RUNS  # one good pass is enough to post; none is a failure
+    error = None
+    try:
+        reports = asyncio.run(bot.forecast_questions([question], return_exceptions=True))
+        failed = [r for r in reports if isinstance(r, BaseException)]
+        if failed or not reports:
+            error = f"{type(failed[0]).__name__}: {str(failed[0])[:300]}" if failed else "no report"
+    except Exception as e:
+        error = f"{type(e).__name__}: {str(e)[:300]}"
+    results = bot.api_results.get(qid, [])
+    if bot.api_unavailable:
+        error = f"the Claude API could not be used: {bot.api_unavailable}"
+    info = {
+        "unavailable": bool(bot.api_unavailable),
+        "posted": error is None and bool(results),
+        "cost_usd": round(bot.api_spent_usd, 4),
+        "passes": len(results),
+        "model": cfg.model,
+        "error": error,
+        "usage": [r.get("usage") for r in results],
+    }
+    if info["posted"]:
+        # Kept like any other forecast file, so the scorecard can score each pass once the question resolves.
+        payload = {
+            "question_id": qid,
+            "type": kind,
+            "created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "written_by": "last-resort forecaster in the posting job",
+            "model": cfg.model,
+            "passes": [r["output"] for r in results],
+        }
+        committed.FORECAST_DIR.mkdir(parents=True, exist_ok=True)
+        committed.forecast_path(qid).write_text(json.dumps(payload, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return info
+
+
+def run_rescues(
+    open_questions: list[tuple[Any, MetaculusQuestion, datetime | None]],
+    posted: set[int],
+    refresh: set[Any],
+    now: datetime,
+) -> dict[int, dict[str, Any]]:
+    """Forecast, from inside the job, the questions about to close with no forecast. Returns the ones posted, by id.
+
+    Only first forecasts on tournaments that score the forecast standing at close. A question
+    with a committed forecast file is left to the normal path. Spending is estimated from the
+    token counts the API reports and stops at a daily and a monthly limit; the hard limit is
+    the API credit itself, because the API answers nothing once the credit is used up.
+    """
+    if not rescue_available():
+        return {}
+    candidates: list[tuple[float, MetaculusQuestion, str]] = []
+    for tournament_id, q, stale_since in open_questions:
+        qid = int(q.id_of_question)  # type: ignore[arg-type]
+        if stale_since is not None or qid in posted or tournament_id in refresh or committed.has_forecast(qid):
+            continue
+        described = describe(q)
+        left = minutes_left(q, now)
+        if described is None or left is None or not (RESCUE_MIN_MINUTES <= left <= RESCUE_AT_MINUTES):
+            continue
+        candidates.append((left, q, described[0]))
+    if not candidates:
+        return {}
+    cfg = api_pass.ApiConfig()
+    ledger = record.load()
+    done: dict[int, dict[str, Any]] = {}
+    for _, q, kind in sorted(candidates, key=lambda c: c[0])[:RESCUE_MAX_PER_RUN]:
+        qid = int(q.id_of_question)  # type: ignore[arg-type]
+        clock = datetime.now(timezone.utc)
+        day, month = record.rescue_spend(ledger, clock)
+        if day >= RESCUE_DAILY_USD or month >= RESCUE_MONTHLY_USD:
+            print(f"::warning title=Last-resort budget reached::Estimated spend is ${day:.2f} today and ${month:.2f} this month; question {qid} is left unanswered.")
+            break
+        left = minutes_left(q, clock) or 0.0
+        if left < RESCUE_MIN_MINUTES:
+            continue
+        print(f"Last resort: question {qid} ({q.page_url}) closes in {left:.0f} minutes with no forecast; forecasting it here with {cfg.model}.")
+        info = rescue_one(q, kind, left, cfg)
+        record.note_rescue(ledger, qid, info, datetime.now(timezone.utc))
+        record.save(ledger)  # after every attempt, so the spend is on record even if a later step fails
+        if info["posted"]:
+            done[qid] = info
+            print(f"Last resort: question {qid} posted from {info['passes']} passes, estimated cost ${info['cost_usd']:.2f}.")
+        else:
+            print(f"::warning title=Last-resort forecast failed::Question {qid}: {info['error']} (estimated cost ${info['cost_usd']:.2f}).")
+            if info["unavailable"]:
+                break  # key rejected, no credit or a spend limit: the next question would fail the same way
+    return done
+
+
+def rescue_check(client: MetaculusClient, publish: bool) -> None:
+    """One last-resort pass on a test-area question, to prove the key, the model, web search and posting all work."""
+    cfg = api_pass.ApiConfig()
+    if not cfg.api_key:
+        raise SystemExit("LAST-RESORT CHECK: NOT READY. The repository secret ANTHROPIC_API_KEY is not set (or is empty).")
+    questions = client.get_all_open_questions_from_tournament("bot-testing-area")
+    question = next((q for q in sorted(questions, key=lambda q: q.id_of_question or 0) if isinstance(q, BinaryQuestion)), None)
+    if question is None:
+        raise SystemExit("LAST-RESORT CHECK: no yes/no question is open in the bot testing area.")
+    global RESCUE_RUNS
+    RESCUE_RUNS = 1
+    print(f"Last-resort check: one pass with {cfg.model} on test question {question.id_of_question} ({question.page_url})")
+    info = rescue_one(question, "binary", 30.0, cfg, publish=publish)
+    for usage in info["usage"]:
+        print(f"Usage: {usage}")
+    if not info["posted"]:
+        raise SystemExit(f"LAST-RESORT CHECK: FAILED. {info['error']} (estimated cost ${info['cost_usd']:.2f})")
+    answer = json.loads(committed.forecast_path(int(question.id_of_question)).read_text(encoding="utf-8"))["passes"][0]
+    print(f"Forecast: {answer.get('probability_yes_percent')}% Yes; sources read: {len(answer.get('sources') or [])}")
+    print(f"LAST-RESORT CHECK: OK. Estimated cost of this pass: ${info['cost_usd']:.2f}")
+
+
 def question_facts(tournament_id: Any, question: MetaculusQuestion) -> dict[str, Any]:
     """What the record keeps about a question."""
     described = describe(question)
@@ -786,6 +957,7 @@ def record_run(
     posted: set[int],
     second_look_ids: set[int],
     now: datetime,
+    rescued: dict[int, dict[str, Any]] | None = None,
 ) -> None:
     """Bring status/coverage.json up to date with this run and flag any question that closed unanswered."""
     ledger = record.load()
@@ -797,6 +969,8 @@ def record_run(
             kind = "second_look" if qid in second_look_ids else ("refresh" if stale_since is not None else "first")
             record.note_seen(ledger, qid, facts, now)
             record.note_posted(ledger, qid, now, committed.pass_count(qid), kind)
+            if rescued and qid in rescued:  # answered by the job itself, not by a research session
+                ledger["questions"][str(qid)]["last_resort"] = {k: rescued[qid].get(k) for k in ("model", "passes", "cost_usd")}
         elif stale_since is None:  # a first forecast is still wanted
             supported = describe(q) is not None
             record.note_seen(ledger, qid, facts, now, status=record.WAITING if supported else record.UNSUPPORTED)
@@ -971,7 +1145,7 @@ def check_setup() -> None:
 if __name__ == "__main__":
     logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
     parser = argparse.ArgumentParser(description="Forecasting bot")
-    parser.add_argument("--mode", choices=["tournament", "test_questions"], default="tournament")
+    parser.add_argument("--mode", choices=["tournament", "test_questions", "rescue_check"], default="tournament")
     parser.add_argument("--dry-run", action="store_true", help="Forecast but do not post to Metaculus")
     args = parser.parse_args()
 
@@ -981,9 +1155,15 @@ if __name__ == "__main__":
     bot = build_bot(publish)
     client = MetaculusClient()
 
+    if args.mode == "rescue_check":
+        rescue_check(client, publish)
+        raise SystemExit(0)
+
     reports: list[Any] = []
     use_committed = backend() == "committed"
     print(f"Forecast source: {'forecasts committed by a research session' if use_committed else 'model calls from this job'}")
+    if use_committed:
+        print(f"Last-resort forecaster: {'ready (' + api_pass.ApiConfig().model + ')' if rescue_available() else 'off (no Claude API key in this job)'}")
     if args.mode == "tournament":
         targets = current_tournaments(client.CURRENT_AI_COMPETITION_ID)
         extras = [t for t in extra_tournaments() if t not in targets]
