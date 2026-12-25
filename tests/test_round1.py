@@ -390,3 +390,31 @@ def test_a_one_off_contest_enters_the_queue_a_few_questions_at_a_time(tmp_path, 
     assert queued == [1, 107, 108, 109]            # the season question and the three soonest to close
     waiting_ids = [k for k, e in record.load()["questions"].items() if e["status"] == "waiting"]
     assert sorted(waiting_ids) == ["1", "107", "108", "109"]
+
+
+# ---------------------------------------------------------------- refreshing nearer the close
+def test_a_standing_forecast_is_refreshed_once_in_each_window_before_the_close():
+    class Q:
+        already_forecasted = True
+        def __init__(self, close_in_hours, age_hours):
+            self.close_time = NOW + timedelta(hours=close_in_hours) if close_in_hours is not None else None
+            self.timestamp_of_my_last_forecast = NOW - timedelta(hours=age_hours)
+    cap = 168.0
+    due = lambda close_in, age: main.refresh_due(Q(close_in, age), NOW, cap) is not None
+    assert not due(30 * 24, 100)            # a month out, 100 hours old: leave it
+    assert due(30 * 24, 170)                # a month out, a week old: refresh
+    assert due(70, 10)                      # just inside 72 hours, made before that window: refresh
+    assert not due(60, 5)                   # made inside the 72-hour window: wait for the next one
+    assert due(23, 5)                       # inside 24 hours, made before it: refresh
+    assert not due(20, 2)                   # made inside the 24-hour window
+    assert due(4.5, 2)                      # inside the last 5 hours, made before them: the forecast that is scored
+    assert not due(3, 1)                    # already refreshed in the last window: no more
+    assert not due(None, 100) and due(None, 200)   # no close time known: the plain age rule
+    # a question that opened 20 hours before its close gets one refresh, in the last window
+    assert not due(10, 9.9) and due(4.9, 15)
+
+
+def test_one_off_contests_and_minibench_ask_for_fewer_passes():
+    assert main.passes_wanted(33121) == main.RUNS_PER_QUESTION
+    assert main.passes_wanted("minibench") == min(main.RUNS_PER_QUESTION, main.MINIBENCH_RUNS)
+    assert main.passes_wanted(40001, one_off=True) == min(main.RUNS_PER_QUESTION, main.EXTRA_RUNS) == 2

@@ -106,7 +106,9 @@ Variables (same page → Variables tab), all optional:
 | `FB_AGENT_CONCURRENCY` | `3` | Passes running at once |
 | `FB_RUN_MINIBENCH` | `true` | Also forecast on MiniBench |
 | `FB_RUN_MARKET_PULSE` | `true` | Also forecast on the open Market Pulse round and keep those forecasts current |
-| `FB_REFRESH_HOURS` | `24` | Age at which a Market Pulse forecast is refreshed |
+| `FB_REFRESH_HOURS` | `168` | Oldest a standing forecast may get in a refreshed tournament while its close is far off |
+| `FB_REFRESH_CHECKPOINTS` | `72,24,5` | Hours before a question's close at which its standing forecast is refreshed once more, because only the forecast standing at the close is scored |
+| `FB_EXTRA_RUNS` | `2` | Passes per question of a one-off contest such as ACX |
 | `FB_REFRESH_LIMIT` | `10` in the workflow | Most Market Pulse questions to take on at once (`0` = all) |
 | `FB_REFRESH_TOURNAMENT_ID` | (auto) | Force the refreshed tournament ids, comma-separated |
 | `FB_SECOND_LOOK` | `true` | Ask for one more pass when the passes of a question disagree widely |

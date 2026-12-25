@@ -51,6 +51,7 @@ def test_old_forecasts_are_queued_for_refresh_and_newer_files_are_posted(dirs, m
     monkeypatch.delenv("CLAUDE_CODE_OAUTH_TOKEN", raising=False)
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
     import main
+    monkeypatch.setattr(main, "REFRESH_HOURS", 24.0)   # this test is about the queue; the age rule has its own test
     from forecasting_tools import BinaryQuestion
 
     def question(qid, forecast_age_hours=None):

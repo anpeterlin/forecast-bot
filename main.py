@@ -32,7 +32,7 @@ import asyncio
 import json
 import logging
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any, Awaitable, Callable, Sequence
 
 import dotenv
@@ -86,7 +86,14 @@ RUNS_PER_QUESTION = int(os.getenv("FB_RUNS_PER_QUESTION", "3"))
 # sessions inside their time and usage, so fewer questions close unanswered.
 MINIBENCH_RUNS = max(1, int(os.getenv("FB_MINIBENCH_RUNS", "2") or 2))
 OPTION_FLOOR = float(os.getenv("FB_OPTION_FLOOR", "0.005"))
-REFRESH_HOURS = float(os.getenv("FB_REFRESH_HOURS", "24"))
+REFRESH_HOURS = float(os.getenv("FB_REFRESH_HOURS", "168"))  # the oldest a standing forecast may get, far from the close
+# Market Pulse counts only the forecast standing when a question closes (its own page: "only your
+# predictions standing at the close time of each question matter"). So a standing forecast is
+# refreshed rarely while the close is far off (every FB_REFRESH_HOURS, as cover against an early
+# resolution) and once inside each of these windows before the close, in hours. The last window is
+# what gets scored: it leaves the research sessions a few tries to land a fresh forecast.
+REFRESH_CHECKPOINTS = sorted((float(x) for x in os.getenv("FB_REFRESH_CHECKPOINTS", "72,24,5").split(",") if x.strip()), reverse=True)
+EXTRA_RUNS = max(1, int(os.getenv("FB_EXTRA_RUNS", "2") or 2))  # passes per question of a one-off contest such as ACX
 REFRESH_LIMIT = int(os.getenv("FB_REFRESH_LIMIT", "0") or 0)  # most questions to take on per refreshed tournament; 0 = all
 # A one-off contest such as the ACX yearly contest opens dozens of questions at once, all open for
 # weeks. Only this many of its unanswered questions wait in the queue at a time, so the research
@@ -529,9 +536,15 @@ def describe(question: MetaculusQuestion) -> tuple[str, str, dict[str, Any]] | N
     return None
 
 
-def passes_wanted(tournament_id: Any) -> int:
-    """How many independent passes a research session is asked for on a question of this tournament."""
-    return min(RUNS_PER_QUESTION, MINIBENCH_RUNS) if str(tournament_id).lower() == "minibench" else RUNS_PER_QUESTION
+def passes_wanted(tournament_id: Any, one_off: bool = False) -> int:
+    """How many independent passes a research session is asked for on a question of this tournament.
+
+    Fewer where the prize is small and thinly spread: MiniBench paid 14 of 653 bots ($51 to $116) in
+    the round of 30 Nov 2026, and ACX 2025 paid 146 of 2,988 entrants at most $125 each.
+    """
+    if str(tournament_id).lower() == "minibench":
+        return min(RUNS_PER_QUESTION, MINIBENCH_RUNS)
+    return min(RUNS_PER_QUESTION, EXTRA_RUNS) if one_off else RUNS_PER_QUESTION
 
 
 def answer_range(question: MetaculusQuestion) -> dict[str, Any] | None:
@@ -578,7 +591,11 @@ async def post_committed(bot: Any, targets: list[MetaculusQuestion]) -> list[Any
 
 
 def refresh_due(question: MetaculusQuestion, now: datetime, hours: float) -> datetime | None:
-    """Time of this bot's standing forecast if it is old enough to refresh, otherwise None."""
+    """Time of this bot's standing forecast if it should be refreshed now, otherwise None.
+
+    Due when the forecast is `hours` old, or when the question has come inside one of the
+    REFRESH_CHECKPOINTS windows before its close and the forecast was made before that window began.
+    """
     if not question.already_forecasted:
         return None
     try:
@@ -588,7 +605,15 @@ def refresh_due(question: MetaculusQuestion, now: datetime, hours: float) -> dat
     if last is None:
         return None
     last = last if last.tzinfo else last.replace(tzinfo=timezone.utc)
-    return last if (now - last).total_seconds() >= hours * 3600 else None
+    if (now - last).total_seconds() >= hours * 3600:
+        return last
+    close = getattr(question, "close_time", None)
+    if close is not None:
+        close = close if close.tzinfo else close.replace(tzinfo=timezone.utc)
+        left = (close - now).total_seconds() / 3600
+        if left > 0 and any(left <= window and last < close - timedelta(hours=window) for window in REFRESH_CHECKPOINTS):
+            return last
+    return None
 
 
 def forecast_ready(question_id: int, stale_since: datetime | None) -> bool:
@@ -730,7 +755,7 @@ def run_committed(
             "open_time": q.open_time.isoformat() if q.open_time else None,
             "close_time": q.close_time.isoformat() if q.close_time else None,
             "range": answer_range(q),
-            "passes_wanted": passes_wanted(tournament_id),
+            "passes_wanted": passes_wanted(tournament_id, one_off=tournament_id in one_off),
             "refresh": False,
             "second_look": False,
             "earlier_passes": None,
