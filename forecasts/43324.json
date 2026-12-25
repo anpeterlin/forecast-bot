@@ -1,0 +1,67 @@
+{
+ "question_id": 43324,
+ "type": "numeric",
+ "created_at": "2026-12-25T17:38:59+00:00",
+ "written_by": "pipeline test (review of 25 Dec 2026)",
+ "passes": [
+  {
+   "percentiles": [
+    {
+     "percentile": 1,
+     "value": 2.6
+    },
+    {
+     "percentile": 5,
+     "value": 2.9
+    },
+    {
+     "percentile": 10,
+     "value": 3.05
+    },
+    {
+     "percentile": 20,
+     "value": 3.2
+    },
+    {
+     "percentile": 30,
+     "value": 3.3
+    },
+    {
+     "percentile": 40,
+     "value": 3.38
+    },
+    {
+     "percentile": 50,
+     "value": 3.45
+    },
+    {
+     "percentile": 60,
+     "value": 3.52
+    },
+    {
+     "percentile": 70,
+     "value": 3.6
+    },
+    {
+     "percentile": 80,
+     "value": 3.72
+    },
+    {
+     "percentile": 90,
+     "value": 3.9
+    },
+    {
+     "percentile": 95,
+     "value": 4.05
+    },
+    {
+     "percentile": 99,
+     "value": 4.5
+    }
+   ],
+   "rationale": "Pipeline test in the bot testing area, written during the 25 December 2026 review to exercise the posting path for this question type. It is a rough prior, not a researched forecast.",
+   "key_evidence": [],
+   "sources": []
+  }
+ ]
+}
