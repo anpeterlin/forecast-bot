@@ -21,16 +21,18 @@ An autonomous forecasting bot for the Metaculus FutureEval bot tournaments
      starts headless Claude Code agents (three per question by default) with two tools only: web
      search and web page reading.
 3. **Structured output.** Each pass is JSON that matches a schema: a probability, option
-   probabilities, or percentile values (1st to 99th, so the pass sets its own tails), plus its
-   rationale, key evidence and sources. `tools/check_forecast.py` checks a committed forecast file
+   probabilities, percentile values (1st to 99th, so the pass sets its own tails), or, for a
+   discrete question with 40 outcomes or fewer, a probability for each outcome. Each pass also
+   gives its rationale, key evidence and sources. `tools/check_forecast.py` checks a committed forecast file
    before it is pushed, including that numeric answers are on the question's scale.
 4. **Pooling.** Yes/no forecasts are pooled as the mean of log-odds and clamped to 1%–99%.
    Multiple-choice forecasts get a 0.5% floor per option and are renormalised. Numeric and date
    forecasts are converted to 201-point distributions and averaged point by point, so the pooled
-   distribution keeps the probability each pass put on its own answer. A forecast file is pooled
-   over exactly the passes it holds.
+   distribution keeps the probability each pass put on its own answer. The average is posted as it
+   is: each pass already carries the minimum probability Metaculus requires everywhere, so it is
+   not added a second time. A forecast file is pooled over exactly the passes it holds.
 5. **Posting.** The pooled forecast is submitted with a comment containing every pass's reasoning
-   and sources.
+   and sources, and naming the model that produced the passes.
 6. **Second look.** If the passes of a question land far apart (yes/no: 1.5 or more in log-odds,
    such as 20% against 53%; multiple choice: 35% or more of the probability on different options;
    numeric and date: one pass's median outside the range another pass gave 80% to), the job posts
@@ -49,6 +51,12 @@ An autonomous forecasting bot for the Metaculus FutureEval bot tournaments
    with the research-session source.
 8. **Fallback.** If the agent cannot run and an OpenRouter key is present, the official Metaculus
    template forecaster answers instead, so coverage is not lost.
+
+9. **The bot's own record.** The job keeps `status/coverage.json`: every question it has seen, when
+   it was queued and posted, and any question that closed with no forecast (also shown as a warning
+   on the run's page). Every six hours it looks up resolved questions and writes
+   `status/scorecard.md`: coverage, the score of the posted forecast, of each pass alone and of the
+   first two passes pooled, how second looks did, calibration, and the scores Metaculus reports.
 
 No person sees or edits a forecast before it is submitted. The bot does not read or copy the
 Metaculus community prediction.
@@ -95,6 +103,9 @@ Variables (same page → Variables tab), all optional:
 | `FB_SECOND_LOOK_MIN_MINUTES` | `70` | Least time a question must stay open for a second look to be asked for |
 | `FB_SECOND_LOOK_WEIGHT` | `0.5` | Share of the updated forecast given to the second look (`1` = the second look alone) |
 | `FB_EXTRA_TOURNAMENT_ID` | (none) | Other tournaments to forecast on once, ids or slugs, comma-separated |
+| `FB_DISCRETE_LIST_MAX` | `40` | Largest number of outcomes a discrete question may have and still be answered one outcome at a time |
+| `FB_COMMITTED_MODEL` | `claude-fable-5-2` | The model of the research sessions, named in posted comments |
+| `FB_SCORE_HOURS` | `6` | How often resolved questions are looked up and scored |
 | `AIB_TOURNAMENT_ID` | (auto) | Force specific tournament ids, comma-separated |
 
 ## Run and test
@@ -113,9 +124,11 @@ uv run python main.py --mode tournament
   `forecaster/aggregation.py`: pooling maths. `forecaster/season.py`: finds the current season.
   `forecaster/committed.py`: reads committed forecasts and writes the queue.
   `forecaster/second_look.py`: decides when passes disagree and writes the second-look prompt.
+  `forecaster/record.py`: the coverage record and the scorecard.
 - `queue/`: open questions waiting for a forecast (written by the job). `forecasts/`: forecast files
   (written by research sessions); `forecasts/first/`: the first passes of questions that got a
-  second look (moved there by the job). `status/`: a once-a-day note that research sessions are running.
+  second look (moved there by the job). `status/`: the coverage record and scorecard (written by the
+  job) and a once-a-day note that research sessions are running.
 - `tools/check_forecast.py`: checks a forecast file; standard library only.
 - `template_bot.py`, `bot_helpers.py`, `integrations/`: from the official
   [Metaculus bot template](https://github.com/Metaculus/metac-bot-template), used for the fallback path.

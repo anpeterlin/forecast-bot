@@ -1,0 +1,332 @@
+"""The bot's own record: which questions it answered, which it missed, and how its answers scored.
+
+Two files in status/, both written by the posting job and by nothing else:
+
+* coverage.json   one entry per tournament question the job has seen: when it was queued, when
+                  its forecast was posted, whether it closed unanswered, and, once it resolves,
+                  how each pass and the posted forecast scored.
+* scorecard.json  totals worked out from coverage.json, and scorecard.md, the same as a table.
+
+Why it exists. A question the bot does not answer scores nothing, and nothing else in the
+repository shows that it happened. And without scores for resolved questions there is no
+evidence for any setting: how many passes to run, whether pooling helps, whether second looks
+help, whether the numeric ranges are wide enough.
+
+File reading and writing and plain arithmetic only: no network and no framework imports.
+"""
+from __future__ import annotations
+
+import json
+import math
+import os
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Iterable, Sequence
+
+STATUS_DIR = Path(os.getenv("FB_STATUS_DIR", "status"))
+COVERAGE = "coverage.json"
+SCORECARD = "scorecard.json"
+SCORECARD_TEXT = "scorecard.md"
+
+WAITING, POSTED, MISSED, UNSUPPORTED = "waiting", "posted", "missed", "unsupported"
+
+
+def _iso(when: datetime | None) -> str | None:
+    if when is None:
+        return None
+    when = when if when.tzinfo else when.replace(tzinfo=timezone.utc)
+    return when.astimezone(timezone.utc).isoformat(timespec="seconds")
+
+
+def _time(text: Any) -> datetime | None:
+    try:
+        made = datetime.fromisoformat(str(text).strip().replace("Z", "+00:00"))
+    except (ValueError, TypeError):
+        return None
+    return made if made.tzinfo else made.replace(tzinfo=timezone.utc)
+
+
+# ------------------------------------------------------------------------------ the ledger file
+def load(name: str = COVERAGE) -> dict[str, Any]:
+    path = STATUS_DIR / name
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        data = {}
+    if not isinstance(data, dict):
+        data = {}
+    if name == COVERAGE and not isinstance(data.get("questions"), dict):
+        data["questions"] = {}
+    return data
+
+
+def save(data: dict[str, Any], name: str = COVERAGE) -> bool:
+    """Write the file if its content changed. Returns True if it was written."""
+    STATUS_DIR.mkdir(parents=True, exist_ok=True)
+    path = STATUS_DIR / name
+    text = json.dumps(data, indent=1, sort_keys=True, ensure_ascii=False, default=str) + "\n"
+    text = text.encode("utf-8", "replace").decode("utf-8")
+    if path.exists() and path.read_text(encoding="utf-8") == text:
+        return False
+    path.write_text(text, encoding="utf-8")
+    return True
+
+
+def save_text(text: str, name: str = SCORECARD_TEXT) -> bool:
+    STATUS_DIR.mkdir(parents=True, exist_ok=True)
+    path = STATUS_DIR / name
+    if path.exists() and path.read_text(encoding="utf-8") == text:
+        return False
+    path.write_text(text, encoding="utf-8")
+    return True
+
+
+# ------------------------------------------------------------------------------ coverage
+def note_seen(ledger: dict[str, Any], question_id: int, facts: dict[str, Any], now: datetime, status: str = WAITING) -> None:
+    """Record an open question that has no forecast yet. An entry is written once and its facts kept."""
+    entry = ledger["questions"].get(str(question_id))
+    if entry is None:
+        entry = {"first_seen": _iso(now), "status": status}
+        ledger["questions"][str(question_id)] = entry
+    for key, value in facts.items():
+        if value is not None and entry.get(key) in (None, ""):
+            entry[key] = value
+    if entry.get("status") == MISSED and status == WAITING:
+        closes = _time(entry.get("close_time"))
+        if closes is not None and closes > now:  # listed as open again: its window was extended
+            entry["status"] = WAITING
+
+
+def note_posted(ledger: dict[str, Any], question_id: int, now: datetime, passes: int, kind: str = "first") -> None:
+    """Record that a forecast for this question was posted in this run.
+
+    `kind` is "first" for the first forecast, "second_look" or "refresh" for a later one.
+    """
+    entry = ledger["questions"].setdefault(str(question_id), {"first_seen": _iso(now)})
+    if kind == "first" or not entry.get("posted_at"):
+        if not entry.get("posted_at"):
+            entry["posted_at"] = _iso(now)
+            entry["passes"] = int(passes)
+    if kind == "second_look":
+        entry["second_look_at"] = _iso(now)
+    elif kind == "refresh":
+        entry["refreshes"] = int(entry.get("refreshes") or 0) + 1
+        entry["last_refresh_at"] = _iso(now)
+    entry["status"] = POSTED
+
+
+def close_out(ledger: dict[str, Any], now: datetime) -> list[tuple[int, dict[str, Any]]]:
+    """Mark questions that closed while still waiting as missed. Returns the ones newly marked."""
+    missed: list[tuple[int, dict[str, Any]]] = []
+    for qid, entry in ledger["questions"].items():
+        if entry.get("status") != WAITING:
+            continue
+        closes = _time(entry.get("close_time"))
+        if closes is not None and closes <= now:
+            entry["status"] = MISSED
+            missed.append((int(qid), entry))
+    return missed
+
+
+def minutes_between(start: Any, end: Any) -> float | None:
+    a, b = _time(start), _time(end)
+    return None if a is None or b is None else (b - a).total_seconds() / 60.0
+
+
+# ------------------------------------------------------------------------------ scoring maths
+def binary_points(p_yes: float, happened: bool) -> float:
+    """Metaculus's baseline score for a yes/no forecast: 0 for 50%, +100 for certainty and right."""
+    p = min(0.999999, max(0.000001, float(p_yes)))
+    return 100.0 * (math.log2(p if happened else 1.0 - p) + 1.0)
+
+
+def option_points(p_option: float, count: int) -> float:
+    """Baseline score for the probability given to the option that happened, among `count` options."""
+    p = min(1.0, max(0.000001, float(p_option)))
+    return 100.0 * (math.log(p) / math.log(count) + 1.0) if count > 1 else 0.0
+
+
+def bucket_points(p_bucket: float, buckets: int) -> float:
+    """Baseline-style score for the probability given to the bucket that happened.
+
+    Zero for a flat forecast over the range; Metaculus halves continuous log scores, so this does too.
+    """
+    p = max(1e-9, float(p_bucket))
+    return 100.0 * math.log(p * buckets) / 2.0
+
+
+def location(value: float, lower: float, upper: float, zero_point: float | None = None) -> float:
+    """Where a value sits on the question's scale: 0 at the lower bound, 1 at the upper."""
+    if zero_point is not None:
+        ratio = (upper - zero_point) / (lower - zero_point)
+        inside = (value - lower) * (ratio - 1.0) + (upper - lower)
+        if inside <= 0:
+            return -1.0
+        return (math.log(inside) - math.log(upper - lower)) / math.log(ratio)
+    return (value - lower) / (upper - lower)
+
+
+def resolved_bucket(resolution: Any, lower: float, upper: float, buckets: int, zero_point: float | None = None) -> int | None:
+    """Index of the bucket a numeric resolution falls in: -1 below the range, `buckets` above it, None if unreadable."""
+    text = str(resolution).strip().lower()
+    if text in ("below_lower_bound", "below lower bound"):
+        return -1
+    if text in ("above_upper_bound", "above upper bound"):
+        return buckets
+    try:
+        value = float(text)
+    except ValueError:
+        return None
+    if not math.isfinite(value):
+        return None
+    where = location(value, lower, upper, zero_point)
+    if where < 0:
+        return -1
+    if where > 1:
+        return buckets
+    return min(buckets - 1, int(where * buckets))
+
+
+def bucket_probability(heights: Sequence[float], bucket: int) -> float:
+    """Probability a cumulative curve gives to one bucket; -1 and len-1 are the two outside shares."""
+    n = len(heights) - 1
+    if bucket < 0:
+        return float(heights[0])
+    if bucket >= n:
+        return 1.0 - float(heights[-1])
+    return float(heights[bucket + 1]) - float(heights[bucket])
+
+
+def cumulative_at(heights: Sequence[float], bucket: int) -> float:
+    """Cumulative probability at the middle of a bucket: where the result fell within the forecast (0 to 1)."""
+    n = len(heights) - 1
+    if bucket < 0:
+        return float(heights[0]) / 2.0
+    if bucket >= n:
+        return (1.0 + float(heights[-1])) / 2.0
+    return (float(heights[bucket]) + float(heights[bucket + 1])) / 2.0
+
+
+# ------------------------------------------------------------------------------ the scorecard
+def _mean(values: Iterable[float]) -> float | None:
+    values = [float(v) for v in values if isinstance(v, (int, float)) and math.isfinite(v)]
+    return round(sum(values) / len(values), 2) if values else None
+
+
+def summarise(ledger: dict[str, Any], now: datetime) -> dict[str, Any]:
+    """Totals over the ledger. Everything here is recomputed from the entries each time."""
+    entries = list(ledger["questions"].values())
+    by_status: dict[str, int] = {}
+    for e in entries:
+        by_status[str(e.get("status"))] = by_status.get(str(e.get("status")), 0) + 1
+    closed = [e for e in entries if e.get("status") in (POSTED, MISSED) and (_time(e.get("close_time")) or now) <= now]
+    answered = [e for e in closed if e.get("status") == POSTED]
+    waits = [m for m in (minutes_between(e.get("open_time"), e.get("posted_at")) for e in entries if e.get("posted_at")) if m is not None and m >= 0]
+    scored = [e for e in entries if isinstance(e.get("score"), dict)]
+    out: dict[str, Any] = {
+        "updated": _iso(now),
+        "questions_seen": len(entries),
+        "by_status": dict(sorted(by_status.items())),
+        "closed_questions": len(closed),
+        "closed_answered": len(answered),
+        "coverage_percent": round(100.0 * len(answered) / len(closed), 1) if closed else None,
+        "missed_ids": sorted(int(q) for q, e in ledger["questions"].items() if e.get("status") == MISSED),
+        "minutes_from_open_to_posted": {"mean": _mean(waits), "worst": round(max(waits), 1) if waits else None},
+        "resolved_and_scored": len(scored),
+    }
+    kinds: dict[str, Any] = {}
+    for kind in sorted({str(e.get("type")) for e in scored}):
+        rows = [e["score"] for e in scored if str(e.get("type")) == kind]
+        block: dict[str, Any] = {
+            "count": len(rows),
+            "posted": _mean(r.get("posted") for r in rows),
+            "single_pass": _mean(v for r in rows for v in (r.get("passes") or [])),
+            "first_two_pooled": _mean(r.get("first_two") for r in rows),
+            "all_first_passes_pooled": _mean(r.get("first_pool") for r in rows),
+        }
+        looked = [r for r in rows if isinstance(r.get("second_look"), (int, float)) and isinstance(r.get("first_pool"), (int, float))]
+        if looked:
+            block["second_look"] = {
+                "count": len(looked),
+                "posted": _mean(r.get("posted") for r in looked),
+                "without_it": _mean(r.get("first_pool") for r in looked),
+            }
+        if kind == "binary":
+            block["calibration"] = _calibration([(r.get("p_yes"), r.get("happened")) for r in rows])
+        if kind in ("numeric", "discrete", "date"):
+            spots = [r.get("cumulative") for r in rows if isinstance(r.get("cumulative"), (int, float))]
+            if spots:
+                block["result_inside_10_to_90"] = f"{sum(0.1 <= s <= 0.9 for s in spots)} of {len(spots)} (well calibrated: about 80%)"
+                block["result_inside_1_to_99"] = f"{sum(0.01 <= s <= 0.99 for s in spots)} of {len(spots)} (well calibrated: about 98%)"
+        kinds[kind] = block
+    out["baseline_points_by_type"] = kinds
+    site: dict[str, list[float]] = {}
+    for e in scored:
+        for key, value in (e["score"].get("metaculus") or {}).items():
+            if isinstance(value, (int, float)) and math.isfinite(value):
+                site.setdefault(key, []).append(float(value))
+    out["metaculus_scores"] = {key: {"count": len(v), "mean": _mean(v), "sum": round(sum(v), 1)} for key, v in sorted(site.items())}
+    return out
+
+
+def _calibration(pairs: Sequence[tuple[Any, Any]]) -> list[dict[str, Any]]:
+    """How often yes/no questions resolved Yes, by the probability the bot posted."""
+    bands = [(0.0, 0.1), (0.1, 0.3), (0.3, 0.7), (0.7, 0.9), (0.9, 1.0001)]
+    table = []
+    for low, high in bands:
+        inside = [(p, h) for p, h in pairs if isinstance(p, (int, float)) and isinstance(h, bool) and low <= p < high]
+        if inside:
+            table.append({
+                "posted_between": f"{low:.0%} and {min(high, 1.0):.0%}",
+                "count": len(inside),
+                "mean_posted": round(sum(p for p, _ in inside) / len(inside), 3),
+                "share_yes": round(sum(1 for _, h in inside if h) / len(inside), 3),
+            })
+    return table
+
+
+def scorecard_text(summary: dict[str, Any]) -> str:
+    """The scorecard as a short page for a person or a later work session to read."""
+    lines = [
+        "# Scorecard",
+        "",
+        f"Written by the posting job. Last updated {summary.get('updated')}.",
+        "",
+        "## Coverage",
+        "",
+        f"- Questions seen: {summary.get('questions_seen')} ({', '.join(f'{k} {v}' for k, v in (summary.get('by_status') or {}).items())})",
+        f"- Closed questions answered: {summary.get('closed_answered')} of {summary.get('closed_questions')}"
+        + (f" ({summary['coverage_percent']}%)" if summary.get("coverage_percent") is not None else ""),
+        f"- Missed question ids: {summary.get('missed_ids') or 'none'}",
+    ]
+    waits = summary.get("minutes_from_open_to_posted") or {}
+    if waits.get("mean") is not None:
+        lines.append(f"- Minutes from a question opening to its forecast being posted: mean {waits['mean']}, worst {waits['worst']}")
+    lines += ["", "## Scores on resolved questions", ""]
+    kinds = summary.get("baseline_points_by_type") or {}
+    if not kinds:
+        lines.append("No question the bot answered has resolved yet.")
+    else:
+        lines += [
+            "Baseline points: 0 is what an uninformed forecast earns, higher is better. They show whether pooling and",
+            "second looks help; the tournament itself ranks on peer scores, shown further down when Metaculus supplies them.",
+            "",
+            "| Type | Resolved | Posted | One pass alone | First two pooled | First passes pooled |",
+            "|---|---|---|---|---|---|",
+        ]
+        for kind, b in kinds.items():
+            lines.append(f"| {kind} | {b['count']} | {b['posted']} | {b['single_pass']} | {b['first_two_pooled']} | {b['all_first_passes_pooled']} |")
+        for kind, b in kinds.items():
+            if b.get("second_look"):
+                s = b["second_look"]
+                lines.append(f"\nSecond looks, {kind}: {s['count']} questions, posted {s['posted']} against {s['without_it']} without the second look.")
+            for row in b.get("calibration") or []:
+                lines.append(f"\nPosted between {row['posted_between']}: {row['count']} questions, mean posted {row['mean_posted']:.0%}, resolved Yes {row['share_yes']:.0%}.")
+            for key in ("result_inside_10_to_90", "result_inside_1_to_99"):
+                if b.get(key):
+                    lines.append(f"\n{kind}, {key.replace('_', ' ')}: {b[key]}")
+    site = summary.get("metaculus_scores") or {}
+    if site:
+        lines += ["", "## Scores from Metaculus", "", "| Score | Questions | Mean | Sum |", "|---|---|---|---|"]
+        lines += [f"| {key} | {v['count']} | {v['mean']} | {v['sum']} |" for key, v in site.items()]
+    return "\n".join(lines) + "\n"

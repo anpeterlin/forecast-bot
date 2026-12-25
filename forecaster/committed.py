@@ -28,6 +28,7 @@ _REQUIRED = {
     "binary": "probability_yes_percent",
     "multiple_choice": "options",
     "numeric": "percentiles",
+    "discrete": "outcomes",
     "date": "percentiles",
 }
 _counters: dict[int, int] = {}

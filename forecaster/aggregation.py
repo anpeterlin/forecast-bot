@@ -170,3 +170,96 @@ def within_reach(
     if all(lo <= v <= hi for _, v in pairs):
         return list(pairs)
     return clean_percentiles([(p, min(hi, max(lo, v))) for p, v in pairs])
+
+
+# ---------------------------------------------------------------------------- discrete questions
+def discrete_grid(lower: float, upper: float, count: int) -> list[float]:
+    """The outcome values of a discrete question, lowest first.
+
+    Metaculus stores a discrete question as `count` equal buckets that tile lower..upper, one
+    bucket per outcome, so each outcome sits at the middle of its bucket. A count question
+    from 0 to 6 arrives as lower=-0.5, upper=6.5, count=7. The step need not be 1: an
+    inflation rate reported to two decimals arrives with a step of 0.01.
+    """
+    if count < 1 or not upper > lower:
+        raise ValueError("a discrete question needs a positive range and at least one outcome")
+    step = (upper - lower) / count
+    places = max(0, 2 - math.floor(math.log10(step)))  # two digits finer than the step itself
+    return [round(lower + (i + 0.5) * step, places) for i in range(count)]
+
+
+def discrete_heights(
+    rows: Iterable[tuple[float, float]],
+    grid: Sequence[float],
+    below: float = 0.0,
+    above: float = 0.0,
+    open_lower: bool = False,
+    open_upper: bool = False,
+) -> list[float]:
+    """Cumulative probability at each bucket edge, from a probability per outcome.
+
+    `rows` are (outcome value, weight) pairs in any unit that is consistent (percent or
+    fractions). A value is matched to the nearest outcome on `grid`; one that falls between
+    two outcomes is dropped, because guessing which was meant would move probability the pass
+    never placed there. `below` and `above` are the shares outside the range and count only
+    where that bound is open. The result has len(grid) + 1 points and still needs the
+    tournament's minimum per outcome (see `postable`).
+    """
+    count = len(grid)
+    if count < 1:
+        raise ValueError("no outcomes")
+    step = (grid[-1] - grid[0]) / (count - 1) if count > 1 else 1.0
+    mass = [0.0] * count
+    for value, weight in rows:
+        try:
+            value, weight = float(value), float(weight)
+        except (TypeError, ValueError):
+            continue
+        if not (math.isfinite(value) and math.isfinite(weight)) or weight <= 0:
+            continue
+        index = round((value - grid[0]) / step) if count > 1 else 0
+        if not 0 <= index < count or abs(value - grid[index]) > 0.26 * abs(step):
+            continue
+        mass[index] += weight
+    below = max(0.0, float(below or 0.0)) if open_lower else 0.0
+    above = max(0.0, float(above or 0.0)) if open_upper else 0.0
+    inside = sum(mass)
+    if not inside > 0:
+        raise ValueError("no probability was placed on any outcome of this question")
+    total = inside + below + above
+    heights = [below / total]
+    for m in mass:
+        heights.append(heights[-1] + m / total)
+    heights[-1] = 1.0 - above / total  # exact, whatever the rounding on the way up
+    return heights
+
+
+def postable(heights: Sequence[float], open_lower: bool, open_upper: bool) -> str | None:
+    """Why Metaculus would reject these cumulative probabilities, or None if it would accept them.
+
+    The rules, from the Metaculus API notes on CDFs: with n buckets, every step is at least
+    0.01/n and at most 0.2*200/n; a closed bound holds exactly 0 or 1; an open bound leaves at
+    least 0.001 beyond it. An average of curves that each meet the rules meets them too, which
+    is what lets pooled forecasts be posted as they are.
+    """
+    n = len(heights) - 1
+    if n < 1:
+        return "fewer than two points"
+    if any(not math.isfinite(h) for h in heights):
+        return "a point is not a number"
+    slack = 1e-9
+    smallest, largest = 0.01 / n, 0.2 * 200.0 / n
+    for i, (a, b) in enumerate(zip(heights, heights[1:])):
+        if b - a < smallest - slack:
+            return f"step {i} is {b - a:.3g}, below the minimum {smallest:.3g}"
+        if b - a > largest + slack:
+            return f"step {i} is {b - a:.3g}, above the maximum {largest:.3g}"
+    if open_lower and heights[0] < 0.001 - slack:
+        return "less than 0.001 below an open lower bound"
+    if not open_lower and abs(heights[0]) > slack:
+        return "probability below a closed lower bound"
+    if open_upper and heights[-1] > 0.999 + slack:
+        return "less than 0.001 above an open upper bound"
+    if not open_upper and abs(heights[-1] - 1.0) > slack:
+        return "probability above a closed upper bound"
+    return None

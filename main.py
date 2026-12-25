@@ -14,6 +14,9 @@ when the passes of a question disagree widely, one more pass is asked to settle 
 point they differ on, and the posted forecast is updated with that pass given half
 the weight (see forecaster/second_look.py).
 
+The job also keeps the bot's own record in status/ (see forecaster/record.py): every question
+it has seen, whether it was answered or missed, and how the answers scored once resolved.
+
 If the agent path is unavailable (no Claude credential, plan limit reached) and an
 OpenRouter key is set, the bot falls back to the official Metaculus template
 forecaster so questions are still covered.
@@ -22,10 +25,11 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import json
 import logging
 import os
 from datetime import datetime, timezone
-from typing import Any, Awaitable, Callable
+from typing import Any, Awaitable, Callable, Sequence
 
 import dotenv
 
@@ -34,6 +38,7 @@ from bot_helpers import print_run_summary_banner, print_startup_banner, silence_
 silence_noisy_dependencies()
 
 from forecasting_tools import (  # noqa: E402
+    ApiFilter,
     BinaryQuestion,
     DateQuestion,
     GeneralLlm,
@@ -49,14 +54,16 @@ from forecasting_tools import (  # noqa: E402
 )
 from forecasting_tools.data_models.multiple_choice_report import PredictedOption  # noqa: E402
 
-from forecaster import committed, prompts, second_look  # noqa: E402
+from forecaster import committed, prompts, record, second_look  # noqa: E402
 from forecaster.agent import AgentConfig, AgentUnavailable, agent_credentials_present, run_agent  # noqa: E402
 from forecaster.aggregation import (  # noqa: E402
     aggregate_binary,
     clamp,
     clean_percentiles,
+    discrete_heights,
     mean_cdf,
     normalize_options,
+    postable,
     within_reach,
 )
 from forecaster.season import current_tournaments, extra_tournaments, refresh_tournaments  # noqa: E402
@@ -79,6 +86,10 @@ SECOND_LOOK_MIN_MINUTES = float(os.getenv("FB_SECOND_LOOK_MIN_MINUTES", "70") or
 # Share of the posted forecast that a second look gets; the passes it reconciles keep the rest.
 # Half is the cautious setting while there are no resolved questions to judge second looks by.
 SECOND_LOOK_WEIGHT = max(0.0, min(1.0, float(os.getenv("FB_SECOND_LOOK_WEIGHT", "0.5") or 0.5)))
+# The model that writes the committed forecasts. It is named in every posted comment, which the
+# tournament requires to describe the bot truthfully.
+COMMITTED_MODEL = os.getenv("FB_COMMITTED_MODEL", "claude-fable-5-2").strip() or "claude-fable-5-2"
+SCORE_HOURS = float(os.getenv("FB_SCORE_HOURS", "6") or 6)  # how often resolved questions are looked up and scored
 
 
 def has_fallback_llm() -> bool:
@@ -102,6 +113,25 @@ class AgentForecaster(FallTemplateBot2026):
         self._fallback_research_cache: dict[str, str] = {}
         self._fallback_lock = asyncio.Lock()
         self.second_look_pools: dict[int, list[dict[str, Any]]] = {}  # question id -> the earlier passes its second look is pooled with
+
+    def make_llm_dict(self) -> dict[str, Any]:
+        """What goes on the "LLMs" line of every posted comment.
+
+        The framework's own version lists the template's default models, which this bot does not
+        use. The comment has to describe the bot as it is.
+        """
+        if backend() == "committed":
+            return {
+                "forecaster": COMMITTED_MODEL,
+                "method": "independent passes, each with its own web research, written by scheduled Claude sessions and pooled by this job",
+            }
+        if agent_credentials_present():
+            cfg = getattr(self, "_agent_cfg", None) or AgentConfig()  # the framework asks before __init__ has finished
+            return {
+                "forecaster": f"Claude Code CLI, model {cfg.model} (then {cfg.fallback_model} if unavailable)",
+                "method": "independent passes, each with its own web research, pooled by this job",
+            }
+        return super().make_llm_dict()
 
     # ------------------------------------------------------------------ research
     async def run_research(self, question: MetaculusQuestion) -> str:
@@ -196,10 +226,21 @@ class AgentForecaster(FallTemplateBot2026):
     async def _run_forecast_on_numeric(
         self, question: NumericQuestion, research: str
     ) -> ReasonedPrediction[NumericDistribution]:
+        listed = prompts.listed_outcomes(question)
+        prompt, schema = (
+            (prompts.discrete_prompt(question), prompts.DISCRETE_SCHEMA) if listed else (prompts.numeric_prompt(question), prompts.NUMERIC_SCHEMA)
+        )
         try:
-            res = await self._pass(question, prompts.numeric_prompt(question), prompts.NUMERIC_SCHEMA)
+            res = await self._pass(question, prompt, schema)
         except AgentUnavailable as e:
             return await self._fallback(question, e, super()._run_forecast_on_numeric)
+        if gives_outcomes(res["output"]):
+            shares = outcome_shares(res["output"], question)
+            keep = set(sorted((row for row in shares if row[1] >= 0.005), key=lambda row: -row[1])[:10])  # the outcomes that carry the forecast
+            headline = "This pass: " + ", ".join(f"{label} {share:.0%}" for label, share in shares if (label, share) in keep)
+            return ReasonedPrediction(
+                prediction_value=distribution_from_outcomes(res["output"], question), reasoning=self._reasoning(question, headline, res["output"])
+            )
         pairs = read_percentiles(res["output"], question)
         headline = "This pass: " + ", ".join(f"p{round(p * 100)}={v:g}" for p, v in pairs)
         return ReasonedPrediction(prediction_value=distribution(pairs, question), reasoning=self._reasoning(question, headline, res["output"]))
@@ -276,12 +317,73 @@ def distribution(pairs: list[tuple[float, float]], question: NumericQuestion | D
     return NumericDistribution.from_question([Percentile(percentile=p, value=v) for p, v in pairs], question)
 
 
+def gives_outcomes(output: dict[str, Any]) -> bool:
+    """True if a pass answered with a probability per outcome rather than with percentiles."""
+    return bool(output.get("outcomes")) and not output.get("percentiles")
+
+
+def _raw_outcome_heights(output: dict[str, Any], question: NumericQuestion) -> list[float]:
+    grid = prompts.outcome_values(question)
+    if not grid:
+        raise ValueError("a probability per outcome was given for a question that has no list of outcomes")
+    rows = [(r.get("value"), r.get("probability_percent")) for r in (output.get("outcomes") or []) if isinstance(r, dict)]
+    return discrete_heights(
+        rows,
+        grid,
+        below=output.get("below_range_percent") or 0.0,
+        above=output.get("above_range_percent") or 0.0,
+        open_lower=bool(question.open_lower_bound),
+        open_upper=bool(question.open_upper_bound),
+    )
+
+
+def outcome_shares(output: dict[str, Any], question: NumericQuestion) -> list[tuple[str, float]]:
+    """(label, share) for each outcome and for the open ends, in order, as the pass gave them."""
+    heights = _raw_outcome_heights(output, question)
+    grid = prompts.outcome_values(question) or []
+    rows = [(f"{v:g}", b - a) for v, a, b in zip(grid, heights, heights[1:])]
+    if question.open_lower_bound:
+        rows.insert(0, (f"below {grid[0]:g}", heights[0]))
+    if question.open_upper_bound:
+        rows.append((f"above {grid[-1]:g}", 1.0 - heights[-1]))
+    return rows
+
+
+def with_minimums(heights: Sequence[float], question: NumericQuestion | DateQuestion) -> list[float]:
+    """Apply the tournament's minimum probability per outcome and beyond open bounds, using the framework's own routine."""
+    shell = NumericDistribution.model_construct(
+        open_lower_bound=bool(question.open_lower_bound), open_upper_bound=bool(question.open_upper_bound)
+    )
+    return [float(h) for h in shell._standardize_cdf([float(h) for h in heights])]
+
+
+def from_heights(heights: Sequence[float], points: Sequence[float], question: NumericQuestion | DateQuestion) -> NumericDistribution:
+    """A distribution posted exactly as these cumulative probabilities, which must already meet Metaculus's rules."""
+    problem = postable(heights, bool(question.open_lower_bound), bool(question.open_upper_bound))
+    if problem:
+        raise ValueError(f"these cumulative probabilities cannot be posted as they are: {problem}")
+    return NumericDistribution.from_question(
+        [Percentile(percentile=min(1.0, max(0.0, float(h))), value=float(v)) for v, h in zip(points, heights)], question, standardize_cdf=False
+    )
+
+
+def distribution_from_outcomes(output: dict[str, Any], question: NumericQuestion) -> NumericDistribution:
+    """A pass's probability per outcome as the distribution to post."""
+    heights = with_minimums(_raw_outcome_heights(output, question), question)
+    count = len(heights) - 1
+    lower, upper = float(question.lower_bound), float(question.upper_bound)
+    edges = [lower + (upper - lower) * i / count for i in range(count + 1)]
+    return from_heights(heights, edges, question)
+
+
 def to_prediction(output: dict[str, Any], question: MetaculusQuestion) -> PredictionTypes:
     """One pass's answer as the value the framework posts for this type of question."""
     if isinstance(question, BinaryQuestion):
         return read_binary(output)
     if isinstance(question, MultipleChoiceQuestion):
         return option_list(read_options(output, question), question)
+    if isinstance(question, NumericQuestion) and gives_outcomes(output):
+        return distribution_from_outcomes(output, question)
     if isinstance(question, (NumericQuestion, DateQuestion)):
         return distribution(read_percentiles(output, question), question)
     raise ValueError(f"unsupported question type {type(question).__name__}")
@@ -302,6 +404,13 @@ def pool_distributions(
     if any([pt.value for pt in curve] != points for curve in curves[1:]):
         raise ValueError("the distributions are not on the same points")
     heights = mean_cdf([[pt.percentile for pt in curve] for curve in curves], weights)
+    try:
+        # Each pass already carries the tournament's minimum probability everywhere, so their
+        # average does too. Posting it as it is avoids adding that minimum a second time, which
+        # would move about 1% more of the forecast away from where the passes put it.
+        return from_heights(heights, points, question)
+    except ValueError as e:
+        logger.info(f"Pooled distribution for {question.page_url} goes through the framework's adjustment ({str(e)[:160]})")
     return NumericDistribution.from_question(
         [Percentile(percentile=h, value=v) for v, h in zip(points, heights)], question
     )
@@ -364,6 +473,8 @@ def describe(question: MetaculusQuestion) -> tuple[str, str, dict[str, Any]] | N
     if isinstance(question, DateQuestion):
         return "date", prompts.date_prompt(question), prompts.DATE_SCHEMA
     if isinstance(question, NumericQuestion):
+        if prompts.listed_outcomes(question):  # a short list of outcomes: one probability each
+            return "discrete", prompts.discrete_prompt(question), prompts.DISCRETE_SCHEMA
         return "numeric", prompts.numeric_prompt(question), prompts.NUMERIC_SCHEMA
     return None
 
@@ -382,6 +493,7 @@ def answer_range(question: MetaculusQuestion) -> dict[str, Any] | None:
         "open_lower": bool(question.open_lower_bound),
         "open_upper": bool(question.open_upper_bound),
         "zero_point": zero_point if isinstance(zero_point, (int, float)) else None,
+        "outcomes": prompts.listed_outcomes(question),  # the allowed values when the answer is a probability per outcome
     }
 
 
@@ -520,6 +632,11 @@ def run_committed(
         if int(q.id_of_question) not in posted:  # type: ignore[arg-type]
             # shown on the run's summary page; the file stays, so the next run tries again
             print(f"::warning title=Forecast not posted::Question {q.id_of_question} ({q.page_url}): its forecast file could not be posted in this run.")
+    if not test and bool(getattr(bot, "publish_reports_to_metaculus", True)):
+        try:  # the record must never cost a forecast or the queue
+            record_run(open_questions, posted, set(bot.second_look_pools), now)
+        except Exception as e:
+            print(f"::warning title=Record not updated::{type(e).__name__}: {str(e)[:200]}")
 
     publishing = bool(getattr(bot, "publish_reports_to_metaculus", True))
     entries: dict[int, dict[str, Any]] = {}
@@ -638,6 +755,200 @@ def second_look_request(question: MetaculusQuestion, kind: str, now: datetime) -
     return second_look.note(kind, passes, summary, made.strftime("%Y-%m-%d %H:%M UTC")), passes
 
 
+def question_facts(tournament_id: Any, question: MetaculusQuestion) -> dict[str, Any]:
+    """What the record keeps about a question."""
+    described = describe(question)
+    resolves = getattr(question, "scheduled_resolution_time", None)
+    return {
+        "post_id": question.id_of_post,
+        "url": question.page_url,
+        "tournament": str(tournament_id),
+        "type": described[0] if described else type(question).__name__,
+        "title": question.question_text,
+        "group_label": getattr(question, "group_question_option", None),
+        "open_time": question.open_time.isoformat() if question.open_time else None,
+        "close_time": question.close_time.isoformat() if question.close_time else None,
+        "resolve_time": resolves.isoformat() if resolves else None,
+    }
+
+
+def record_run(
+    open_questions: list[tuple[Any, MetaculusQuestion, datetime | None]],
+    posted: set[int],
+    second_look_ids: set[int],
+    now: datetime,
+) -> None:
+    """Bring status/coverage.json up to date with this run and flag any question that closed unanswered."""
+    ledger = record.load()
+    known = set(ledger["questions"])
+    for tournament_id, q, stale_since in open_questions:
+        qid = int(q.id_of_question)  # type: ignore[arg-type]
+        facts = question_facts(tournament_id, q)
+        if qid in posted:
+            kind = "second_look" if qid in second_look_ids else ("refresh" if stale_since is not None else "first")
+            record.note_seen(ledger, qid, facts, now)
+            record.note_posted(ledger, qid, now, committed.pass_count(qid), kind)
+        elif stale_since is None:  # a first forecast is still wanted
+            supported = describe(q) is not None
+            record.note_seen(ledger, qid, facts, now, status=record.WAITING if supported else record.UNSUPPORTED)
+            if not supported and str(qid) not in known:
+                print(f"::warning title=Question type not supported::Question {qid} ({q.page_url}) is a {type(q).__name__}; the bot cannot answer it.")
+    for qid, entry in record.close_out(ledger, now):
+        print(
+            f"::warning title=Question missed::Question {qid} ({entry.get('url')}) closed at {entry.get('close_time')} with no forecast. "
+            f"It was first queued at {entry.get('first_seen')}; no research session committed a forecast for it."
+        )
+    record.save(ledger)
+
+
+def _resolved_questions(client: MetaculusClient, tournament_id: Any) -> list[MetaculusQuestion]:
+    api_filter = ApiFilter(allowed_tournaments=[tournament_id], allowed_statuses=["resolved"], group_question_mode="unpack_subquestions")
+    return asyncio.run(client.get_questions_matching_filter(api_filter, num_questions=5000, error_if_question_target_missed=False))
+
+
+def _pooled(predictions: list[PredictionTypes], question: MetaculusQuestion) -> PredictionTypes:
+    return weighted_pool(predictions, [1.0] * len(predictions), question)
+
+
+def score_question(question: MetaculusQuestion) -> dict[str, Any] | None:
+    """Scores for one resolved question: the posted forecast, each pass alone, and the pools. None if it cannot be scored."""
+    qid = int(question.id_of_question)  # type: ignore[arg-type]
+    resolution = question.resolution_string
+    if resolution is None or str(resolution).lower() in ("annulled", "ambiguous"):
+        return None
+    mine = ((question.api_json or {}).get("question") or {}).get("my_forecasts") or {}
+    values = (mine.get("latest") or {}).get("forecast_values")
+    first_file = committed.FORECAST_DIR / "first" / f"{qid}.json"
+    try:
+        later = committed.load_passes(qid)
+    except committed.NoCommittedForecast:
+        later = []
+    if first_file.exists():
+        try:
+            firsts = [p for p in json.loads(first_file.read_text(encoding="utf-8")).get("passes") or [] if isinstance(p, dict)]
+        except (OSError, ValueError):
+            firsts = []
+        second = later[:1]
+    else:
+        firsts, second = later, []
+    predictions: list[PredictionTypes] = []
+    for one in firsts:
+        try:
+            predictions.append(to_prediction(one, question))
+        except Exception:
+            continue
+    second_prediction = None
+    if second:
+        try:
+            second_prediction = to_prediction(second[0], question)
+        except Exception:
+            second_prediction = None
+
+    out: dict[str, Any] = {}
+    if isinstance(question, BinaryQuestion):
+        if str(resolution).lower() not in ("yes", "no"):
+            return None
+        happened = str(resolution).lower() == "yes"
+        out["happened"] = happened
+
+        def points(prediction: Any) -> float:
+            return round(record.binary_points(float(prediction), happened), 1)
+
+        if isinstance(values, list) and len(values) == 2 and values[1] is not None:
+            out["p_yes"] = round(float(values[1]), 4)
+            out["posted"] = points(values[1])
+    elif isinstance(question, MultipleChoiceQuestion):
+        options = list(question.options)
+        if str(resolution) not in options:
+            return None
+        winner = str(resolution)
+
+        def points(prediction: Any) -> float:
+            share = {o.option_name: o.probability for o in prediction.predicted_options}[winner]
+            return round(record.option_points(share, len(options)), 1)
+
+        if isinstance(values, list) and len(values) == len(options) and values[options.index(winner)] is not None:
+            out["posted"] = round(record.option_points(float(values[options.index(winner)]), len(options)), 1)
+    elif isinstance(question, (NumericQuestion, DateQuestion)):
+        buckets = int(question.cdf_size) - 1
+        if isinstance(question, DateQuestion):
+            lower, upper = question.lower_bound.timestamp(), question.upper_bound.timestamp()
+            try:
+                resolution = _parse_date(str(resolution)).timestamp()
+            except ValueError:
+                pass
+        else:
+            lower, upper = float(question.lower_bound), float(question.upper_bound)
+        bucket = record.resolved_bucket(resolution, lower, upper, buckets, getattr(question, "zero_point", None))
+        if bucket is None:
+            return None
+
+        def points(prediction: Any) -> float:
+            heights = [pt.percentile for pt in prediction.get_cdf()]
+            return round(record.bucket_points(record.bucket_probability(heights, bucket), buckets), 1)
+
+        if isinstance(values, list) and len(values) == buckets + 1:
+            out["posted"] = round(record.bucket_points(record.bucket_probability(values, bucket), buckets), 1)
+            out["cumulative"] = round(record.cumulative_at(values, bucket), 4)
+    else:
+        return None
+    out["passes"] = [points(p) for p in predictions]
+    if len(predictions) >= 2:
+        out["first_two"] = points(_pooled(predictions[:2], question))
+    if predictions:
+        out["first_pool"] = points(_pooled(predictions, question))
+    if second_prediction is not None:
+        out["second_look"] = points(second_prediction)
+    site = mine.get("score_data")
+    if isinstance(site, dict):
+        out["metaculus"] = {k: round(float(v), 2) for k, v in site.items() if isinstance(v, (int, float)) and not isinstance(v, bool)}
+    return out
+
+
+def update_scores(client: MetaculusClient, tournaments: list[Any], now: datetime | None = None) -> None:
+    """Every SCORE_HOURS, look up resolved questions, score the ones the bot answered, and rewrite the scorecard."""
+    now = now or datetime.now(timezone.utc)
+    card = record.load(record.SCORECARD)
+    last = committed.parse_time(card.get("checked"))
+    if last is not None and (now - last).total_seconds() < SCORE_HOURS * 3600:
+        return
+    ledger = record.load()
+    scored = 0
+    for tournament_id in tournaments:
+        try:
+            resolved = _resolved_questions(client, tournament_id)
+        except Exception as e:
+            print(f"Could not list resolved questions of {tournament_id}: {type(e).__name__}: {str(e)[:200]}")
+            continue
+        mine = [q for q in resolved if str(q.id_of_question) in ledger["questions"]]
+        shape = next((((q.api_json or {}).get("question") or {}).get("my_forecasts") for q in mine), None) or {}
+        print(
+            f"Resolved questions in {tournament_id}: {len(resolved)} listed, {len(mine)} in the bot's record; "
+            f"score fields from Metaculus: {sorted((shape.get('score_data') or {}).keys()) or 'none'}"
+        )
+        for q in mine:
+            entry = ledger["questions"].get(str(q.id_of_question))
+            if entry is None or entry.get("resolution") is not None:
+                continue
+            entry["resolution"] = str(q.resolution_string)
+            if q.actual_resolution_time:
+                entry["resolved_at"] = q.actual_resolution_time.isoformat()
+            if entry.get("status") != record.POSTED:
+                continue
+            try:
+                entry["score"] = score_question(q)
+            except Exception as e:
+                print(f"Could not score question {q.id_of_question}: {type(e).__name__}: {str(e)[:200]}")
+                entry["score"] = None
+            scored += 1
+    summary = record.summarise(ledger, now)
+    summary["checked"] = now.isoformat(timespec="seconds")
+    record.save(ledger)
+    record.save(summary, record.SCORECARD)
+    record.save_text(record.scorecard_text(summary))
+    print(f"Scorecard: {scored} newly resolved questions scored; {summary['resolved_and_scored']} scored in all; coverage {summary['coverage_percent']}%")
+
+
 def check_setup() -> None:
     problems = []
     if not os.getenv("METACULUS_TOKEN"):
@@ -672,6 +983,11 @@ if __name__ == "__main__":
         print(f"Forecasting on: {targets + kept_fresh}" + (f" (kept up to date: {kept_fresh})" if kept_fresh else ""))
         if use_committed:
             reports = run_committed(bot, client, targets + kept_fresh, test=False, refresh_ids=kept_fresh, optional_ids=extras)
+            if publish:
+                try:  # the scorecard must never fail the run that posts forecasts
+                    update_scores(client, targets + kept_fresh)
+                except Exception as e:
+                    print(f"::warning title=Scorecard not updated::{type(e).__name__}: {str(e)[:200]}")
         else:
             for tournament_id in targets:
                 reports += asyncio.run(bot.forecast_on_tournament(tournament_id, return_exceptions=True))

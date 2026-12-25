@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: write # the job commits queue/ and removes or sets aside used-up files in forecasts/
+  contents: write # the job commits queue/ and status/, and removes or sets aside used-up files in forecasts/
 
 jobs:
   forecast:
@@ -83,14 +83,15 @@ jobs:
           FB_SECOND_LOOK: ${{ vars.FB_SECOND_LOOK || 'true' }} # one more pass when the passes of a question disagree widely
           FB_SECOND_LOOK_MIN_MINUTES: ${{ vars.FB_SECOND_LOOK_MIN_MINUTES || '70' }}
           FB_SECOND_LOOK_WEIGHT: ${{ vars.FB_SECOND_LOOK_WEIGHT || '0.5' }}
+          FB_COMMITTED_MODEL: ${{ vars.FB_COMMITTED_MODEL || 'claude-fable-5-2' }} # the model of the research sessions, named in posted comments
           FB_EXTRA_TOURNAMENT_ID: ${{ vars.FB_EXTRA_TOURNAMENT_ID }} # one-off contests that pay bots, e.g. the ACX yearly contest once it opens
           AIB_TOURNAMENT_ID: ${{ vars.AIB_TOURNAMENT_ID }}
-      - name: Save the question queue
+      - name: Save the question queue and the record
         if: steps.setup.outputs.ready == 'true'
         run: |
           git config user.name "forecast-bot"
           git config user.email "noreply@users.noreply.github.com"
-          git add -A queue forecasts # forecasts: used-up files removed for a refresh
+          git add -A queue forecasts status # forecasts: used-up files removed for a refresh; status: the bot's own record
           if git diff --cached --quiet; then
             echo "Queue unchanged."
           else
