@@ -94,3 +94,17 @@ Verified on live runs on 25 December 2026: the new posting path (test area quest
   time-averaged, and its prize rule needs forecasts held on two long questions for most of the tournament.
 - ACX 2026 (32880): Metaculus does not rank bots in it and its scoring cut-off was 17 Jan 2026. Nothing to do.
 - A second forecasting bot: no. One prize-eligible bot per user; extra bots are unranked and unpaid.
+
+## Standing instruction, 25 Dec 2026 17:44 CT: use the whole monthly API credit
+
+Albert: the $100 API credit renews on the 25th and unused credit expires; budget the bot to use the full cap every cycle on
+Fable, in whatever way most improves coverage and score, not only as a last resort. Built the same evening (pull request 13):
+- Before posting a forecast a session wrote, the job adds its own claude-fable-5-2 passes through the API (`run_extra_passes`
+  in main.py). They go into the forecast file (`api_passes`, `pass_sources`) and are pooled, posted and scored like the rest.
+- Pace (`extra_tier`): even spending over the cycle. On pace: one pass per new season question, and any file a session left
+  short is filled up. $5 behind: MiniBench, one-off contests and the last Market Pulse refresh before a close as well.
+  $15 behind: two passes each. $10 is held for last-resort forecasts until the last two days.
+- Posting comes first: nothing is added in a run where a waiting forecast closes within 40 minutes.
+- Spend is on the scorecard ("API credit"). Estimates come from the code's price table; the Console figure is the real one.
+- Not yet seen live: the first extra pass on a real question. Check the posting job's log for "Extra passes:".
+- If the cycle is not used up for lack of questions (between seasons), that is expected: there is nothing to forecast.

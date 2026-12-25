@@ -109,6 +109,9 @@ Variables (same page → Variables tab), all optional:
 | `FB_REFRESH_HOURS` | `168` | Oldest a standing forecast may get in a refreshed tournament while its close is far off |
 | `FB_REFRESH_CHECKPOINTS` | `72,24,5` | Hours before a question's close at which its standing forecast is refreshed once more, because only the forecast standing at the close is scored |
 | `FB_EXTRA_RUNS` | `2` | Passes per question of a one-off contest such as ACX |
+| `FB_API_EXTRA` | `true` | The posting job adds passes of its own, through the Claude API, to forecasts the sessions wrote, so the plan's monthly API credit is used and not lost |
+| `FB_API_MONTHLY_USD` / `FB_API_CYCLE_DAY` | `100` / `25` | The credit and the day of the month it renews. Spending is paced evenly over the cycle: one pass per new season question when on pace, more kinds of question and two passes each when behind |
+| `FB_API_RESERVE_USD` | `10` | Held back for last-resort forecasts until the last two days of the cycle |
 | `FB_REFRESH_LIMIT` | `10` in the workflow | Most Market Pulse questions to take on at once (`0` = all) |
 | `FB_REFRESH_TOURNAMENT_ID` | (auto) | Force the refreshed tournament ids, comma-separated |
 | `FB_SECOND_LOOK` | `true` | Ask for one more pass when the passes of a question disagree widely |
