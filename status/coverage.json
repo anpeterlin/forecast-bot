@@ -285,6 +285,18 @@
    "tournament": "33121",
    "type": "numeric",
    "url": "https://www.metaculus.com/questions/47259"
+  },
+  "47506": {
+   "close_time": "2026-12-26T12:00:00+00:00",
+   "first_seen": "2026-12-26T09:13:22+00:00",
+   "open_time": "2026-12-26T09:00:00+00:00",
+   "post_id": 47260,
+   "resolve_time": "2027-01-02T00:00:00+00:00",
+   "status": "waiting",
+   "title": "What labour force participation rate for Saudi nationals will GASTAT report for Q3 2026?",
+   "tournament": "33121",
+   "type": "numeric",
+   "url": "https://www.metaculus.com/questions/47260"
   }
  }
 }
