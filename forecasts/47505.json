@@ -259,6 +259,91 @@
     "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172213/view",
     "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172028/view"
    ]
+  },
+  {
+   "percentiles": [
+    {
+     "percentile": 1,
+     "value": 71.2
+    },
+    {
+     "percentile": 5,
+     "value": 72.5
+    },
+    {
+     "percentile": 10,
+     "value": 73.1
+    },
+    {
+     "percentile": 20,
+     "value": 73.8
+    },
+    {
+     "percentile": 30,
+     "value": 74.3
+    },
+    {
+     "percentile": 40,
+     "value": 74.7
+    },
+    {
+     "percentile": 50,
+     "value": 75.0
+    },
+    {
+     "percentile": 60,
+     "value": 75.3
+    },
+    {
+     "percentile": 70,
+     "value": 75.7
+    },
+    {
+     "percentile": 80,
+     "value": 76.2
+    },
+    {
+     "percentile": 90,
+     "value": 76.9
+    },
+    {
+     "percentile": 95,
+     "value": 77.5
+    },
+    {
+     "percentile": 99,
+     "value": 78.8
+    }
+   ],
+   "rationale": "Resolution: first-published November 2026 manufacturing average capacity utilization rate in the MODS release, due about 30 Dec 2026 08:00 KST. Not yet published; no consensus forecast or market found.\n\nThree anchor numbers: (1) latest value 74.7% (preliminary); (2) it refers to October 2026; (3) one-month moves in 2026 had a standard deviation of about 3pp, but the large ones had identifiable shocks (August strike and holidays, September rebound, May chip drop). Months without such shocks typically move 0.5–1.5pp. The rate tracks the seasonally adjusted utilization index, so it follows seasonally adjusted manufacturing output m/m.\n\nNovember evidence:\n- Positive: exports hit a record $121.6bn; chip exports rose to $63.0bn from $56.4bn in October (+11.6% m/m) with roughly flat memory prices, implying higher volume. Chip output also rose m/m in November in 2025 (+7.5%). The S&P manufacturing PMI rose to 52.4 from 51.3 with output growing faster. October's fall was described by the ministry as a base effect, with chip output still the third highest on record.\n- Negative: auto output fell to 362k units from 381k in October despite one more working day; year-on-year growth dropped from +25.8% to +2.3%. That implies a sizeable seasonally adjusted auto decline, which I estimate at roughly 7–12%. Chip inventories jumped 12.2% in October, so shipments may have come from stock. Non-chip exports per working day slipped m/m.\n- No major strikes found in November; only a brief line stoppage at Hyundai's Ulsan plant early in the month.\n\nNet: a chip rebound roughly offsets or slightly outweighs the auto normalisation, so I expect a small rise in output and utilization. October may also be revised by a few tenths. The 2026 \"normal\" level (Feb, Mar, Jun, Jul, Oct) is about 74.4–74.9. Median 75.0, standard deviation about 1.5pp with fat tails, since chip and auto output can each swing 10% in a month.\n\nWhat would change my mind: evidence that November chip output fell (would point to 73–74), or a strong broad rebound (76–77).",
+   "key_evidence": [
+    "Oct 2026 utilization 74.7% (-2.1pp), preliminary, released 30 Nov 2026; Sep was 76.8%, Aug 71.2%. Ministry called the October drop a base effect after September's chip (+19.2%) and auto (+39.7%) surge.",
+    "Nov 2026 exports a record $121.64bn; chip exports $62.98bn vs $56.44bn in Oct; daily average exports $5.29bn vs $5.25bn in Oct (trade ministry, 1 Dec 2026).",
+    "Nov 2026 auto production 362,180 units (+2.3% y/y) vs 380,982 in Oct (+25.8% y/y), implying a seasonally adjusted auto decline (trade ministry, 17 Dec 2026).",
+    "S&P Global Korea manufacturing PMI rose to 52.4 in Nov 2026 from 51.3 in Oct, with output and new orders growing faster (1 Dec 2026).",
+    "Oct 2026 chip inventories +12.2% m/m and inventory/shipment ratio 104.1%; chip output index still third highest on record.",
+    "Nov 2025 precedent: utilization +0.1pp to 70.9% after a 2.8pp October drop, with chip output +7.5% and autos -3.6% m/m."
+   ],
+   "sources": [
+    "https://mods.go.kr/board.es?mid=a20103030000&bid=11721",
+    "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172476/view",
+    "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172552/view",
+    "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172411/view?mno=&pageIndex=1",
+    "https://www.specialtimes.co.kr/news/articleView.html?idxno=491871",
+    "https://www.sankyungilbo.com/news/articleView.html?idxno=541795",
+    "https://haerangasset.com/korea-export-trend-analysis-november-2026/",
+    "https://piqmarkets.com/story/south-korea-factory-pmi-rises-to-52-4-in-november-12th-month-of-growth",
+    "https://kidd.co.kr/news/244478",
+    "https://www.g-enews.com/article/Industry/2026/11/202611021934426907112616b072_1"
+   ]
   }
+ ],
+ "api_passes": 1,
+ "api_model": "claude-fable-5-2",
+ "pass_sources": [
+  "session",
+  "session",
+  "session",
+  "api"
  ]
 }

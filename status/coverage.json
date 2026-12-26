@@ -1,4 +1,14 @@
 {
+ "api_extra": [
+  {
+   "at": "2026-12-26T05:01:26+00:00",
+   "error": null,
+   "model": "claude-fable-5-2",
+   "question_id": 47505,
+   "usd": 2.1223,
+   "used": true
+  }
+ ],
  "questions": {
   "47305": {
    "close_time": "2026-12-23T03:00:00+00:00",
@@ -266,9 +276,11 @@
    "close_time": "2026-12-26T06:00:00+00:00",
    "first_seen": "2026-12-26T03:15:28+00:00",
    "open_time": "2026-12-26T03:00:00+00:00",
+   "passes": 4,
    "post_id": 47259,
+   "posted_at": "2026-12-26T04:59:19+00:00",
    "resolve_time": "2026-12-31T00:00:00+00:00",
-   "status": "waiting",
+   "status": "posted",
    "title": "What will South Korea's Manufacturing Average Capacity Utilization Rate be for November 2026, as first published by the Ministry of Data and Statistics?",
    "tournament": "33121",
    "type": "numeric",
