@@ -1,17 +1,26 @@
 {
+ "api_credit": {
+  "budget_usd": 100.0,
+  "cycle_end": "2027-01-25",
+  "cycle_start": "2026-12-25",
+  "extra_passes_usd": 2.12,
+  "extra_passes_used": 1,
+  "last_resort_usd": 0.0,
+  "total_usd": 2.12
+ },
  "baseline_points_by_type": {},
  "by_status": {
   "missed": 1,
-  "posted": 19
+  "posted": 20
  },
- "checked": "2026-12-25T23:50:32+00:00",
+ "checked": "2026-12-26T05:50:58+00:00",
  "closed_answered": 19,
  "closed_questions": 20,
  "coverage_percent": 95.0,
  "metaculus_scores": {},
  "minutes_from_open_to_posted": {
-  "mean": 58.11,
-  "worst": 60.9
+  "mean": 73.41,
+  "worst": 119.3
  },
  "missed_ids": [
   47501
@@ -36,7 +45,7 @@
    "share_of_window_gone": 0.51
   }
  ],
- "questions_seen": 20,
+ "questions_seen": 21,
  "resolved_and_scored": 0,
- "updated": "2026-12-25T23:50:32+00:00"
+ "updated": "2026-12-26T05:50:58+00:00"
 }
