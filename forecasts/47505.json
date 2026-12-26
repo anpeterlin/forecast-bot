@@ -1,0 +1,264 @@
+{
+ "question_id": 47505,
+ "type": "numeric",
+ "created_at": "2026-12-26T04:58:45Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "percentiles": [
+    {
+     "percentile": 1,
+     "value": 71.2
+    },
+    {
+     "percentile": 5,
+     "value": 72.6
+    },
+    {
+     "percentile": 10,
+     "value": 73.2
+    },
+    {
+     "percentile": 20,
+     "value": 73.9
+    },
+    {
+     "percentile": 30,
+     "value": 74.4
+    },
+    {
+     "percentile": 40,
+     "value": 74.7
+    },
+    {
+     "percentile": 50,
+     "value": 75.0
+    },
+    {
+     "percentile": 60,
+     "value": 75.3
+    },
+    {
+     "percentile": 70,
+     "value": 75.6
+    },
+    {
+     "percentile": 80,
+     "value": 76.1
+    },
+    {
+     "percentile": 90,
+     "value": 76.8
+    },
+    {
+     "percentile": 95,
+     "value": 77.4
+    },
+    {
+     "percentile": 99,
+     "value": 78.6
+    }
+   ],
+   "rationale": "Resolution: the first-published November 2026 manufacturing average capacity utilization rate (제조업 평균가동률) in the Ministry of Data and Statistics release due about Dec 30, 2026. It is not out yet, and I found no consensus forecast or market for it.\n\nThree anchor numbers: latest value 74.7% (October 2026, preliminary, published Nov 30); it refers to October; the one-month move is typically about 1.5pp (past November changes ran roughly -1.5 to +4, mean about +0.5), though 2026 months have swung 2-6pp around strikes and holidays. The rate is the seasonally adjusted utilization index times about 0.711 (105.0 gives 74.7), so the forecast is really the SA index's monthly change.\n\nLevel: undisrupted 2026 months cluster at 74.4-74.9 (Feb, Mar, Jun, Jul, Oct); disrupted months fell to 70.8-73.2; September's rebound hit 76.8. I found no November disruption (no strike or outage reports).\n\nNovember evidence:\n- Up: manufacturing PMI rose to 52.4 from 51.3. Exports hit a record $121.64bn, with chips at a record $63.0bn and ICT exports above September's prior record. Chip output fell 7.4% in October with chip inventories up 12.2%, so a partial rebound is likely (my judgement: about +3-5%, adding roughly +0.4 to +0.7pp).\n- Down: auto output was 362k units versus 381k in October despite one more working day (my count). The same calendar pattern in 2024 went with about -5% SA auto output, from memory. That implies roughly -0.3pp. BOK manufacturing sentiment slipped 0.8 on inventories, and the inventory/shipment ratio is high at 104.1%.\n\nNet: a small rise, median about 75.0, SD about 1.5pp. The left tail covers another chip drop or an unseen disruption; the right tail covers a September-style chip surge. October may also be revised by about ±0.3pp in the same release, which adds noise.\n\nWhat would change my mind: a consensus showing November manufacturing output down, or news of a chip-line or supplier stoppage, would pull the median to 73-74.",
+   "key_evidence": [
+    "Oct 2026 utilization 74.7% (preliminary, -2.1pp), released Nov 30, 2026; SA utilization index 105.0 (-2.9% m/m); September 76.8%.",
+    "Oct 2026 output m/m: chips -7.4% (after +19.2% in Sep), autos -5.3%, machinery -7.2%; chip inventories +12.2%; inventory/shipment ratio 104.1%.",
+    "Nov 2026 auto production 362k units (+2.3% y/y) versus 380,982 in October (MOTIR, Dec 17 and Nov 16, 2026).",
+    "Nov 2026 exports a record $121.64bn (+100.2% y/y); chips a record $63.0bn (+264.9%); ICT exports $77.89bn, above September's prior record of $75.14bn.",
+    "Nov 2026 S&P Global Korea manufacturing PMI 52.4 versus 51.3 in October (Dec 1, 2026); BOK manufacturing CBSI 104.8, down 0.8 on higher inventories.",
+    "Nov 2025 was 70.9% and Oct 2025 70.4% (revised); undisrupted 2026 months ran 74.4-74.9%."
+   ],
+   "sources": [
+    "https://www.interest.co.nz/sites/default/files/2026-11/2026%EB%85%84%2B10%EC%9B%94%2B%EC%82%B0%EC%97%85%ED%99%9C%EB%8F%99%EB%8F%99%ED%96%A5%2B%EB%B3%B4%EB%8F%84%EC%9E%90%EB%A3%8C.pdf",
+    "https://kidd.co.kr/news/248313",
+    "https://www.metroseoul.co.kr/article/20261130500089",
+    "https://inews24.com/view/2031697",
+    "https://www.koreatimes.co.kr/economy/20261130/industrial-output-retail-sales-facility-investment-fall-in-october-triple-whammy",
+    "https://www.motir.go.kr/kor/article/ATCL4fcf3d8c6/850/view",
+    "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172213/view",
+    "https://www.koreancenter.or.kr/news/articleView.html?idxno=1455494",
+    "https://eiec.kdi.re.kr/policy/materialView.do?num=291584",
+    "https://www.segye.com/newsView/20261201516521",
+    "https://biz.sbs.co.kr/amp/article/20000352553",
+    "https://www.newsquawk.com/headlines/south-korean-sp-global-manufacturing-pmi-nov-524-prev-513",
+    "https://news.mtn.co.kr/article/2026112417160893126",
+    "https://www.koreancenter.or.kr/news/articleView.html?idxno=1455424",
+    "https://news.tf.co.kr/read/economy/2366494.htm",
+    "https://www.dailian.co.kr/news/view/1638043/",
+    "https://news.mtn.co.kr/article/2026122116002669369"
+   ]
+  },
+  {
+   "percentiles": [
+    {
+     "percentile": 1,
+     "value": 70.4
+    },
+    {
+     "percentile": 5,
+     "value": 71.9
+    },
+    {
+     "percentile": 10,
+     "value": 72.6
+    },
+    {
+     "percentile": 20,
+     "value": 73.4
+    },
+    {
+     "percentile": 30,
+     "value": 74.0
+    },
+    {
+     "percentile": 40,
+     "value": 74.4
+    },
+    {
+     "percentile": 50,
+     "value": 74.7
+    },
+    {
+     "percentile": 60,
+     "value": 75.0
+    },
+    {
+     "percentile": 70,
+     "value": 75.4
+    },
+    {
+     "percentile": 80,
+     "value": 75.9
+    },
+    {
+     "percentile": 90,
+     "value": 76.7
+    },
+    {
+     "percentile": 95,
+     "value": 77.4
+    },
+    {
+     "percentile": 99,
+     "value": 78.9
+    }
+   ],
+   "rationale": "Resolution: first-published 제조업 평균가동률 for Nov 2026 in the 산업활동동향 release, due 30 Dec 2026 08:00 KST (previews and Trading Economics calendar confirm the date). Not yet published; I found no consensus poll for November.\n\nThree anchor numbers: latest value 74.7% (preliminary), referring to October 2026; typical one-month move about 1.5pp RMS in 2025 and about 3pp in 2026, where the big swings were tied to strikes, summer shutdowns and the Chuseok shift.\n\nKey mechanic: the published rate tracks the seasonally adjusted utilization index almost exactly (rate ≈ 0.711 × SA index; 105.0 gives 74.7), so the background's \"not seasonally adjusted\" is misleading. What matters is the SA index m/m change, which closely follows SA manufacturing output (2026: -2.9/-2.8, +5.1/+6.0, -5.0/-5.0, +8.0/+9.9, -2.9/-3.7).\n\nNovember evidence is mixed and nets to roughly flat:\n- Negative: auto output 362k units vs 381k in October despite one more working day (21 vs 20); I estimate SA autos about -4% (my own calculation), worth roughly -0.3pp on the rate. Inventories were high in October. Year-on-year framing (Nov 2025 base 70.9, underlying SA y/y about +2.5 to +5.5%) points to 73.5–75.\n- Positive: manufacturing PMI rose to 52.4 from 51.3; exports hit a record $121.6bn (daily average +95.9% y/y); BoK production sub-index edged up; machinery and metal-fabrication utilization fell 7–9% in October and may partly rebound; semiconductors usually rise in November after an October dip; Trading Economics' model has IP +1.7% m/m.\n- No November strike or holiday disruption turned up in searches. October's 105.0 index matches other \"normal\" 2026 months (Feb, Mar, Jun, Jul about 105).\n\nMedian 74.7, sd about 1.7pp with fat tails for an unreported disruption, a sharper auto/semiconductor drop, or revision noise on October (August moved +0.4pp).\n\nWhat would change my mind: a credible analyst poll for November manufacturing output well away from 0 to +1% m/m, or news of a production stoppage in November.\n\nCould not read: the MOTIE auto releases directly (used press reports of them) and the Nate week-ahead preview.",
+   "key_evidence": [
+    "Oct 2026 average utilization 74.7% (preliminary, released 30 Nov 2026), SA utilization index 105.0 (-2.9% m/m); Sep 76.8% / 108.1; Aug 71.2% / 100.1. Rate ≈ 0.711 × SA index.",
+    "2026 SA manufacturing output m/m: Aug -5.0%, Sep +9.9%, Oct -3.7%; official attributed swings to August strikes/vacations and Chuseok catch-up fading in October.",
+    "Nov 2026 auto production 362,180 units (+2.3% y/y) vs 381,000 in Oct 2026 (+25.8% y/y), with 21 vs 20 working days — implies a modest SA auto decline in November.",
+    "Nov 2026 S&P Global Korea manufacturing PMI 52.4, up from 51.3 in October (published 1 Dec 2026).",
+    "Nov 2026 exports record $121.64bn (about +100% y/y; daily average $5.29bn, +95.9%), semiconductors $63bn; October exports were $115.4bn.",
+    "BoK manufacturing CBSI for Nov 2026 fell 0.8 to 104.8, dragged by inventories; production component +0.2pt. Trading Economics model forecast for Nov IP is +1.7% m/m; no consensus published."
+   ],
+   "sources": [
+    "https://www.interest.co.nz/sites/default/files/2026-11/2026%EB%85%84%2B10%EC%9B%94%2B%EC%82%B0%EC%97%85%ED%99%9C%EB%8F%99%EB%8F%99%ED%96%A5%2B%EB%B3%B4%EB%8F%84%EC%9E%90%EB%A3%8C.pdf",
+    "https://www.metroseoul.co.kr/article/20261130500089",
+    "https://inews24.com/view/2031697",
+    "https://m.inews24.com/v/2031753",
+    "https://news.mtn.co.kr/article/2026113010182934144",
+    "https://tradingeconomics.com/south-korea/industrial-production-mom/forecast",
+    "https://tradingeconomics.com/south-korea/industrial-production-mom/news/513074",
+    "https://www.newsquawk.com/headlines/south-korean-sp-global-manufacturing-pmi-nov-524-prev-513",
+    "https://khan.co.kr/article/202612011449001",
+    "https://kbthink.com/news-list/view.html?newsId=20261217100001880",
+    "https://www.namdonews.com/news/articleView.html?idxno=932650",
+    "https://www.mediapen.com/news/view/1145389",
+    "https://www.segye.com/newsView/20261116506487",
+    "https://www.nocutnews.co.kr/news/6593302",
+    "https://biz.heraldcorp.com/article/10947850",
+    "https://www.sankyungtoday.com/news/articleView.html?idxno=65062",
+    "https://news.tf.co.kr/read/economy/2366494.htm",
+    "https://news.mtn.co.kr/article/2026122116002669369"
+   ]
+  },
+  {
+   "percentiles": [
+    {
+     "percentile": 1,
+     "value": 69.9
+    },
+    {
+     "percentile": 5,
+     "value": 70.9
+    },
+    {
+     "percentile": 10,
+     "value": 71.5
+    },
+    {
+     "percentile": 20,
+     "value": 72.8
+    },
+    {
+     "percentile": 30,
+     "value": 73.6
+    },
+    {
+     "percentile": 40,
+     "value": 74.1
+    },
+    {
+     "percentile": 50,
+     "value": 74.4
+    },
+    {
+     "percentile": 60,
+     "value": 74.8
+    },
+    {
+     "percentile": 70,
+     "value": 75.1
+    },
+    {
+     "percentile": 80,
+     "value": 75.6
+    },
+    {
+     "percentile": 90,
+     "value": 76.2
+    },
+    {
+     "percentile": 95,
+     "value": 76.8
+    },
+    {
+     "percentile": 99,
+     "value": 77.7
+    }
+   ],
+   "rationale": "Resolution: first-published 제조업 평균가동률 for November 2026 in the 산업활동동향 release, which two Dec 26 Korean press previews confirm is scheduled for Dec 30. It is not out yet, and I found no consensus or market for this figure.\n\nThree anchor numbers: latest value 74.7% (October 2026, preliminary, published Nov 30); one monthly step remains; the 2026 month-to-month change has a standard deviation of about 3pp, but levels vary less (about 2pp around a 73.6 mean) because swings reverse.\n\nMechanics: the rate tracks the seasonally adjusted utilization index times about 0.711 (105.0 gives 74.7), so holiday and working-day effects are largely stripped out. The 2026 index clusters in three groups: five months at 74.4-74.9, three weak months at 70.8-71.2 (January, May, strike-hit August), and one catch-up spike of 76.8 (September). October sits at the normal level, so there is no mechanical rebound or payback.\n\nNovember evidence is mixed. Positive: PMI rose to 52.4 from 51.3, exports hit a record $121.6bn with daily average about flat on October, and the government called October an adjustment after September's surge. Negative: auto output was 362k units, up only 2.3% y/y with one extra working day, against my derived estimate of roughly 378k in October, implying a mid-single-digit seasonally adjusted fall; BOK manufacturing CBSI slipped 0.8 on weak sales and inventories; October inventories jumped; capacity keeps growing.\n\nI model a mixture: about 67% normal (centre 74.5), 18% weak month (centre 71.3), 15% strong (centre 76.2). Median 74.4, with a fat left tail.\n\nWhat would change my mind: a semiconductor production rebound (pushes to 75.5+) or a further semiconductor cut on top of the auto decline (pushes to 71-72).\n\nNot found: November semiconductor production volume, October auto units (derived from cumulative totals), any analyst forecast. Blocked and unread: the mods.go.kr release board, the KDI page for October auto trends, and two Trading Economics pages. Nothing from memory was used.",
+   "key_evidence": [
+    "Oct 2026 average utilization 74.7% (preliminary, released Nov 30, 2026), down 2.1pp from Sep 76.8%; SA utilization index 105.0, the same level as Mar, Jun and Jul 2026.",
+    "2026 SA utilization index by month: 99.5, 104.6, 105.0, 103.0, 99.6, 105.0, 105.4, 100.1, 108.1, 105.0; five of ten months gave a rate of 74.4-74.9, three gave 70.8-71.2.",
+    "Nov 2026 auto production 362k units, +2.3% y/y (ministry release Dec 17, 2026) with one more working day than Nov 2025; October was about 378k by my derivation from cumulative totals, so autos likely fell in SA terms.",
+    "Nov 2026 S&P Global Korea manufacturing PMI 52.4, up from 51.3 in Oct (published Dec 1, 2026).",
+    "Nov 2026 exports $121.6bn, +100.2% y/y, daily average $5.29bn; semiconductors $62.98bn (Dec 1, 2026). Oct exports were $115.3bn, so the daily average was about flat month on month.",
+    "BOK Nov 2026 manufacturing CBSI 104.8, down 0.8 from Oct (released Nov 24-25, 2026), citing weak sales and inventory build; Oct manufacturing inventories +4.1% m/m, semiconductor inventories +12.2%."
+   ],
+   "sources": [
+    "https://www.interest.co.nz/sites/default/files/2026-11/2026%EB%85%84%2B10%EC%9B%94%2B%EC%82%B0%EC%97%85%ED%99%9C%EB%8F%99%EB%8F%99%ED%96%A5%2B%EB%B3%B4%EB%8F%84%EC%9E%90%EB%A3%8C.pdf",
+    "https://www.metroseoul.co.kr/article/20261130500089",
+    "https://khan.co.kr/article/202611300802001",
+    "https://www.sisajournal-e.com/news/articleView.html?idxno=425412",
+    "https://www.koreatimes.co.kr/economy/20261130/industrial-output-retail-sales-facility-investment-fall-in-october-triple-whammy",
+    "https://www.newscj.com/news/articleView.html?idxno=3460764",
+    "https://www.sankyungtoday.com/news/articleView.html?idxno=65062",
+    "https://eiec.kdi.re.kr/policy/materialView.do?num=291584",
+    "https://www.koreancenter.or.kr/news/articleView.html?idxno=1455494",
+    "https://www.newsquawk.com/headlines/south-korean-sp-global-manufacturing-pmi-nov-524-prev-513",
+    "https://www.fnnews.com/news/202612011144187690",
+    "https://www.segye.com/newsView/20261201516521",
+    "https://supple.kr/news/cmwv6htil04bikwp8x05muh8i",
+    "https://nocutnews.co.kr/news/6612067",
+    "https://eiec.kdi.re.kr/policy/materialView.do?num=291526",
+    "https://www.nocutnews.co.kr/news/6623119",
+    "https://www.nocutnews.co.kr/news/6593302",
+    "https://kidd.co.kr/news/244478",
+    "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172213/view",
+    "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172028/view"
+   ]
+  }
+ ]
+}
