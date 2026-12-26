@@ -1,0 +1,248 @@
+{
+ "question_id": 47506,
+ "type": "numeric",
+ "created_at": "2026-12-26T09:55:15Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "percentiles": [
+    {
+     "percentile": 1,
+     "value": 47.1
+    },
+    {
+     "percentile": 5,
+     "value": 47.8
+    },
+    {
+     "percentile": 10,
+     "value": 48.05
+    },
+    {
+     "percentile": 20,
+     "value": 48.35
+    },
+    {
+     "percentile": 30,
+     "value": 48.5
+    },
+    {
+     "percentile": 40,
+     "value": 48.65
+    },
+    {
+     "percentile": 50,
+     "value": 48.75
+    },
+    {
+     "percentile": 60,
+     "value": 48.85
+    },
+    {
+     "percentile": 70,
+     "value": 49.0
+    },
+    {
+     "percentile": 80,
+     "value": 49.2
+    },
+    {
+     "percentile": 90,
+     "value": 49.55
+    },
+    {
+     "percentile": 95,
+     "value": 49.9
+    },
+    {
+     "percentile": 99,
+     "value": 50.7
+    }
+   ],
+   "rationale": "Resolution: the Saudi total (both sexes) LFPR for Q3 2026 in the key indicators table of GASTAT's first 'Labor Market Statistics – Q3 2026' release. It is not out yet: Trading Economics' calendar (page copy dated 2026-12-26) lists it for 2026-12-31 06:00 GMT, and Arabic and English news searches found no Saudi Q3 2026 labour figures. GASTAT's own listing page could not be opened (blocked), so that check is indirect.\n\nThe three numbers. Latest value: 48.7% (GASTAT Q2 2026 Table 1). Reference period: April–June 2026. Typical one-quarter move: about 0.5 pp median absolute, RMS about 0.55 since 2024 excluding one outlier, with fat tails (−2.1 pp in Q2 2025; my recollection of 2021–23 includes moves of ±1.2 to 1.7).\n\nCentre. Since the Q2 2025 step-down the series has run 49.2, 49.0, 49.5, 49.0, 48.7 — a narrow band with a mild downward drift. Three simple anchors:\n- Random walk: 48.7.\n- Year-on-year drift (Q3 2025 at 49.0, less the 0.5 pp y/y fall seen in Q2 2026): about 48.5.\n- Q3 seasonality: Q3-minus-Q2 changes of +0.4, +0.7, −0.1, +0.7, −0.2 over 2021–25 (mean +0.3; partly from memory) give about 49.0.\nThese average to a median near 48.75. Q2 participation fell for men, women and youth alike. Against that, non-oil GDP growth picked up in Q3 2026 (2.8% y/y; seasonally adjusted GDP +2.3% q/q), a mild argument for stabilisation.\n\nWidth. The core SD is about 0.55–0.6 pp, giving a 10–90 range of 48.05–49.55. Tails reach 47.1 and 50.7, reflecting the 2 pp move in Q2 2025 and the possibility of population-estimate or weighting changes. No market, consensus or analyst forecast for this specific figure was found; Trading Economics forecasts only headline unemployment (3.1%).\n\nWhat would change my mind: an early GASTAT release or leak, or notice of a re-weighting or methodology change in the Q3 release.\n\nNot verified: pre-2024 quarterly values are from memory. Blocked pages: the GASTAT statistics-tabs listing, the short-form Q2 2026 PDF URL (the full URL worked) and the GASTAT methodology report.",
+   "key_evidence": [
+    "GASTAT Q2 2026 Table 1 (published 2026-09-30): Saudi LFPR total 48.7% (male 63.9, female 33.7), against 49.0% in Q1 2026 and 49.2% in Q2 2025; Saudi unemployment 6.5%, employment-to-population 45.5%.",
+    "GASTAT Q3 2025 release: Saudi LFPR 49.0% in Q3 2025, against 49.2% in Q2 2025 and 51.5% in Q3 2024. Q3 does not reliably rise; it fell 0.2 pp in 2025.",
+    "Q4 2025: Saudi LFPR 49.5% (+0.5 pp q/q, −1.6 pp y/y) per Arab News citing GASTAT. Post-break sequence: 49.2, 49.0, 49.5, 49.0, 48.7.",
+    "Q2 2025 saw a one-quarter drop of about 2.1 pp (male −2.4, female −1.8 q/q per Arab News), evidence of fat tails in quarterly moves.",
+    "Q2 2026 youth (15–24) participation fell to 23.8% from 24.3%, and prime-age to 66.6% from 66.7%; Enterprise (2026-10-01) reported participation down q/q across men, women and youth.",
+    "Q3 2026 release not yet published: Trading Economics calendar lists 2026-12-31 06:00 GMT (page copy 2026-12-26). Q3 2026 non-oil GDP grew 2.8% y/y and seasonally adjusted GDP rose 2.3% q/q."
+   ],
+   "sources": [
+    "https://www.stats.gov.sa/documents/20117/2435273/Labor+Market+Statistics-+Q2+2026-EN+(1).pdf/6ac2a808-12b0-87f7-8092-9d20f125d30f?t=1790752696890",
+    "https://www.stats.gov.sa/documents/d/guest/lms-q3_2025-en-pdf",
+    "https://www.arabnews.com/node/2638289",
+    "https://gulfnews.com/amp/story/world%2Fgulf%2Fsaudi%2Fsaudi-unemployment-falls-to-64-in-q1-2026-1.500592445",
+    "https://www.arabnews.pk/node/2617406",
+    "https://tradingeconomics.com/saudi-arabia/unemployment-rate",
+    "https://tradingeconomics.com/saudi-arabia/unemployment-rate/news/588098",
+    "https://enterpriseam.com/ksa/2026/10/01/first-wartime-labor-data-womens-employment-stalls-as-participation-slips/",
+    "https://vision2030.ai/analysis/saudi-labour-market-q2-2026-unemployment-participation/",
+    "https://www.sab.com/en/corporate/business-insight/2026/october-home/workforce/",
+    "https://www.jadwa.com/sites/default/files/2026-06/Saudi%20labor%20market%20update%202025%20-%20Jun%202026%20-%20EN.pdf",
+    "https://enterpriseam.com/ksa/2026/10/14/saudi-private-sector-grows-to-13-6-mn-with-saudization-concentrated-at-the-top/",
+    "https://saudigazette.com.sa/article/666807/saudi-arabia/gastat-non-oil-activities-post-28-growth-in-q3-2026",
+    "https://www.argaam.com/en/article/articledetail/id/1846443"
+   ]
+  },
+  {
+   "percentiles": [
+    {
+     "percentile": 1,
+     "value": 47.2
+    },
+    {
+     "percentile": 5,
+     "value": 47.8
+    },
+    {
+     "percentile": 10,
+     "value": 48.0
+    },
+    {
+     "percentile": 20,
+     "value": 48.3
+    },
+    {
+     "percentile": 30,
+     "value": 48.45
+    },
+    {
+     "percentile": 40,
+     "value": 48.57
+    },
+    {
+     "percentile": 50,
+     "value": 48.67
+    },
+    {
+     "percentile": 60,
+     "value": 48.77
+    },
+    {
+     "percentile": 70,
+     "value": 48.9
+    },
+    {
+     "percentile": 80,
+     "value": 49.05
+    },
+    {
+     "percentile": 90,
+     "value": 49.3
+    },
+    {
+     "percentile": 95,
+     "value": 49.55
+    },
+    {
+     "percentile": 99,
+     "value": 50.2
+    }
+   ],
+   "rationale": "Resolution: the Saudi total (both sexes) LFPR for Q3 2026 from the key indicators table of GASTAT's first 'Labor Market Statistics - Q3 2026' release, scheduled for 31 Dec 2026. It is not yet published: Trading Economics' calendar (copy retrieved 26 Dec 05:40 UTC) shows Q3 2026 as pending, and English and Arabic news searches found no release or leak.\n\nThree anchor numbers: (1) latest value 48.7%; (2) it refers to Q2 2026 (April-June); (3) typical one-quarter move is about 0.3-0.5 pt. Quarterly changes since Q2 2025 were -0.2, +0.5, -0.5, -0.3. The longer history I recall from memory (not re-verified here) has occasional swings of 1-2 pt, including a 2.1 pt drop in Q2 2025.\n\nCentre: 48.65-48.7. Downward pulls: the year-on-year drift was -0.5 pt at Q2 2026, which applied to Q3 2025's 49.0 gives about 48.5; Q3 2025 fell 0.2 on a 0.8 pt drop in female participation; and Q3 2026 saw a regional-conflict shock (GDP -3.2% y/y on oil, though non-oil activities grew 2.8%). Upward pulls: Q2 2026 is the lowest reading in the current series, so some survey-noise reversion is plausible, and from memory Q3 rose in 2021, 2022 and 2024. These roughly offset, so I keep the median essentially at the last value with a slight downward lean.\n\nWidth: core SD about 0.45-0.5 pt with fatter tails (1st/99th at 47.2/50.2) to allow for a jump like Q2 2025 or Q4 2025's +0.5.\n\nNot found: no analyst preview, prediction market or leading indicator specific to Saudi participation in Q3 2026. Blocked: the bare GASTAT Q2 2026 PDF URL and the GASTAT Labor Market Statistics landing page could not be fetched; I read the Q2 PDF via a search-result URL instead.\n\nWhat would change my mind: the release itself, or evidence of a methodology or weighting change in the Q3 survey.",
+   "key_evidence": [
+    "Q2 2026 (GASTAT release, published 30 Sep 2026): Saudi LFPR 48.7% total, 63.9% male, 33.7% female; down 0.3 pt q/q and 0.5 pt y/y.",
+    "Recent series: Q3 2024 51.5, Q2 2025 49.2, Q3 2025 49.0, Q4 2025 49.5, Q1 2026 49.0, Q2 2026 48.7; q/q moves of -0.2, +0.5, -0.5, -0.3.",
+    "Q3 2025 (GASTAT Q3 2025 release): total fell 0.2 pt from Q2, with female down 0.8 pt to 33.7 and male up 0.3 pt to 64.3 — the only Q2-to-Q3 observation since the mid-2025 level shift.",
+    "Q3 2026 macro backdrop: real GDP -3.2% y/y on a sharp oil-sector drop (Forbes Middle East), non-oil activities +2.8% (Sabq); AGSI (30 Sep 2026) says the labour-market effect of the recent attacks is still unclear.",
+    "As of 26 Dec 2026 05:40 UTC, Trading Economics lists the Q3 2026 Saudi labour release as scheduled for 31 Dec 2026 with no actual value; no early publication found.",
+    "Q2 2026 Saudi employment-to-population ratio 45.5% (45.8% in Q1) and Saudi unemployment 6.5% (6.4% in Q1): participation and employment both edged down."
+   ],
+   "sources": [
+    "https://www.stats.gov.sa/documents/20117/2435273/Labor+Market+Statistics-+Q2+2026-EN+(1).pdf/6ac2a808-12b0-87f7-8092-9d20f125d30f?t=1790752696890",
+    "https://www.stats.gov.sa/documents/d/guest/lms-q3_2025-en-pdf",
+    "https://saudigazette.com.sa/article/660149/saudi-arabia/unemployment-rate-among-saudis-drops-to-72-in-4q-2025",
+    "https://tradingeconomics.com/saudi-arabia/unemployment-rate",
+    "https://enterpriseam.com/ksa/2026/10/01/first-wartime-labor-data-womens-employment-stalls-as-participation-slips/",
+    "https://agsi.org/analysis/saudi-labor-market-holds-firm-in-face-of-regional-conflict/",
+    "https://vision2030.ai/analysis/saudi-labour-market-q2-2026-unemployment-participation/",
+    "https://www.sab.com/en/corporate/business-insight/2026/october-home/workforce/",
+    "https://www.argaam.com/en/article/articledetail/id/1940210",
+    "https://www.forbesmiddleeast.com/industry/economy/saudi-arabias-gdp-shrinks-32-in-q3-as-oil-activity-slumps"
+   ]
+  },
+  {
+   "percentiles": [
+    {
+     "percentile": 1,
+     "value": 46.8
+    },
+    {
+     "percentile": 5,
+     "value": 47.6
+    },
+    {
+     "percentile": 10,
+     "value": 47.95
+    },
+    {
+     "percentile": 20,
+     "value": 48.25
+    },
+    {
+     "percentile": 30,
+     "value": 48.42
+    },
+    {
+     "percentile": 40,
+     "value": 48.54
+    },
+    {
+     "percentile": 50,
+     "value": 48.64
+    },
+    {
+     "percentile": 60,
+     "value": 48.74
+    },
+    {
+     "percentile": 70,
+     "value": 48.86
+    },
+    {
+     "percentile": 80,
+     "value": 49.02
+    },
+    {
+     "percentile": 90,
+     "value": 49.3
+    },
+    {
+     "percentile": 95,
+     "value": 49.6
+    },
+    {
+     "percentile": 99,
+     "value": 50.3
+    }
+   ],
+   "rationale": "Resolution: Saudi (total, both sexes) LFPR for Q3 2026 from the key indicators table of GASTAT's first \"Labor Market Statistics - Q3 2026\" release. Not yet published: Trading Economics' calendar (stored copy 26 Dec 05:40 UTC) lists Q3 for 31 Dec 2026 with actual blank, and searches found no Q3 2026 coverage. GASTAT's statistics page and Q2 2026 PDF were blocked for me, so Q2 2026 figures come from secondary reports of that release, which agree with each other.\n\nThree numbers. Latest value: 48.7%. Period: Q2 2026 (April-June). Typical one-quarter move: the current series runs 51.5 (Q3 2024), 51.1, 51.3, 49.2, 49.0, 49.5, 49.0, 48.7, so changes of -0.4, +0.2, -2.1, -0.2, +0.5, -0.5, -0.3. The typical move is about 0.3-0.5pp, with one 2.1pp break (Q2 2025). From memory, not re-checked, the pre-2025 series had several 1-1.7pp quarterly moves.\n\nCentre: Q2 2026 was down 0.5pp y/y; applying that to Q3 2025's 49.0 gives about 48.5. Carrying 48.7 forward with last year's Q2-to-Q3 change (-0.2) also gives 48.5. Against that, Q3 usually brings graduate entry: Saudi unemployment rose 6.8 to 7.5 in Q3 2025, and earlier Q2-to-Q3 participation changes (from memory) were more often positive. An employment-to-population ratio of 45.2-45.5 with unemployment of 6.8-7.2% implies 48.5-49.0. Median about 48.6.\n\nContext: the Iran war and September strikes on Saudi infrastructure fell in Q3, but the September non-oil PMI was 55.3 (seven-month high) and Q3 non-oil growth accelerated, so I make no large war adjustment.\n\nWidth: core SD about 0.45pp plus a fat-tail component for level shifts like Q2 2025, giving a 10-90 range of 47.95-49.3 and 1-99 of 46.8-50.3. No market, consensus or analyst projection for this figure was found.\n\nWhat would change my mind: a published Q3 release, a GASTAT methodology or population re-weighting note, or Q3 administrative data showing a sharp move in Saudi employment.",
+   "key_evidence": [
+    "Q2 2026 (published 30 Sep 2026): Saudi LFPR 48.7%, down 0.3pp q/q and 0.5pp y/y; males 63.9%, females 33.7%; Saudi unemployment 6.5%; employment-to-population 45.5%.",
+    "Current-series history: Q3 2024 51.5, Q4 2024 51.1, Q1 2025 51.3 (derived from the reported y/y changes), Q2 2025 49.2, Q3 2025 49.0, Q4 2025 49.5, Q1 2026 49.0, Q2 2026 48.7.",
+    "Q3 2025 release table: from Q2 to Q3 2025 Saudi LFPR went 49.2 to 49.0 (males 64.0 to 64.3, females 34.5 to 33.7), unemployment 6.8 to 7.5, employment-to-population 45.9 to 45.3.",
+    "Trading Economics calendar (stored copy 26 Dec 2026 05:40 UTC): Q3 2026 release listed for 31 Dec 2026 06:00 GMT, actual blank, so not yet published.",
+    "Riyad Bank PMI for September 2026 was 55.3, the highest since February; Q3 2026 non-oil growth accelerated (1.9% flash estimate) despite the Iran war and September strikes on Saudi infrastructure.",
+    "AGSI on Q2 2026: Saudi employment rose by 34,000 while non-Saudi employment fell by 17,000; participation and employment-to-population \"edged lower but not significantly so\"."
+   ],
+   "sources": [
+    "https://www.stats.gov.sa/documents/d/guest/lms-q3_2025-en-pdf",
+    "https://stats.gov.sa/en/w/news/93",
+    "https://www.arabnews.pk/business/saudi-arabia-unemployment-falls-to-3-as-labor-market-expands-3002761",
+    "https://vision2030.ai/analysis/saudi-labour-market-q2-2026-unemployment-participation/",
+    "https://www.sab.com/en/corporate/business-insight/2026/october-home/workforce/",
+    "https://enterpriseam.com/ksa/2026/10/01/first-wartime-labor-data-womens-employment-stalls-as-participation-slips/",
+    "https://agsi.org/analysis/saudi-labor-market-holds-firm-in-face-of-regional-conflict/",
+    "https://saudigazette.com.sa/article/660149/saudi-arabia/unemployment-rate-among-saudis-drops-to-72-in-4q-2025",
+    "https://saudigazette.com.sa/article/664998/saudi-arabia/saudi-arabias-unemployment-rate-drops-to-65-in-q2-2026",
+    "https://tradingeconomics.com/saudi-arabia/unemployment-rate",
+    "https://tradingeconomics.com/saudi-arabia/unemployment-rate/news/588098",
+    "https://www.argaam.com/en/article/articledetail/id/1940210",
+    "https://www.argaam.com/en/article/articledetail/id/1846443",
+    "https://www.jadwa.com/sites/default/files/2026-06/Saudi%20labor%20market%20update%202025%20-%20Jun%202026%20-%20EN.pdf",
+    "https://ent.news/2026/11/1374.pdf"
+   ]
+  }
+ ]
+}
