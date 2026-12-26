@@ -261,6 +261,18 @@
    "tournament": "33121",
    "type": "binary",
    "url": "https://www.metaculus.com/questions/47258"
+  },
+  "47505": {
+   "close_time": "2026-12-26T06:00:00+00:00",
+   "first_seen": "2026-12-26T03:15:28+00:00",
+   "open_time": "2026-12-26T03:00:00+00:00",
+   "post_id": 47259,
+   "resolve_time": "2026-12-31T00:00:00+00:00",
+   "status": "waiting",
+   "title": "What will South Korea's Manufacturing Average Capacity Utilization Rate be for November 2026, as first published by the Ministry of Data and Statistics?",
+   "tournament": "33121",
+   "type": "numeric",
+   "url": "https://www.metaculus.com/questions/47259"
   }
  }
 }
