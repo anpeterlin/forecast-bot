@@ -3,23 +3,23 @@
   "budget_usd": 100.0,
   "cycle_end": "2027-01-25",
   "cycle_start": "2026-12-25",
-  "extra_passes_usd": 2.12,
-  "extra_passes_used": 1,
+  "extra_passes_usd": 3.33,
+  "extra_passes_used": 2,
   "last_resort_usd": 0.0,
-  "total_usd": 2.12
+  "total_usd": 3.33
  },
  "baseline_points_by_type": {},
  "by_status": {
   "missed": 1,
-  "posted": 20
+  "posted": 21
  },
- "checked": "2026-12-26T05:50:58+00:00",
- "closed_answered": 19,
- "closed_questions": 20,
- "coverage_percent": 95.0,
+ "checked": "2026-12-26T11:53:12+00:00",
+ "closed_answered": 20,
+ "closed_questions": 21,
+ "coverage_percent": 95.2,
  "metaculus_scores": {},
  "minutes_from_open_to_posted": {
-  "mean": 73.41,
+  "mean": 69.98,
   "worst": 119.3
  },
  "missed_ids": [
@@ -33,7 +33,7 @@
    "name": "ACX 2026 Prediction Contest",
    "prize_pool_usd": 10000.0,
    "questions": 33,
-   "share_of_window_gone": 0.98
+   "share_of_window_gone": 0.99
   },
   {
    "bots_ranked": true,
@@ -45,7 +45,7 @@
    "share_of_window_gone": 0.51
   }
  ],
- "questions_seen": 21,
+ "questions_seen": 22,
  "resolved_and_scored": 0,
- "updated": "2026-12-26T05:50:58+00:00"
+ "updated": "2026-12-26T11:53:12+00:00"
 }
