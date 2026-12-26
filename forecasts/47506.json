@@ -243,6 +243,90 @@
     "https://www.jadwa.com/sites/default/files/2026-06/Saudi%20labor%20market%20update%202025%20-%20Jun%202026%20-%20EN.pdf",
     "https://ent.news/2026/11/1374.pdf"
    ]
+  },
+  {
+   "percentiles": [
+    {
+     "percentile": 1,
+     "value": 47.0
+    },
+    {
+     "percentile": 5,
+     "value": 47.8
+    },
+    {
+     "percentile": 10,
+     "value": 48.1
+    },
+    {
+     "percentile": 20,
+     "value": 48.35
+    },
+    {
+     "percentile": 30,
+     "value": 48.5
+    },
+    {
+     "percentile": 40,
+     "value": 48.6
+    },
+    {
+     "percentile": 50,
+     "value": 48.7
+    },
+    {
+     "percentile": 60,
+     "value": 48.8
+    },
+    {
+     "percentile": 70,
+     "value": 48.9
+    },
+    {
+     "percentile": 80,
+     "value": 49.05
+    },
+    {
+     "percentile": 90,
+     "value": 49.3
+    },
+    {
+     "percentile": 95,
+     "value": 49.6
+    },
+    {
+     "percentile": 99,
+     "value": 50.3
+    }
+   ],
+   "rationale": "Resolution: Saudi (total, both sexes) LFPR for Q3 2026 from the key indicators table of GASTAT's first \"Labor Market Statistics – Q3 2026\" release, scheduled 31 Dec 2026. I found no sign it has been published yet (last year's Q3 release came out 29 Dec); the GASTAT statistics page itself rejected my fetch, so this rests on news searches.\n\nThree anchor numbers: (1) latest value 48.7%; (2) it refers to Q2 2026 (published 30 Sep 2026); (3) typical one-quarter move is about 0.3-0.5pp. Recent series: Q3'24 51.5, Q4'24 51.1, Q1'25 51.3, Q2'25 49.2, Q3'25 49.0, Q4'25 49.5, Q1'26 49.0, Q2'26 48.7. Quarterly changes: -0.4, +0.2, -2.1, -0.2, +0.5, -0.5, -0.3. The -2.1 drop in Q2 2025 shows fat tails are real.\n\nQ2-to-Q3 seasonality is mixed: +0.7 in 2024, -0.2 in 2025 (women -0.8, men +0.3). No reliable seasonal sign, so I centre on the last value.\n\nDirectional evidence roughly cancels. Downward: a year-long drift (-0.5pp y/y at Q2), war-related disruption since late February 2026, Q3 real GDP -3.2% y/y, and participation slipping across all groups in Q2. Upward: non-oil activity grew 2.8% in Q3, PMIs returned to pre-conflict range, and Saudis in private-sector employment rose from about 2.65m (June) to 2.69m (end Q3). The most acute disruption (October airport attacks, November SANED wage support) falls after Q3.\n\nMedian 48.7 with a very slight lean to the downside in the lower body; 10-90 range 48.1-49.3 (SD about 0.45), with tails widened to 47.0 and 50.3 for methodology or population-estimate shifts like the Q2 2025 break.\n\nNo prediction market or analyst consensus exists for this specific figure; Trading Economics only forecasts the overall unemployment rate (3.1%).\n\nWhat would change my mind: an early release, or Q3 register-based data showing a sharp change in Saudi employment.",
+   "key_evidence": [
+    "Q2 2026 Saudi LFPR 48.7% (GASTAT, published 30 Sep 2026), down 0.3pp q/q and 0.5pp y/y; males 63.9%, females 33.7%",
+    "Recent series: Q3'24 51.5, Q4'24 51.1, Q1'25 51.3, Q2'25 49.2, Q3'25 49.0, Q4'25 49.5, Q1'26 49.0, Q2'26 48.7; quarterly moves typically 0.2-0.5pp with one -2.1pp outlier",
+    "Q2-to-Q3 change was +0.7pp in 2024 and -0.2pp in 2025, so no consistent seasonal direction",
+    "Q3 2026: real GDP -3.2% y/y but non-oil +2.8%; PMIs back to pre-conflict range (war began late Feb 2026)",
+    "Saudis in private sector about 2.65m at end June 2026 and 2.69m by end Q3 2026 (MHRSD indicators, late Nov 2026)",
+    "As of 26 Dec 2026 no Q3 2026 release found; scheduled 31 Dec 2026 (Q3 2025 release came 29 Dec 2025)"
+   ],
+   "sources": [
+    "https://www.stats.gov.sa/documents/20117/2435273/Labor+Market+Statistics-+Q2+2026-EN+(1).pdf",
+    "https://www.spa.gov.sa/en/N2549792",
+    "https://www.stats.gov.sa/documents/d/guest/lms-q4_2025_pr_en-press-release-1-pdf",
+    "https://enterpriseam.com/ksa/2026/10/01/first-wartime-labor-data-womens-employment-stalls-as-participation-slips/",
+    "https://www.arabnews.com/business/saudi-arabia-unemployment-falls-to-3-as-labor-market-expands-3003872",
+    "https://www.thecapitalsa.com/p/saudi-saned-wage-support-private-sector-war-layoffs",
+    "https://news.jkn.co.kr/editions/arabic/post/1125191",
+    "https://www.aleqt.com/2024/12/31/article_2754921.html",
+    "https://tradingeconomics.com/saudi-arabia/unemployment-rate"
+   ]
   }
+ ],
+ "api_passes": 1,
+ "api_model": "claude-fable-5-2",
+ "pass_sources": [
+  "session",
+  "session",
+  "session",
+  "api"
  ]
 }

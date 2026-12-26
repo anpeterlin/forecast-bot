@@ -7,6 +7,14 @@
    "question_id": 47505,
    "usd": 2.1223,
    "used": true
+  },
+  {
+   "at": "2026-12-26T09:57:19+00:00",
+   "error": null,
+   "model": "claude-fable-5-2",
+   "question_id": 47506,
+   "usd": 1.2081,
+   "used": true
   }
  ],
  "questions": {
@@ -290,9 +298,11 @@
    "close_time": "2026-12-26T12:00:00+00:00",
    "first_seen": "2026-12-26T09:13:22+00:00",
    "open_time": "2026-12-26T09:00:00+00:00",
+   "passes": 4,
    "post_id": 47260,
+   "posted_at": "2026-12-26T09:56:14+00:00",
    "resolve_time": "2027-01-02T00:00:00+00:00",
-   "status": "waiting",
+   "status": "posted",
    "title": "What labour force participation rate for Saudi nationals will GASTAT report for Q3 2026?",
    "tournament": "33121",
    "type": "numeric",
