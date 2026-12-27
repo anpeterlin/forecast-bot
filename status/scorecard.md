@@ -1,6 +1,6 @@
 # Scorecard
 
-Written by the posting job. Last updated 2026-12-27T00:34:41+00:00.
+Written by the posting job. Last updated 2026-12-27T06:36:12+00:00.
 
 ## Coverage
 
@@ -21,4 +21,4 @@ Open now on Metaculus with prize money. Read each one's rules before entering: w
 | Id | Tournament | Prize pool | Bots ranked | Forecasting ends | Share of its window gone | Questions |
 |---|---|---|---|---|---|---|
 | 32880 | ACX 2026 Prediction Contest | $10,000 | no | 2027-01-01 | 99% | 33 |
-| 33016 | Animal Futures Tournament | $3,400 | yes | 2027-07-01 | 51% | 21 |
+| 33016 | Animal Futures Tournament | $3,400 | yes | 2027-07-01 | 52% | 21 |
