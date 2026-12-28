@@ -704,7 +704,7 @@
    "open_time": "2026-12-28T11:52:44+00:00",
    "post_id": 47369,
    "resolve_time": "2027-01-08T06:00:00+00:00",
-   "status": "waiting",
+   "status": "missed",
    "title": "What will TSMC's consolidated net revenue for December 2026 be, in NT$ billions?",
    "tournament": "minibench",
    "type": "numeric",
@@ -745,6 +745,18 @@
    "tournament": "minibench",
    "type": "numeric",
    "url": "https://www.metaculus.com/questions/47372"
+  },
+  "47618": {
+   "close_time": "2026-12-28T17:59:47+00:00",
+   "first_seen": "2026-12-28T15:14:13+00:00",
+   "open_time": "2026-12-28T14:59:47+00:00",
+   "post_id": 47373,
+   "resolve_time": "2027-01-08T18:00:00+00:00",
+   "status": "waiting",
+   "title": "Will Judge John L. Kane sentence Mohamed Sabry Soliman to life in prison plus 50 years?",
+   "tournament": "minibench",
+   "type": "binary",
+   "url": "https://www.metaculus.com/questions/47373"
   }
  }
 }
