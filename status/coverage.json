@@ -777,6 +777,18 @@
    "tournament": "minibench",
    "type": "binary",
    "url": "https://www.metaculus.com/questions/47374"
+  },
+  "47620": {
+   "close_time": "2026-12-28T20:48:35+00:00",
+   "first_seen": "2026-12-28T17:50:36+00:00",
+   "open_time": "2026-12-28T17:48:35+00:00",
+   "post_id": 47375,
+   "resolve_time": "2027-01-09T00:00:00+00:00",
+   "status": "waiting",
+   "title": "How many separate Saudi-led coalition interception announcements will Saudi Arabia's SPA publish dated 7 or 8 January 2027?",
+   "tournament": "minibench",
+   "type": "discrete",
+   "url": "https://www.metaculus.com/questions/47375"
   }
  }
 }
