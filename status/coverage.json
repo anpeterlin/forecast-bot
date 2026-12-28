@@ -26,6 +26,33 @@
    "posted": true,
    "question_id": 47587,
    "usd": 3.2813
+  },
+  {
+   "at": "2026-12-28T04:20:26+00:00",
+   "error": null,
+   "model": "claude-fable-5-2",
+   "passes": 2,
+   "posted": true,
+   "question_id": 47588,
+   "usd": 4.6332
+  },
+  {
+   "at": "2026-12-28T04:24:09+00:00",
+   "error": null,
+   "model": "claude-fable-5-2",
+   "passes": 2,
+   "posted": true,
+   "question_id": 47589,
+   "usd": 5.0662
+  },
+  {
+   "at": "2026-12-28T04:26:25+00:00",
+   "error": null,
+   "model": "claude-fable-5-2",
+   "passes": 2,
+   "posted": true,
+   "question_id": 47590,
+   "usd": 3.9613
   }
  ],
  "questions": {
@@ -341,10 +368,17 @@
   "47588": {
    "close_time": "2026-12-28T04:55:45+00:00",
    "first_seen": "2026-12-28T02:20:12+00:00",
+   "last_resort": {
+    "cost_usd": 4.6332,
+    "model": "claude-fable-5-2",
+    "passes": 2
+   },
    "open_time": "2026-12-28T01:55:45+00:00",
+   "passes": 2,
    "post_id": 47343,
+   "posted_at": "2026-12-28T04:18:42+00:00",
    "resolve_time": "2027-01-08T05:00:00+00:00",
-   "status": "waiting",
+   "status": "posted",
    "title": "Will NASA hold the Artemis III short-stack tanking test news conference on January 7, 2027, as scheduled?",
    "tournament": "minibench",
    "type": "binary",
@@ -353,10 +387,17 @@
   "47589": {
    "close_time": "2026-12-28T05:03:09+00:00",
    "first_seen": "2026-12-28T02:20:12+00:00",
+   "last_resort": {
+    "cost_usd": 5.0662,
+    "model": "claude-fable-5-2",
+    "passes": 2
+   },
    "open_time": "2026-12-28T02:03:09+00:00",
+   "passes": 2,
    "post_id": 47344,
+   "posted_at": "2026-12-28T04:18:42+00:00",
    "resolve_time": "2027-01-07T10:00:00+00:00",
-   "status": "waiting",
+   "status": "posted",
    "title": "What will Eurostat's first estimate of euro area annual industrial producer price inflation (domestic market, total industry) for November 2026 be?",
    "tournament": "minibench",
    "type": "numeric",
@@ -365,10 +406,17 @@
   "47590": {
    "close_time": "2026-12-28T05:03:46+00:00",
    "first_seen": "2026-12-28T02:20:12+00:00",
+   "last_resort": {
+    "cost_usd": 3.9613,
+    "model": "claude-fable-5-2",
+    "passes": 2
+   },
    "open_time": "2026-12-28T02:03:46+00:00",
+   "passes": 2,
    "post_id": 47345,
+   "posted_at": "2026-12-28T04:18:42+00:00",
    "resolve_time": "2027-01-07T14:00:00+00:00",
-   "status": "waiting",
+   "status": "posted",
    "title": "What will be the advance seasonally adjusted initial unemployment claims figure for the week ending January 2, 2027?",
    "tournament": "minibench",
    "type": "numeric",
@@ -385,6 +433,18 @@
    "tournament": "minibench",
    "type": "multiple_choice",
    "url": "https://www.metaculus.com/questions/47346"
+  },
+  "47592": {
+   "close_time": "2026-12-28T07:12:25+00:00",
+   "first_seen": "2026-12-28T04:18:42+00:00",
+   "open_time": "2026-12-28T04:12:25+00:00",
+   "post_id": 47347,
+   "resolve_time": "2027-01-08T23:00:00+00:00",
+   "status": "waiting",
+   "title": "Wolves v Everton, FA Cup third round (8 January 2027): what will the result be at the end of 90 minutes?",
+   "tournament": "minibench",
+   "type": "multiple_choice",
+   "url": "https://www.metaculus.com/questions/47347"
   }
  }
 }

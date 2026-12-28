@@ -1,0 +1,50 @@
+{
+ "question_id": 47588,
+ "type": "binary",
+ "created_at": "2026-12-28T04:20:26+00:00",
+ "written_by": "last-resort forecaster in the posting job",
+ "model": "claude-fable-5-2",
+ "passes": [
+  {
+   "probability_yes_percent": 45,
+   "rationale": "Resolution needs a NASA briefing on the short-stack tanking campaign to begin on Jan 7, 2027 ET; a slip to Jan 8 or later is NO. The briefing is a follow-on to the Jan 6 tanking test, so the question is mostly whether tanking is attempted on Jan 6.\n\nCurrent state: nasa.gov/live (updated Dec 27) still lists rollout Dec 28 6 a.m., tanking Jan 6 7 a.m., and the news conference Jan 7 1 p.m. No delay reports as of ~03:35 UTC Dec 28; NASA's last post said first motion was still planned for 6 a.m. Monday. No shutdown risk (CR runs to March 19, 2027). I found no prediction market on this.\n\nBase rate: SLS tanking dates announced a week or more ahead have held to the exact day only about 1-2 times in 5 (Artemis I WDR-1 held; Apr 9, Jun 19 and Sep 17, 2022 slipped; Artemis II WDR slipped Jan 31 to Feb 2 for cold weather). For Artemis II the post-test briefing was only announced the day before and followed the slipped test, so briefings track the test, not the original calendar.\n\nInside view: only 9 days between rollout and tanking, across New Year's, versus 14-17 days in prior campaigns. That is tight, though a short stack (no Orion or upper stage) needs fewer pad connections and NASA set the date knowing the holiday. Rollout itself has usually gone on the target day. January tanking carries cold/lightning constraint risk (41°F rule), unforecastable 9 days out. Inside view gives roughly 70% for tanking on Jan 6; blending with the ~40% base rate gives ~52%.\n\nGiven a Jan 6 attempt, a Jan 7 briefing is likely (~88%): a completed or terminated test still gets a briefing, and a scrub/status briefing counts. The main leak is a scrub with a next-day retry pushing the briefing to Jan 8. A Jan 7 briefing despite a slipped test adds ~1%.\n\nNet: about 45%.\n\nWhat would change my mind: a clean rollout on Dec 28 and a NASA post-arrival update reaffirming Jan 6 would move me to ~55%; any rollout slip beyond a day, or a cold-front forecast for Jan 5-6, would move me toward 25-30%.",
+   "key_evidence": [
+    "Dec 27, 2026: nasa.gov/live still lists rollout Dec 28 6 a.m., tanking coverage Jan 6 7 a.m., news conference Jan 7 1 p.m. EST",
+    "Dec 22-23, 2026: NASA advisory caveats that rollout and tanking timing may change for technical preparations or weather",
+    "Dec 27-28, 2026: NASA post says first motion still planned for 6 a.m. ET Dec 28; no delay reports found as of ~03:35 UTC Dec 28",
+    "Jan 30 - Feb 3, 2026: Artemis II WDR slipped from Jan 31 to Feb 2 for cold weather; briefing was announced Feb 2 and held Feb 3, following the test",
+    "2022: Artemis I tanking dates announced a week or more ahead mostly slipped (Apr 9, Jun 19 to 20, Sep 17 to 21); only the first WDR began on its announced date",
+    "Dec 12, 2026: continuing resolution funds NASA through March 19, 2027, so no shutdown risk to the briefing"
+   ],
+   "sources": [
+    "https://www.nasa.gov/blogs/artemis/",
+    "https://www.nasa.gov/live",
+    "https://www.nasa.gov/blogs/missions/2026/12/23/nasa-advances-artemis-iii-rocket-test-preparations-spacecraft-build/",
+    "https://www.nasa.gov/news-release/nasa-sets-artemis-iii-short-stack-rollout-tanking-test-coverage/",
+    "https://www.nasa.gov/news-release/nasa-to-discuss-early-results-of-artemis-ii-wet-dress-rehearsal/",
+    "https://www.nasa.gov/blogs/missions/2026/01/30/nasa-updates-artemis-ii-wet-dress-rehearsal-launch-opportunities/",
+    "https://www.nasaspaceflight.com/2026/02/artemis-ii-wdr-critical-milestone-launch/",
+    "https://spacepolicyonline.com/news/whats-happening-in-space-policy-december-27-2026-january-3-2027/",
+    "https://governmentshutdowntracker.com/appropriations-tracker/",
+    "https://www.world-today-news.com/nasa-rolls-artemis-iii-sls-core-stage-pad-39b/"
+   ]
+  },
+  {
+   "probability_yes_percent": 44,
+   "rationale": "Resolution needs a NASA briefing on the short-stack tanking campaign to begin on Jan 7, 2027 ET. It is a post-test briefing scheduled about 30 hours after tanking starts, so the outcome is essentially \"does tanking happen on Jan 6 and not spill into a re-attempt\".\n\nCurrent state: NASA Live (updated Dec 27) still lists rollout Dec 28 6am, tanking coverage Jan 6 7am, news conference Jan 7 1pm. NASA's Dec 23 blog shows platforms retracted and engineering tests complete. Rollout weather looks mostly benign. No shutdown risk (CR runs to Mar 19, 2027). I could not confirm the rollout itself, which starts after forecasts close.\n\nBase rate: SLS fueling tests with dates set a week or more ahead have slipped about half the time. From memory, the Artemis I Sept 2022 cryo demo moved Sept 17 to 21, and Artemis I WDR attempts in April 2022 scrubbed repeatedly. Confirmed in this pass: the Artemis II WDR moved Jan 31 to Feb 2, 2026 for cold weather, and its briefing followed the test. That gives roughly 50% that tanking occurs on Jan 6.\n\nAdjustments:\n- Positive: the short stack is simpler (no Orion or upper stage), the Dec 28 rollout date has held since Dec 9, and NASA is emphasising cadence.\n- Negative: only nine days of pad flow across New Year's, first cryogenic use of redesigned quick disconnects, January cold-front limits on tanking, and NASA's explicit \"subject to change\" caveat.\n\nConditional on tanking starting Jan 6, I put about 85–88% on the briefing still happening Jan 7; a mid-test scrub with a next-day retry would likely push it. If tanking slips even one day, the briefing almost certainly moves and resolves NO.\n\nCombined: about 0.5 × 0.87 ≈ 0.44.\n\nWhat would change my mind: a rollout slip or pad connection problems would push this down sharply; a clean rollout and on-time call to stations around Jan 4–5 would push it to 75% or more.",
+   "key_evidence": [
+    "Dec 27, 2026: NASA Live page still lists the tanking news conference for Thursday Jan 7 at 1 p.m. ET, tanking coverage Jan 6 at 7 a.m., rollout Dec 28 at 6 a.m.",
+    "Dec 23, 2026: NASA Artemis blog reports platforms retracted and core stage/booster engineering tests complete ahead of rollout; no slip announced.",
+    "Dec 22, 2026: NASA advisory caveats that rollout and tanking timing may change for technical preparations or weather.",
+    "Jan 30, 2026: Artemis II wet dress rehearsal tanking slipped from Jan 31 to Feb 2 for cold weather; tanking requires a 24-hour average temperature of at least 41.4F.",
+    "Dec 11, 2026: Continuing resolution funds the government through Mar 19, 2027, so no shutdown risk to the briefing.",
+    "Schedule leaves only nine days between rollout and tanking, across New Year's, with first cryogenic use of redesigned quick disconnect hardware."
+   ],
+   "sources": [
+    "https://www.nasa.gov/blogs/artemis/",
+    "https://www.nasa.gov/live",
+    "https://www.nasa.gov/blogs/missions/2026/12/23/nasa-advances-artemis-iii-rocket-test-preparations-spacecraft-build/"
+   ]
+  }
+ ]
+}

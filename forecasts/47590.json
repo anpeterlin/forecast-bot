@@ -1,0 +1,156 @@
+{
+ "question_id": 47590,
+ "type": "numeric",
+ "created_at": "2026-12-28T04:26:25+00:00",
+ "written_by": "last-resort forecaster in the posting job",
+ "model": "claude-fable-5-2",
+ "passes": [
+  {
+   "percentiles": [
+    {
+     "percentile": 1,
+     "value": 158
+    },
+    {
+     "percentile": 5,
+     "value": 166
+    },
+    {
+     "percentile": 10,
+     "value": 170
+    },
+    {
+     "percentile": 20,
+     "value": 175
+    },
+    {
+     "percentile": 30,
+     "value": 178
+    },
+    {
+     "percentile": 40,
+     "value": 181
+    },
+    {
+     "percentile": 50,
+     "value": 183.5
+    },
+    {
+     "percentile": 60,
+     "value": 186
+    },
+    {
+     "percentile": 70,
+     "value": 189.5
+    },
+    {
+     "percentile": 80,
+     "value": 194
+    },
+    {
+     "percentile": 90,
+     "value": 201.5
+    },
+    {
+     "percentile": 95,
+     "value": 209
+    },
+    {
+     "percentile": 99,
+     "value": 227
+    }
+   ],
+   "rationale": "Resolution: advance SA initial claims for week ending Jan 2, 2027, from the DOL release on Jan 7, in thousands.\n\nThree anchor numbers: (1) latest value 181k; (2) it refers to the week ending Dec 19, 2026 (Dec 12 was also 181k, 4-week average 184.5k); (3) typical move over two weeks in this series is roughly ±8-10k, and holiday-week advance prints have swung up to about ±20k. The Dec 26 week (out Dec 31) is not yet published, so this is effectively a two-week-ahead forecast.\n\nLevel: pre-disruption trend was about 190-200k (Oct-mid Nov), drifting down; NSA claims run about 17% below a year ago. Since Dec 4, cyberattacks on state UI systems have depressed filings. Texas's portal is still offline (phone only), with NSA claims near 7.9k versus about 16k a year earlier. Maryland, Kansas and Connecticut cannot take new claims and are being estimated; Mississippi reported 0. I put the drag at roughly 8-12k SA. As of Dec 23-25 no restoration dates were given for Texas, Maryland, Kansas or Connecticut, so the base case is that the drag persists into the Jan 2 week.\n\nReference class: New Year's week has printed at or below trend in recent years (204k, 202k, 201k, 208k advance in the last four), roughly 5-10k under surrounding weeks. Last year's comparable week was 207k; applying the recent year-on-year ratio of 0.83-0.90 gives about 172-186k.\n\nOther forecasts: consensus for the Dec 26 week is 185-188k, but consensus has overshot three straight weeks. Kalshi's Dec 26 market implies a median near 181k, with about 32% at or above 185k and 7% at or above 200k. I found no market yet for the Jan 2 week.\n\nMedian about 183-184k. Right skew because a portal reopening (especially Texas) during Dec 27-Jan 2 could release backlogged claims worth +10-20k SA; economists explicitly expect a rebound once systems return. Left tail covers further outages plus holiday seasonal quirks (mid-160s).\n\nWhat would change my mind: a Dec 31 print far from 181k, or news that Texas or other large states reopened online filing (shift up), or more states going offline (shift down). I could not find the 2027 seasonal factors for this week.",
+   "key_evidence": [
+    "DOL release Dec 23, 2026: advance SA initial claims 181,000 for week ending Dec 19, unchanged from Dec 12; 4-week average 184,500; NSA 218,957 vs 264,566 a year earlier.",
+    "Cyberattacks from Dec 4, 2026 hit UI systems in at least 17 states (WSJ: close to 40); Texas NSA claims 7,937 for Dec 19 week vs about 16,000 a year earlier; Mississippi reported 0; CT, MD, KS, ME figures were estimates.",
+    "Dec 23-25, 2026: Texas portal still offline with no restoration date (phone filing only); Maryland, Kansas and Connecticut still unable to accept new claims; Connecticut postponed its Dec 22 relaunch.",
+    "Reuters Dec 23 and Citi Dec 17: economists expect claims to rebound once systems are restored and delayed applications are processed.",
+    "Kalshi market for week ending Dec 26 (as of about Dec 23-27): about 54-59% at least 180k, 32-33% at least 185k, 17% at least 190k, 7% at least 200k; consensus 185-188k after three straight overshoots.",
+    "52-week history: New Year's week Jan 3, 2026 was 207k (Dec 27, 2025: 203k); recent SA year-on-year ratio 0.83-0.90 implies about 172-186k."
+   ],
+   "sources": [
+    "https://www.dol.gov/ui/data.pdf",
+    "https://tradingeconomics.com/united-states/jobless-claims",
+    "https://kalshi.com/markets/kxjoblessclaims/weekly-initial-jobless-claims/kxjoblessclaims-26dec31",
+    "https://www.spokesman.com/stories/2026/dec/17/cyberattacks-cloud-decline-in-us-weekly-jobless-cl/",
+    "https://www.investing.com/news/economic-indicators/us-weekly-jobless-claims-unchanged-at-historically-low-levels-5102428",
+    "https://www.dallasnews.com/news/politics/article/texas-unemployment-portal-still-offline-two-days-22595233.php",
+    "https://kiowacountypress.net/content/some-kansans-go-without-unemployment-payments-ahead-holidays-state-recovers-data-breach",
+    "https://www.cnbc.com/2026/12/17/cyberattacks-unemployment-benefits.html",
+    "https://www.washingtonpost.com/business/2026/12/09/unemployment-sites-multiple-states-blocked-by-major-cyberattacks/",
+    "https://antigua.news/2026/12/26/us-jobless-claims-fed-minutes-treasury-auctions-december-2026"
+   ]
+  },
+  {
+   "percentiles": [
+    {
+     "percentile": 1,
+     "value": 156
+    },
+    {
+     "percentile": 5,
+     "value": 165
+    },
+    {
+     "percentile": 10,
+     "value": 169
+    },
+    {
+     "percentile": 20,
+     "value": 174
+    },
+    {
+     "percentile": 30,
+     "value": 177.5
+    },
+    {
+     "percentile": 40,
+     "value": 180.5
+    },
+    {
+     "percentile": 50,
+     "value": 183
+    },
+    {
+     "percentile": 60,
+     "value": 186
+    },
+    {
+     "percentile": 70,
+     "value": 190
+    },
+    {
+     "percentile": 80,
+     "value": 195.5
+    },
+    {
+     "percentile": 90,
+     "value": 204
+    },
+    {
+     "percentile": 95,
+     "value": 211
+    },
+    {
+     "percentile": 99,
+     "value": 227
+    }
+   ],
+   "rationale": "Resolution: advance SA initial claims for week ending Jan 2, 2027, from the DOL release on Jan 7. The Dec 26 figure (due Dec 31) is not yet known, so this is effectively a two-week-ahead forecast through two holiday weeks.\n\nThree anchor numbers: latest value 181k; it refers to the week ending Dec 19, 2026; typical two-week move around New Year is roughly ±10-13k, with past New Year-week consensus misses of 10-20k.\n\nBase rate: the New Year week has printed about 6-20k below the pre-Christmas week in four of the last five years (e.g. 215 → 207 last year). Applying the pre-attack year-on-year ratio (~0.87-0.90) to last year's 207 gives about 180-186.\n\nDecisive complication: AI-driven cyberattacks since Dec 4 hit at least 17 state UI systems. As of Dec 23-24, Texas's portal was still down (phone only; ~8k claims vs ~16k a year ago), and Maryland, Kansas and Connecticut could not take new claims; Mississippi reported 0. Several states are imputed at normal levels, so headline suppression comes mainly from Texas and a few others (NY, GA, NC also fell oddly). Backlogs will add to the count when filing reopens, but timing is unknown and no state has given a date.\n\nScenario mix:\n- Portals stay down through Jan 2 (~50%): about 177, since Texas suppression deepens as seasonal factors expect a January surge.\n- Partial restoration (~25%): about 184.\n- Texas and others reopen with a backlog flush in that week (~25%): about 200, with a tail to 220+.\n\nThis gives a median near 183, mean about 185, right-skewed. Kalshi's market for the prior week (Dec 26) implies a median near 185 and consensus is 185-188; I found no market for the Jan 2 week itself, and could not confirm the 2027 seasonal factor for that week.\n\nWhat would change my mind: news that Texas or Maryland reopen new-claim filing during Dec 28-Jan 2 (shift up 10-20k), or a Dec 26 print far from 181-188.",
+   "key_evidence": [
+    "DOL release Dec 23, 2026: advance SA initial claims 181k for week ending Dec 19 (unchanged), 4-week average 184.5k; NSA 218,957 vs 264,566 a year earlier.",
+    "DOL 52-week table: year-ago pattern was 215 (Dec 20, 2025), 203 (Dec 27), 207 (Jan 3, 2026), 201 (Jan 10) - a dip around New Year.",
+    "Cyberattacks since Dec 4 hit at least 17 state UI systems; Texas reported 7,937 claims for Dec 19 week vs ~16k a year ago; Mississippi reported 0; CT, MD, KS, ME figures are estimates.",
+    "As of Dec 23-24: Texas portal still down (phone filing only, no restoration date); Maryland, Kansas and Connecticut still not accepting new claims; Kansas waived backdating limit.",
+    "Bloomberg Economics (Dec 17) warned delayed applications could cause claims to spike when backlogs clear; Reuters (Dec 23) said economists expect a rise once issues are resolved.",
+    "Kalshi market for the Dec 26 week (fetched Dec 28): 73% at least 180k, 52% at least 185k, 16% at least 190k; consensus for that week 185-188k."
+   ],
+   "sources": [
+    "https://www.dol.gov/ui/data.pdf",
+    "https://kalshi.com/markets/kxjoblessclaims/weekly-initial-jobless-claims/kxjoblessclaims-26dec31",
+    "https://immigration-analytics.com/business-news/jobless-claims-hold-181000-cyberattacks-cloud-data/"
+   ]
+  }
+ ]
+}

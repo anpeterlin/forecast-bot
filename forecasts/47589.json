@@ -1,0 +1,161 @@
+{
+ "question_id": 47589,
+ "type": "numeric",
+ "created_at": "2026-12-28T04:24:09+00:00",
+ "written_by": "last-resort forecaster in the posting job",
+ "model": "claude-fable-5-2",
+ "passes": [
+  {
+   "percentiles": [
+    {
+     "percentile": 1,
+     "value": 12.22
+    },
+    {
+     "percentile": 5,
+     "value": 12.41
+    },
+    {
+     "percentile": 10,
+     "value": 12.5
+    },
+    {
+     "percentile": 20,
+     "value": 12.6
+    },
+    {
+     "percentile": 30,
+     "value": 12.66
+    },
+    {
+     "percentile": 40,
+     "value": 12.71
+    },
+    {
+     "percentile": 50,
+     "value": 12.75
+    },
+    {
+     "percentile": 60,
+     "value": 12.8
+    },
+    {
+     "percentile": 70,
+     "value": 12.85
+    },
+    {
+     "percentile": 80,
+     "value": 12.91
+    },
+    {
+     "percentile": 90,
+     "value": 13.01
+    },
+    {
+     "percentile": 95,
+     "value": 13.1
+    },
+    {
+     "percentile": 99,
+     "value": 13.35
+    }
+   ],
+   "rationale": "Resolution: first-published euro area annual rate for Nov 2026 in Eurostat's 7 Jan 2027 release (domestic PPI, total industry).\n\nThree anchors: latest value 13.1% y/y, referring to October 2026 (index 140.3); typical month-to-month move in the annual rate recently 1-3pp, but here most of November is already determined by national data, so the residual spread is about 0.2pp.\n\nKey correction to the background: the Nov 2025 base was revised. Eurostat's May 2026 release shows Nov-25 at +0.8% m/m (not +0.5%), -1.3% y/y, index 125.1, mainly because France was revised to +2.8% m/m. So holding 13.1% needs about +0.8% m/m, not +0.5%.\n\nBottom-up from national Nov 2026 data (approximate country weights, which reproduce Sept/Oct/Nov-25 aggregates well):\n- Germany 8.1 to 8.5 (+0.4pp, ~27% weight)\n- France home market 8.2 to 7.8 (~16%)\n- Italy domestic 20.6 to 19.4 (~18%)\n- Spain 20.0 to 19.6 (~10.5%)\nThese four (~71%) contribute about -0.22pp. Belgium output prices -0.2% m/m against a +0.8% base (about -0.05pp); Portugal -0.3% m/m, slightly lower y/y; Finland up (small positive). Not yet published: Netherlands (30 Dec), Austria, Ireland, Greece. Refined products fell 9-14% m/m in France, Italy and Spain, so refinery-heavy Netherlands and Greece likely fell against positive bases; Ireland faces a +4.4% base.\n\nSum is roughly -0.35pp, giving ~12.75%. Cross-check via m/m: weighted Nov m/m about +0.5%, and 140.3 x 1.005 / 125.1 gives 12.7-12.8%.\n\nTrading Economics' model forecast is 13.3% (m/m +1.0%); it is not a survey consensus and does not appear to use the national prints, so I give it little weight. No analyst consensus or prediction market was found.\n\nUncertainty: unpublished countries (~20% weight), my approximate weights, October revisions (recent first estimates were revised up 0.1), rounding. SD about 0.18 with somewhat fat tails.\n\nWhat would change my mind: a strongly positive Dutch/Austrian/Greek print, or an upward revision to October, would push toward 13.0+; a sharp Dutch/Greek fall toward 12.5.",
+   "key_evidence": [
+    "Eurostat 3 Dec 2026 release: Oct 2026 euro area domestic PPI +1.7% m/m, +13.1% y/y, index 140.3 (2021=100).",
+    "Eurostat 6 May 2026 release shows Nov 2025 revised to +0.8% m/m, -1.3% y/y, index 125.1 (France Nov-25 +2.8% m/m), so the base effect is larger than the +0.5% in the question background.",
+    "Destatis 18 Dec 2026: Germany Nov PPI +0.4% m/m, +8.5% y/y (Oct 8.1%).",
+    "INSEE 18 Dec 2026: France home market +2.6% m/m, +7.8% y/y (Oct revised 8.1%; Eurostat had 8.2%); refined products -14.1% m/m.",
+    "ISTAT 22 Dec 2026: Italy domestic +0.3% m/m, +19.4% y/y (Oct 20.6%). INE 23 Dec 2026: Spain -0.9% m/m, +19.6% y/y (down 0.5pp).",
+    "Statbel: Belgium Nov output prices -0.2% m/m (Nov-25 base +0.8%); INE Portugal 16 Dec: -0.3% m/m; Trading Economics model forecast for 7 Jan is 13.3%, no survey consensus posted."
+   ],
+   "sources": [
+    "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/4-06052026-ap",
+    "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/4-03122026-ap",
+    "https://www.insee.fr/en/statistiques/9211559",
+    "https://www.ine.es/dyngs/Prensa/IPRI1126.htm",
+    "https://www.teleborsa.it/News/2026/12/22/istat-a-novembre-si-attenua-la-crescita-congiunturale-dei-prezzi-alla-produzione-dell-industria-sul-mercato-interno-41.html",
+    "https://www.destatis.de/EN/Themes/Economy/Prices/Producer-Price-Index-For-Industrial-Products/_node.html",
+    "https://tradingeconomics.com/euro-area/producer-prices-change",
+    "https://eco.sapo.pt/2026/12/16/precos-na-industria-sobem-10-em-novembro-com-energia-a-disparar-378/",
+    "https://statbel.fgov.be/en"
+   ]
+  },
+  {
+   "percentiles": [
+    {
+     "percentile": 1,
+     "value": 12.15
+    },
+    {
+     "percentile": 5,
+     "value": 12.35
+    },
+    {
+     "percentile": 10,
+     "value": 12.45
+    },
+    {
+     "percentile": 20,
+     "value": 12.57
+    },
+    {
+     "percentile": 30,
+     "value": 12.65
+    },
+    {
+     "percentile": 40,
+     "value": 12.71
+    },
+    {
+     "percentile": 50,
+     "value": 12.77
+    },
+    {
+     "percentile": 60,
+     "value": 12.83
+    },
+    {
+     "percentile": 70,
+     "value": 12.9
+    },
+    {
+     "percentile": 80,
+     "value": 12.99
+    },
+    {
+     "percentile": 90,
+     "value": 13.12
+    },
+    {
+     "percentile": 95,
+     "value": 13.25
+    },
+    {
+     "percentile": 99,
+     "value": 13.6
+    }
+   ],
+   "rationale": "Resolution: Eurostat first estimate (7 Jan 2027) of euro area domestic PPI y/y for Nov 2026. Three anchors: latest value 13.1% y/y for October 2026 (index 140.3, 2021=100); the base-month index for Nov 2025 is 125.1 (Eurostat June 2026 release), so the Nov 2025 m/m is now ~+0.8% after revisions, not the +0.5% first print cited in the background; typical nowcast error once big-4 national data are known is ~0.2pt (consensus misses have been 0.1-0.5pt, mostly on the upside).\n\nArithmetic: y/y = 140.3*(1+m)/125.1 - 1, so m=0.5% gives 12.7, 0.8% gives 13.05, 1.0% gives 13.3. Holding 13.1 needs ~0.8% m/m.\n\nNational November data (about 73% of weight): Germany +0.4% m/m (y/y 8.1 to 8.5), France home market +2.6% (y/y 8.1 to 7.8, large base), Italy domestic +0.3% (y/y 20.6 to 19.4), Spain -0.9% (y/y 20.1 to 19.6). Weighted, the big four contribute roughly +0.44-0.48pt to EA m/m, and their y/y changes sum to about -0.2pt. The remaining ~27% (Netherlands, Belgium, Austria, Greece, Portugal, Ireland etc.) is unpublished; refined petroleum fell 9-14% m/m in France/Italy/Spain, so refining-heavy small members likely fell, while Austria and gas/electricity lags push up. I assume others at about 0 to +0.5%, against a Nov 2025 base near +0.8% for that group. That gives EA m/m of ~0.45-0.6% and y/y of ~12.6-12.9, centred near 12.75.\n\nI skew slightly upward because the consensus has undershot nearly every release this year and October could be revised up (September was). Trading Economics' model forecast is 13.3, which I discount: it appears to ignore the revised base, and its October forecast missed by 1.1pt. I found no analyst consensus for the November release yet. The Eurostat release page was unavailable on fetch; figures come from search snippets of the releases.\n\nWhat would change my mind: Dutch/Belgian/Austrian November prints showing strong rises (CBS publishes 30 Dec), a sizeable upward revision to October, or evidence the Nov 2025 index is no longer 125.1.",
+   "key_evidence": [
+    "Eurostat 3 Dec 2026: Oct 2026 EA domestic PPI +1.7% m/m, +13.1% y/y; index 140.3 (2021=100)",
+    "Eurostat 3 Jun 2026 release table: EA index for Nov 2025 = 125.1, implying a base-month m/m of ~+0.8% (Nov 2025 y/y revised from -1.7% to -1.3%)",
+    "Destatis 18 Dec 2026: Germany Nov PPI +0.4% m/m, +8.5% y/y (Oct 8.1%); energy +0.9% m/m",
+    "INSEE 18 Dec 2026: France home market +2.6% m/m, y/y 7.8% after 8.1% (Oct m/m revised 1.3 to 1.2); refined products -14.1% m/m",
+    "Istat 22 Dec 2026: Italy domestic +0.3% m/m, y/y 19.4% after 20.6%; INE 23-24 Dec 2026: Spain -0.9% m/m, y/y 19.6% after 20.1%",
+    "Trading Economics model forecast for the 7 Jan 2027 release is 13.3%; October consensus was 12.6% vs 13.1% actual"
+   ],
+   "sources": [
+    "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/4-03122026-ap",
+    "https://tradingeconomics.com/euro-area/producer-prices-change",
+    "https://www.investing.com/economic-calendar/ppi-935",
+    "https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/12/PD26_447_61241.html",
+    "https://www.insee.fr/en/statistiques/9211559",
+    "https://www.ine.es/dyngs/Prensa/IPRI1126.htm",
+    "https://www.teleborsa.it/News/2026/12/22/istat-a-novembre-si-attenua-la-crescita-congiunturale-dei-prezzi-alla-produzione-dell-industria-sul-mercato-interno-41.html",
+    "https://ec.europa.eu/eurostat/en/web/products-euro-indicators/w/4-03062026-ap",
+    "https://ec.europa.eu/eurostat/web/products-euro-indicators/w/4-06052026-ap"
+   ]
+  }
+ ]
+}
