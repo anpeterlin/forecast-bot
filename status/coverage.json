@@ -668,7 +668,7 @@
    "open_time": "2026-12-28T11:00:45+00:00",
    "post_id": 47366,
    "resolve_time": "2027-01-08T12:00:00+00:00",
-   "status": "waiting",
+   "status": "missed",
    "title": "What will India's maximum all-India power demand met be on 7 January 2027, in GW?",
    "tournament": "minibench",
    "type": "numeric",
@@ -680,7 +680,7 @@
    "open_time": "2026-12-28T11:15:29+00:00",
    "post_id": 47367,
    "resolve_time": "2027-01-08T15:00:00+00:00",
-   "status": "waiting",
+   "status": "missed",
    "title": "Will Los Bronces be under an SMA total-stoppage order authorised by Chile's Second Environmental Tribunal on 8 January 2027?",
    "tournament": "minibench",
    "type": "binary",
@@ -733,6 +733,18 @@
    "tournament": "minibench",
    "type": "multiple_choice",
    "url": "https://www.metaculus.com/questions/47371"
+  },
+  "47617": {
+   "close_time": "2026-12-28T16:52:12+00:00",
+   "first_seen": "2026-12-28T14:16:14+00:00",
+   "open_time": "2026-12-28T13:52:12+00:00",
+   "post_id": 47372,
+   "resolve_time": "2027-01-08T00:00:00+00:00",
+   "status": "waiting",
+   "title": "What will national clinical-laboratory influenza test positivity be for the week ending January 2, 2027 (CDC FluView Week 52)?",
+   "tournament": "minibench",
+   "type": "numeric",
+   "url": "https://www.metaculus.com/questions/47372"
   }
  }
 }
