@@ -828,6 +828,30 @@
    "tournament": "minibench",
    "type": "binary",
    "url": "https://www.metaculus.com/questions/47376"
+  },
+  "47622": {
+   "close_time": "2026-12-29T00:59:17+00:00",
+   "first_seen": "2026-12-28T22:14:00+00:00",
+   "open_time": "2026-12-28T21:59:17+00:00",
+   "post_id": 47377,
+   "resolve_time": "2027-01-08T20:30:00+00:00",
+   "status": "waiting",
+   "title": "Which range will managed-money net positioning in NYMEX WTI crude oil futures fall into in the CFTC Commitments of Traders report released January 8, 2027?",
+   "tournament": "minibench",
+   "type": "multiple_choice",
+   "url": "https://www.metaculus.com/questions/47377"
+  },
+  "47623": {
+   "close_time": "2026-12-29T01:08:25+00:00",
+   "first_seen": "2026-12-28T22:14:00+00:00",
+   "open_time": "2026-12-28T22:08:25+00:00",
+   "post_id": 47378,
+   "resolve_time": "2027-01-08T06:00:00+00:00",
+   "status": "waiting",
+   "title": "What will Stable's total DeFi TVL be on January 7, 2027, according to DefiLlama?",
+   "tournament": "minibench",
+   "type": "numeric",
+   "url": "https://www.metaculus.com/questions/47378"
   }
  }
 }
