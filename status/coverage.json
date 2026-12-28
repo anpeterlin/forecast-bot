@@ -692,7 +692,7 @@
    "open_time": "2026-12-28T11:39:21+00:00",
    "post_id": 47368,
    "resolve_time": "2027-01-08T21:00:00+00:00",
-   "status": "waiting",
+   "status": "missed",
    "title": "Which HHS region will report the highest influenza hospital admission rate in the first FluView weekly report published on or after January 7, 2027?",
    "tournament": "minibench",
    "type": "multiple_choice",
