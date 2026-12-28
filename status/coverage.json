@@ -716,7 +716,7 @@
    "open_time": "2026-12-28T12:31:55+00:00",
    "post_id": 47370,
    "resolve_time": "2027-01-08T18:00:00+00:00",
-   "status": "waiting",
+   "status": "missed",
    "title": "How many South Tyrol avalanche micro-regions will be rated danger level 3 or higher for 9 January 2027?",
    "tournament": "minibench",
    "type": "discrete",
@@ -757,6 +757,18 @@
    "tournament": "minibench",
    "type": "binary",
    "url": "https://www.metaculus.com/questions/47373"
+  },
+  "47619": {
+   "close_time": "2026-12-28T18:34:14+00:00",
+   "first_seen": "2026-12-28T15:50:04+00:00",
+   "open_time": "2026-12-28T15:34:14+00:00",
+   "post_id": 47374,
+   "resolve_time": "2027-01-07T22:00:00+00:00",
+   "status": "waiting",
+   "title": "Will TD SYNNEX's fiscal Q4 2026 GAAP gross margin be below 6.50%?",
+   "tournament": "minibench",
+   "type": "binary",
+   "url": "https://www.metaculus.com/questions/47374"
   }
  }
 }
