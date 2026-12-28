@@ -620,7 +620,7 @@
    "open_time": "2026-12-28T08:51:40+00:00",
    "post_id": 47362,
    "resolve_time": "2027-01-08T23:59:00+00:00",
-   "status": "waiting",
+   "status": "missed",
    "title": "How many cumulative influenza-associated pediatric deaths will CDC report for the 2026-27 season in its Week 52 FluView report (data week ending January 2, 2027)?",
    "tournament": "minibench",
    "type": "numeric",
@@ -632,7 +632,7 @@
    "open_time": "2026-12-28T08:58:39+00:00",
    "post_id": 47363,
    "resolve_time": "2027-01-08T18:00:00+00:00",
-   "status": "waiting",
+   "status": "missed",
    "title": "What will Mohamed Sabry Soliman say on his own behalf at his January 7, 2027 federal sentencing hearing?",
    "tournament": "minibench",
    "type": "multiple_choice",
@@ -697,6 +697,18 @@
    "tournament": "minibench",
    "type": "multiple_choice",
    "url": "https://www.metaculus.com/questions/47368"
+  },
+  "47614": {
+   "close_time": "2026-12-28T14:52:44+00:00",
+   "first_seen": "2026-12-28T12:19:50+00:00",
+   "open_time": "2026-12-28T11:52:44+00:00",
+   "post_id": 47369,
+   "resolve_time": "2027-01-08T06:00:00+00:00",
+   "status": "waiting",
+   "title": "What will TSMC's consolidated net revenue for December 2026 be, in NT$ billions?",
+   "tournament": "minibench",
+   "type": "numeric",
+   "url": "https://www.metaculus.com/questions/47369"
   }
  }
 }
