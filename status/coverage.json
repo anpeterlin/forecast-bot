@@ -17,6 +17,17 @@
    "used": true
   }
  ],
+ "last_resort": [
+  {
+   "at": "2026-12-28T02:37:05+00:00",
+   "error": null,
+   "model": "claude-fable-5-2",
+   "passes": 2,
+   "posted": true,
+   "question_id": 47587,
+   "usd": 3.2813
+  }
+ ],
  "questions": {
   "47305": {
    "close_time": "2026-12-23T03:00:00+00:00",
@@ -311,10 +322,17 @@
   "47587": {
    "close_time": "2026-12-28T03:27:10+00:00",
    "first_seen": "2026-12-28T00:35:29+00:00",
+   "last_resort": {
+    "cost_usd": 3.2813,
+    "model": "claude-fable-5-2",
+    "passes": 2
+   },
    "open_time": "2026-12-28T00:27:10+00:00",
+   "passes": 2,
    "post_id": 47342,
+   "posted_at": "2026-12-28T02:32:39+00:00",
    "resolve_time": "2027-01-07T18:00:00+00:00",
-   "status": "waiting",
+   "status": "posted",
    "title": "What will the high discount rate be at the January 7, 2027 4-week Treasury bill auction?",
    "tournament": "minibench",
    "type": "numeric",

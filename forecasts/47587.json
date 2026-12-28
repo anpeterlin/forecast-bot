@@ -1,0 +1,155 @@
+{
+ "question_id": 47587,
+ "type": "numeric",
+ "created_at": "2026-12-28T02:37:05+00:00",
+ "written_by": "last-resort forecaster in the posting job",
+ "model": "claude-fable-5-2",
+ "passes": [
+  {
+   "percentiles": [
+    {
+     "percentile": 1,
+     "value": 4.17
+    },
+    {
+     "percentile": 5,
+     "value": 4.21
+    },
+    {
+     "percentile": 10,
+     "value": 4.225
+    },
+    {
+     "percentile": 20,
+     "value": 4.245
+    },
+    {
+     "percentile": 30,
+     "value": 4.257
+    },
+    {
+     "percentile": 40,
+     "value": 4.267
+    },
+    {
+     "percentile": 50,
+     "value": 4.275
+    },
+    {
+     "percentile": 60,
+     "value": 4.283
+    },
+    {
+     "percentile": 70,
+     "value": 4.292
+    },
+    {
+     "percentile": 80,
+     "value": 4.303
+    },
+    {
+     "percentile": 90,
+     "value": 4.32
+    },
+    {
+     "percentile": 95,
+     "value": 4.335
+    },
+    {
+     "percentile": 99,
+     "value": 4.38
+    }
+   ],
+   "rationale": "Resolution: TreasuryDirect High Rate (discount) for the 4-week bill auctioned Jan 7, 2027 (issue Jan 12, matures Feb 9).\n\nThree anchor numbers: (1) latest value 4.165%; (2) it refers to the Dec 24, 2026 auction (bill Dec 29–Jan 26, which matures before the Jan 27 FOMC decision, so it carries no hike premium); (3) the 4-week high rate has typically moved 0.5–3bp week to week absent policy repricing, but jumped 6.5–9.5bp per week when a bill's term rolled across the Dec 9 hike (Nov 12 3.955 → Nov 19 4.050 → Nov 25 4.115).\n\nCentre: the Jan 7 bill has 12 of 28 days after the Jan 27 decision. Hike odds are ~85–89% (futures, OIS, Kalshi, Polymarket), i.e. ~21.8bp expected, so the premium is about 21.8 × 12/28 ≈ 9.3bp. Base (no-hike) 4-week level is EFFR 4.14% plus a spread that has ranged roughly −3 to +9bp in recent weeks and was +2.5bp on Dec 24, drifting up ~3bp/week. That gives ~4.26–4.27. Cross-check from neighbouring bills: 6-week (matures Feb 4) cleared 4.220% on Dec 22; 8-week (matures Feb 23) cleared 4.295% on Dec 24; interpolating the Feb 9 maturity gives ~4.245% for a ~6-week holding, and the implied Jan 12–Feb 9 forward is ~4.28–4.30. The Nov 19 analogue (same position vs. the Dec hike) cleared EFFR+16bp, which would map to ~4.30. I centre at 4.275 with slight right skew.\n\nWidth: spread noise (~3bp), hike-odds shifts (10pp ≈ 1.1bp; payrolls is Jan 8, after the auction; ISM, ADP and FOMC minutes come before), and auction noise give SD ~4–4.5bp. Tails cover a collapse in hike odds/flight to quality (≈4.17) or added tightening/funding stress (≈4.38). Year-end repo pressure should fade in January and 4-week sizes have been cut to $90B (downside); SOFR above EFFR and steady upward drift argue the other way.\n\nCould not access TreasuryDirect directly; auction data came from secondary aggregators that agree with each other. The Dec 31 auction result (expected ~4.20–4.22) would be the main update; I would shift the centre by its surprise.",
+   "key_evidence": [
+    "Dec 24, 2026 4-week auction: high rate 4.165% (bill matures Jan 26, before the Jan 27 FOMC decision); prior weeks 4.135% (Dec 17), 4.105% (Dec 10)",
+    "Dec 24, 2026 8-week auction (matures Feb 23): 4.295%; Dec 22 6-week auction (matures Feb 4): 4.220%; Dec 10 8-week (matures Feb 9, same maturity as target bill): 4.200%",
+    "Jan 27, 2027 FOMC 25bp hike odds ~85-89% as of Dec 22-25 (futures 83-87%, Kalshi 87%, Polymarket 88%); EFFR 4.14%, implied post-meeting rate ~4.34%",
+    "Analogue around Dec 9 hike: 4-week auctions 3.890% (Nov 5), 3.955% (Nov 12), 4.050% (Nov 19, 12 post-hike days like the Jan 7 bill), 4.115% (Nov 25)",
+    "Reuters Dec 18, 2026: SOFR trading above EFFR, modest year-end funding stress, bill supply declining in December; debt limit expected to bind around February 2027",
+    "Treasury daily bill rate Dec 24, 2026: 4-week 4.16% discount / 4.23% coupon equivalent; 1-month par yield 4.35%"
+   ],
+   "sources": [
+    "https://www.tftc.io/treasury-bills",
+    "https://helious.io/news/auc-912797WR4-2026-12-24/4-week-1-month-bill-auction-in-line",
+    "https://helious.io/news/auc-912797XA0-2026-12-24/8-week-2-month-bill-auction-strong",
+    "https://helious.io/news/auc-912797VV6-2026-12-22/6-week-bill-auction-in-line",
+    "https://www.investing.com/economic-calendar/8-week-bill-auction-1801",
+    "https://rateprobability.com/fed",
+    "https://globicus.com/fed-rate-odds-what-markets-expect/",
+    "https://www.crowdfundedwealth.com/articles/treasury-auction-schedule-december-2026-q1-2027-t-bills-notes-results",
+    "https://finance.yahoo.com/economy/policy/articles/us-funding-markets-face-modest-110305612.html",
+    "https://hansgoldstein.com/treasury-bill-ladder-calculator/"
+   ]
+  },
+  {
+   "percentiles": [
+    {
+     "percentile": 1,
+     "value": 4.13
+    },
+    {
+     "percentile": 5,
+     "value": 4.175
+    },
+    {
+     "percentile": 10,
+     "value": 4.195
+    },
+    {
+     "percentile": 20,
+     "value": 4.218
+    },
+    {
+     "percentile": 30,
+     "value": 4.232
+    },
+    {
+     "percentile": 40,
+     "value": 4.242
+    },
+    {
+     "percentile": 50,
+     "value": 4.25
+    },
+    {
+     "percentile": 60,
+     "value": 4.259
+    },
+    {
+     "percentile": 70,
+     "value": 4.269
+    },
+    {
+     "percentile": 80,
+     "value": 4.282
+    },
+    {
+     "percentile": 90,
+     "value": 4.305
+    },
+    {
+     "percentile": 95,
+     "value": 4.325
+    },
+    {
+     "percentile": 99,
+     "value": 4.385
+    }
+   ],
+   "rationale": "Resolution: High Rate (discount) of the 4-week bill auctioned Jan 7, 2027 (settles Jan 12, matures Feb 9) on TreasuryDirect.\n\nThree anchor numbers: latest value 4.165% (Dec 24 auction, bill covering Dec 29-Jan 26, entirely before the Jan 27 FOMC). Typical move: 4-week auction rates have shifted 0-3bp week to week absent a hike, with bill-vs-OIS spread wobbling roughly +/-4bp over the last six auctions.\n\nMechanical shift: the Jan 7 bill has 12 of 28 days after the hike's effective date (Jan 28). With ~87% odds of 25bp, that adds about 9.3bp. The Dec 24 bill also carried roughly 1.5-2bp of year-end turn premium (turn repo quoted 4.34% vs SOFR 4.17-4.19), which drops out. So 4.165 - 0.02 + 0.093 = about 4.24.\n\nCross-check via OIS: SOFR ~4.17-4.19 pre-hike, +21.75bp after, gives a money-market yield near 4.27-4.29; recent 4-week bills cleared about 2-5bp below OIS, giving a discount rate of roughly 4.23-4.25.\n\nUpward nudges: the bill curve's forwards (4-week 4.165, 6-week 4.220, 8-week 4.295) imply ~4.29-4.31 for this window, though forwards have overstated later 4-week clears by 6-19bp since November as 8-week paper trades cheaper than 4-week. In the November analogue, bills partially spanning the December hike cleared 2-4.5bp above the simple model. SOFR has also drifted up relative to EFFR. I centre at 4.25.\n\nDownside risks: SOFR easing after year-end, further supply cuts (4-week size already down from $115B to $90B; debt-ceiling talk), or a shock cutting hike odds. Upside: funding pressure persisting, hike odds going to ~100%, bills cheapening. The Dec jobs report (Jan 8) and CPI (Jan 13) come after the auction, so hike odds are unlikely to move much; each 10 points of odds is only ~1bp.\n\nNot found: live secondary quote for the Feb 9 CUSIP; the Dec 31 auction result (not yet held). TreasuryDirect API was inaccessible; auction figures came from aggregator sites citing Treasury.\n\nWould change my mind: a Dec 31 clear well away from ~4.19-4.21, or SOFR moving outside 4.13-4.22.",
+   "key_evidence": [
+    "Dec 24, 2026: 4-week bill (Dec 29-Jan 26, no FOMC exposure) cleared at 4.165% high rate; prior weeks 4.105 (Dec 10), 4.135 (Dec 17).",
+    "Dec 22-24, 2026: 6-week bill (to Feb 4) cleared 4.220%; 8-week (to Feb 23) cleared 4.295%; Dec 10 8-week (same Feb 9 maturity as the target bill) cleared 4.200%.",
+    "Dec 22-25, 2026: fed funds futures/OIS/Kalshi/Polymarket put 83-89% on a 25bp hike on Jan 27, 2027; implied post-meeting rate ~4.34% vs EFFR 4.14%.",
+    "Dec 23, 2026: SOFR 4.19% (4.13-4.20 since the Dec 9 hike), above EFFR; year-end turn repo quoted ~4.34% on Dec 16.",
+    "Target bill settles Jan 12, matures Feb 9: 12 of 28 days fall after the hike's Jan 28 effective date, worth ~9.3bp at 87% odds.",
+    "Nov 2026 analogue: 4-week auctions partially spanning the Dec 9 hike cleared 2-4.5bp above the simple expectations model; 4-week size since cut from $115B to $90B."
+   ],
+   "sources": [
+    "https://www.tftc.io/treasury-bills",
+    "https://tbilldesk.com/auctions/"
+   ]
+  }
+ ]
+}
