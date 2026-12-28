@@ -123,7 +123,7 @@ def test_the_key_does_not_change_where_ordinary_forecasts_come_from(job, monkeyp
 
 def test_only_questions_about_to_close_with_no_forecast_are_taken(job, monkeypatch):
     taken = []
-    def fake(question, kind, left, cfg, publish=True):
+    def fake(question, kind, left, cfg, publish=True, **_):
         taken.append((question.id_of_question, kind, round(left)))
         return {"posted": True, "unavailable": False, "cost_usd": 2.5, "passes": 2, "model": cfg.model, "error": None, "usage": []}
     monkeypatch.setattr(main, "rescue_one", fake)
@@ -147,7 +147,7 @@ def test_only_questions_about_to_close_with_no_forecast_are_taken(job, monkeypat
 
 def test_spending_stops_at_the_daily_limit_and_when_the_api_is_unavailable(job, monkeypatch, capsys):
     calls = []
-    def fake(question, kind, left, cfg, publish=True):
+    def fake(question, kind, left, cfg, publish=True, **_):
         calls.append(question.id_of_question)
         return {"posted": True, "unavailable": False, "cost_usd": 9.0, "passes": 2, "model": cfg.model, "error": None, "usage": []}
     monkeypatch.setattr(main, "rescue_one", fake)
@@ -158,12 +158,28 @@ def test_spending_stops_at_the_daily_limit_and_when_the_api_is_unavailable(job, 
     assert main.run_rescues(questions, set(), set(), NOW) == {} and calls == [1, 2]     # and nothing more today
 
     monkeypatch.setattr(record, "STATUS_DIR", job / "other-status")
-    def down(question, kind, left, cfg, publish=True):
+    def down(question, kind, left, cfg, publish=True, **_):
         calls.append(question.id_of_question)
         return {"posted": False, "unavailable": True, "cost_usd": 0.0, "passes": 0, "model": cfg.model, "error": "no API credit is available", "usage": []}
     monkeypatch.setattr(main, "rescue_one", down)
     assert main.run_rescues(questions, set(), set(), NOW) == {} and calls == [1, 2, 1]   # one failed try, not three
     assert "Last-resort forecast failed" in capsys.readouterr().out
+
+
+def test_minibench_gets_one_cheaper_pass_and_stops_at_its_ceiling(job, monkeypatch):
+    seen = []
+    def fake(question, kind, left, cfg, publish=True, runs=None):
+        seen.append((question.id_of_question, runs, cfg.max_searches, cfg.max_fetches))
+        return {"posted": True, "unavailable": False, "cost_usd": 6.0, "passes": runs or 2, "model": cfg.model, "error": None, "usage": []}
+    monkeypatch.setattr(main, "rescue_one", fake)
+    monkeypatch.setattr(main, "RESCUE_DAILY_USD", 100.0)
+    monkeypatch.setattr(main, "RESCUE_MINIBENCH_CYCLE_USD", 10.0)
+    questions = [("minibench", binary(1, 20), None), ("minibench", binary(2, 21), None),
+                 ("minibench", binary(3, 22), None), ("season", binary(4, 30), None)]
+    done = main.run_rescues(questions, set(), set(), NOW)
+    assert set(done) == {1, 2, 4}                     # the third MiniBench question is over the ceiling; the season one is not
+    full = ApiConfig()
+    assert seen[0] == (1, 1, 5, 3) and seen[2] == (4, None, full.max_searches, full.max_fetches)
 
 
 # ---------------------------------------------------------------- the whole path, with the framework in the loop
