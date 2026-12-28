@@ -1,0 +1,19 @@
+{
+ "question_id": 47618,
+ "type": "binary",
+ "created_at": "2026-12-28T16:08:19Z",
+ "written_by": "StoneSun work session (rescue pass)",
+ "passes": [
+  {
+   "probability_yes_percent": 96,
+   "rationale": "The three 18 U.S.C. 844(h) counts carry fixed consecutive terms of 10, 20 and 20 years, so the additional 50 years has no discretion. The only route to No is a term of years instead of life on the hate-crime counts. Both sides jointly ask for life, a victim died, and the defendant already serves state life without parole, so the federal life term is in line with the guidelines and costs nothing to impose. Judge Kane is unusually independent of plea recommendations, which keeps a few percent on the other outcome. A postponement past 8 January annuls rather than resolves No.",
+   "key_evidence": [
+    "Guilty plea 2026-10-29 to nine section 249 counts and three section 844(h) counts",
+    "844(h) terms are mandatory and consecutive: 50 years",
+    "Joint recommendation equals the statutory maximum",
+    "State sentence: life without parole plus 2,128 years"
+   ],
+   "sources": []
+  }
+ ]
+}
