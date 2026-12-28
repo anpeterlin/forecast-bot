@@ -505,6 +505,54 @@
    "tournament": "minibench",
    "type": "discrete",
    "url": "https://www.metaculus.com/questions/47352"
+  },
+  "47598": {
+   "close_time": "2026-12-28T09:08:22+00:00",
+   "first_seen": "2026-12-28T06:31:04+00:00",
+   "open_time": "2026-12-28T06:08:22+00:00",
+   "post_id": 47353,
+   "resolve_time": "2027-01-08T13:30:00+00:00",
+   "status": "waiting",
+   "title": "What will the December 2026 change in total US nonfarm payrolls be, as first reported by the BLS (scheduled for January 8, 2027)?",
+   "tournament": "minibench",
+   "type": "numeric",
+   "url": "https://www.metaculus.com/questions/47353"
+  },
+  "47599": {
+   "close_time": "2026-12-28T09:10:53+00:00",
+   "first_seen": "2026-12-28T06:31:04+00:00",
+   "open_time": "2026-12-28T06:10:53+00:00",
+   "post_id": 47354,
+   "resolve_time": "2027-01-08T23:00:00+00:00",
+   "status": "waiting",
+   "title": "What quarterly cash dividend per share will TD SYNNEX declare in its January 2027 Q4 FY2026 results announcement?",
+   "tournament": "minibench",
+   "type": "discrete",
+   "url": "https://www.metaculus.com/questions/47354"
+  },
+  "47600": {
+   "close_time": "2026-12-28T09:13:08+00:00",
+   "first_seen": "2026-12-28T06:31:04+00:00",
+   "open_time": "2026-12-28T06:13:08+00:00",
+   "post_id": 47355,
+   "resolve_time": "2027-01-08T18:00:00+00:00",
+   "status": "waiting",
+   "title": "How many sixes will be hit across the two BBL|16 matches on 7–8 January 2027 (Stars v Sixers at the MCG, Heat v Scorchers at the Gabba)?",
+   "tournament": "minibench",
+   "type": "numeric",
+   "url": "https://www.metaculus.com/questions/47355"
+  },
+  "47601": {
+   "close_time": "2026-12-28T09:15:13+00:00",
+   "first_seen": "2026-12-28T06:31:04+00:00",
+   "open_time": "2026-12-28T06:15:13+00:00",
+   "post_id": 47356,
+   "resolve_time": "2027-01-07T23:30:00+00:00",
+   "status": "waiting",
+   "title": "What will be the year-on-year real change in Japan's household consumption expenditure (two-or-more-person households) in November 2026?",
+   "tournament": "minibench",
+   "type": "numeric",
+   "url": "https://www.metaculus.com/questions/47356"
   }
  }
 }
