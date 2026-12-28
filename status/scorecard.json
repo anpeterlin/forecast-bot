@@ -5,26 +5,34 @@
   "cycle_start": "2026-12-25",
   "extra_passes_usd": 3.33,
   "extra_passes_used": 2,
-  "last_resort_usd": 0.0,
-  "total_usd": 3.33
+  "last_resort_usd": 16.94,
+  "total_usd": 20.27
  },
  "baseline_points_by_type": {},
  "by_status": {
-  "missed": 1,
-  "posted": 21,
-  "waiting": 1
+  "missed": 3,
+  "posted": 25,
+  "waiting": 12
  },
- "checked": "2026-12-28T01:16:20+00:00",
- "closed_answered": 21,
- "closed_questions": 22,
- "coverage_percent": 95.5,
+ "checked": "2026-12-28T07:18:30+00:00",
+ "closed_answered": 25,
+ "closed_questions": 28,
+ "coverage_percent": 89.3,
+ "last_resort": {
+  "attempts": 4,
+  "estimated_usd_in_all": 16.94,
+  "estimated_usd_this_month": 16.942,
+  "forecasts_posted": 4
+ },
  "metaculus_scores": {},
  "minutes_from_open_to_posted": {
-  "mean": 69.98,
-  "worst": 119.3
+  "mean": 98.76,
+  "worst": 142.9
  },
  "missed_ids": [
-  47501
+  47501,
+  47591,
+  47592
  ],
  "prize_tournaments_not_entered": [
   {
@@ -46,7 +54,7 @@
    "share_of_window_gone": 0.52
   }
  ],
- "questions_seen": 23,
+ "questions_seen": 40,
  "resolved_and_scored": 0,
- "updated": "2026-12-28T01:16:20+00:00"
+ "updated": "2026-12-28T07:18:30+00:00"
 }
