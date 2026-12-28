@@ -488,7 +488,7 @@
    "open_time": "2026-12-28T05:33:37+00:00",
    "post_id": 47351,
    "resolve_time": "2027-01-07T12:00:00+00:00",
-   "status": "waiting",
+   "status": "missed",
    "title": "In November 2026, will Estonia's unemployment rate be higher than France's?",
    "tournament": "minibench",
    "type": "binary",
@@ -500,7 +500,7 @@
    "open_time": "2026-12-28T05:43:48+00:00",
    "post_id": 47352,
    "resolve_time": "2027-01-07T12:00:00+00:00",
-   "status": "waiting",
+   "status": "missed",
    "title": "What percentage of the UK population aged 16 and over will the ONS estimate identified as lesbian, gay or bisexual in 2025?",
    "tournament": "minibench",
    "type": "discrete",
@@ -601,6 +601,18 @@
    "tournament": "minibench",
    "type": "numeric",
    "url": "https://www.metaculus.com/questions/47360"
+  },
+  "47606": {
+   "close_time": "2026-12-28T11:48:21+00:00",
+   "first_seen": "2026-12-28T08:50:28+00:00",
+   "open_time": "2026-12-28T08:48:21+00:00",
+   "post_id": 47361,
+   "resolve_time": "2027-01-08T16:00:00+00:00",
+   "status": "waiting",
+   "title": "Will Finnish authorities announce before 8 January 2027 that a territorial violation occurred off Porvoo on 25 December 2026?",
+   "tournament": "minibench",
+   "type": "binary",
+   "url": "https://www.metaculus.com/questions/47361"
   }
  }
 }
