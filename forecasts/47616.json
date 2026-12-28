@@ -1,0 +1,129 @@
+{
+ "question_id": 47616,
+ "type": "multiple_choice",
+ "created_at": "2026-12-28T15:57:05Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "options": [
+    {
+     "option": "VA272 has lifted off",
+     "probability_percent": 27
+    },
+    {
+     "option": "No lift-off, and the target launch date in force is on or before 15 January 2027",
+     "probability_percent": 43
+    },
+    {
+     "option": "No lift-off, and the target launch date in force is between 16 and 31 January 2027 (inclusive)",
+     "probability_percent": 12
+    },
+    {
+     "option": "No lift-off, and the target launch date in force is on or after 1 February 2027",
+     "probability_percent": 2
+    },
+    {
+     "option": "No lift-off, and no specific target launch date announced",
+     "probability_percent": 16
+    }
+   ],
+   "rationale": "Mechanics: resolves on Arianespace's own announcements as of 23:59 UTC 8 Jan 2027. Lift-off is ~00:36 UTC (21:36 Kourou the previous evening), so 'lifted off' needs a launch on the Kourou evening of 7 Jan or earlier; a Kourou 8 Jan slot is 9 Jan UTC and lands in the '<=15 Jan' bucket.\n\nCurrent state (28 Dec, ~16:00 UTC): no specific date published. ArianeGroup's news page, fetched live, shows nothing newer than the 22 Dec 'early January 2027, date announced shortly' update. I could not open arianespace.com/updates-en or the English newsroom release (fetch blocked), nor Arianespace's X account, so a same-day announcement cannot be excluded.\n\nKey development: Vega C VV31 lifted off from Kourou on 28 Dec at 09:44 UTC, having slipped from 23 Dec behind VA272. The two launchers share range equipment that must be reconfigured between missions (CSG record gap is 5 days), so the earliest practical VA272 slot is about 3-4 Jan. That makes 'early January' look like the next range slot rather than a loose guess, and with VV31 away a date should follow soon.\n\nEstimate: first announced target on Kourou 4-7 Jan about 43%; Kourou 8-14 Jan about 35%; later or no date about 22%. Given a target early enough, I put lift-off before the deadline at roughly 65-70%: upper-level winds cost about three days in December, and this campaign has had two ground-side aborts (T-58 s on 17 Dec, the 22 Dec event), cause undisclosed. That gives about 27% lift-off. Most slips are a day or two and stay at or before 15 Jan (43%). 'No date' (16%) covers Arianespace staying vague past 8 Jan or a technical scrub leaving a to-be-announced status at the snapshot. Second half of January (12%) needs the repair to prove larger than assessed on 22 Dec; February is a tail.\n\nWhat would change this: an announced date of 5-7 Jan UTC lifts 'lifted off' to 55-70%; 9 Jan UTC or later pushes option 2 to 80%+.",
+   "key_evidence": [
+    "22 Dec 2026: Arianespace halted the VA272 chronology after a 'technical event affecting the launcher's ground support means' and rescheduled to 'early January 2027', new date 'announced soon'; launcher and satellite stable and safe.",
+    "28 Dec 2026 (~16:00 UTC): ArianeGroup news page (live fetch) lists no VA272 update newer than 22 Dec; CNES, ESA, Wikipedia and press all still say 'early January', no day set.",
+    "28 Dec 2026 09:44 UTC: Vega C VV31 launched from Kourou after slipping from 23 Dec behind VA272; European Spaceflight notes shared launch support equipment must be reconfigured between missions.",
+    "France-Guyane (23 Dec 2026): shortest gap between two CSG launches is 5 days, implying an earliest practical VA272 slot of about 3-4 Jan.",
+    "17-22 Dec 2026: four slips in under a week: abort at T-58 s on a ground-installation red (17 Dec), high-altitude winds (19-21 Dec), ground support event (22 Dec); cause undisclosed (Clubic reports unconfirmed lightning speculation).",
+    "Launch slot is ~00:36 UTC (21:36 Kourou), per the 18 Dec ArianeGroup update, so lift-off must occur by the Kourou evening of 7 Jan to count before the deadline."
+   ],
+   "sources": [
+    "https://www.ariane.group/de/news/lancement-va272-reprogramme-debut-janvier-2027/",
+    "https://www.ariane.group/en/news/flight-va272-launch-update/",
+    "https://newsroom.arianespace.com/lancement-va272-dernieres-informations-sur-le-lancement/",
+    "https://cnes.fr/evenements/va272-suivez-lancement-dariane-6-satellite-europeen-metop-sgb1",
+    "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/meteorological-missions/metop-second-generation/watch-live-metop-sg-b1-launch-on-ariane-6",
+    "https://spaceflightnow.com/2026/12/20/live-coverage-arianespace-to-launch-metop-sgb1-following-ground-system-issue/",
+    "https://europeanspaceflight.com/avio-completes-third-and-final-vega-c-mission-of-2026",
+    "https://www.avio.com/press-release/new-launch-date-for-flight-vv-31",
+    "https://www.avionews.it/item/1272114-avio-launches-six-nimbus-sar-satellites-of-the-iride-program-with-vega-c.html",
+    "https://www.franceguyane.fr/actualite/spatial/vega-c-reprogrammee-au-28-decembre-ariane-6-debut-janvier-1104069.php",
+    "https://clubic.com/actualite-645565-quatrieme-report-en-moins-d-une-semaine-pour-ariane-6-et-cette-fois-arianespace-ne-se-projette-plus.html",
+    "https://newspaceeconomy.ca/2026/12/23/arianespace-metop-sgb1-va272-january-2027-ground-equipment/",
+    "https://newspaceeconomy.ca/2026/12/23/avio-vega-c-vv31-iride-nimbus-sar-postponed-december-2026/",
+    "https://spacelaunchnow.app/launch/ariane-62-metop-sg-b1",
+    "https://en.wikipedia.org/wiki/MetOp-SG_B1",
+    "https://en.wikipedia.org/wiki/List_of_Ariane_launches_(2020%E2%80%932029)",
+    "https://en.wikipedia.org/wiki/2027_in_spaceflight",
+    "https://refrance.fr/ariane-6-le-tir-de-metop-sgb1-repousse-a-debut-janvier-apres-un-incident-sur-les-moyens-au-sol/",
+    "https://scopetrader.com/ariane-6-launch-delay/",
+    "https://simonecortesi.substack.com/p/space-worthy-27",
+    "https://www.meteoweb.eu/2026/12/metop-sg-b1-rimane-in-attesa-rinviato-a-gennaio-il-lancio-del-nuovo-satellite-meteorologico-europeo/1002019179/",
+    "https://es.gizmodo.com/europa-vuelve-a-retrasar-el-lanzamiento-de-su-nuevo-satelite-meteorologico-ya-acumula-cuatro-aplazamientos-2000279433",
+    "https://karlobag.eu/en/technology/ariane-6-and-metop-sg-b1-european-weather-satellite-launch-delayed-until-early-j-d3158/",
+    "https://digg.com/science/vnbnbwjt"
+   ]
+  },
+  {
+   "options": [
+    {
+     "option": "VA272 has lifted off",
+     "probability_percent": 25
+    },
+    {
+     "option": "No lift-off, and the target launch date in force is on or before 15 January 2027",
+     "probability_percent": 47
+    },
+    {
+     "option": "No lift-off, and the target launch date in force is between 16 and 31 January 2027 (inclusive)",
+     "probability_percent": 9
+    },
+    {
+     "option": "No lift-off, and the target launch date in force is on or after 1 February 2027",
+     "probability_percent": 2
+    },
+    {
+     "option": "No lift-off, and no specific target launch date announced",
+     "probability_percent": 17
+    }
+   ],
+   "rationale": "Resolution mechanics: only Arianespace's own announcements count, as they stand at 23:59 UTC on 8 Jan. Lift-off is about 00:36 UTC (21:36 Kourou the previous evening), so the last attempt that counts is the Kourou evening of 7 Jan.\n\nCurrent state (28 Dec): no date. Arianespace's 22 Dec release says only \"early January 2027\", with the date \"announced soon\". CNES, ESA and press through 28 Dec repeat that. I could not open arianespace.com/updates-en or the newsroom index (fetch blocked), nor Arianespace's social accounts, so a date posted in the last hours could have been missed; no secondary source dated 28 Dec reports one. The faulty ground equipment is undisclosed.\n\nReasoning: Arianespace committed to \"early January\" within hours of the 22 Dec event. That suggests a repair of days, with the gap driven by Vega-C VV31 (flown 28 Dec, shared range resources) and the holidays. I put about 65-70% on a first target between roughly 5 and 12 Jan UTC, announced by about 6 Jan. Initial post-anomaly estimates often slip, and this campaign has had two ground-equipment stops plus one on VA271 in November, so I leave about 30% for a slip to mid/late January or continued silence.\n\nLift-off by the deadline needs a target no later than 7 Jan Kourou (about 35-40%) and success within one to three attempts. Wet-season upper winds scrubbed two of four December attempts, so I take about 65% conditional, giving about 25%.\n\nThe modal outcome is a date on or before 15 Jan in force with no lift-off yet: either the target is 9-15 Jan UTC, or an early attempt was scrubbed and re-dated. \"No date\" (17%) covers a longer repair with no announcement, plus a technical scrub on 7-8 Jan that leaves \"new date to be announced\" pending, as happened first on 18 and 22 Dec. A target on or after 1 Feb is unlikely with Galileo L15 due in February.\n\nWhat would change my mind: an announced date on or before 7 Jan Kourou would raise lift-off to about 55-60%. An update saying \"mid-January\" or naming a significant repair would shift weight to the no-date and 16-31 Jan options.",
+   "key_evidence": [
+    "22 Dec 2026: Arianespace release says a technical event on the launcher's ground support means led it to reschedule VA272 to \"early January 2027\"; \"the new launch date will be announced soon\"; launcher and satellite stable and safe.",
+    "28 Dec 2026: no specific date found. The CNES event page still says the exact date will be announced later by Arianespace; a 28 Dec press round-up says \"début janvier 2027, date à annoncer\".",
+    "28 Dec 2026: Vega-C VV31 launched successfully from Kourou at about 09:44 UTC. It had been reset from 23 Dec after the VA272 slip; the two launchers share range resources, which are now free.",
+    "VA272 lift-off slot is 21:36 Kourou, 00:36 UTC the next day, so only attempts up to the Kourou evening of 7 Jan count for lift-off by the deadline.",
+    "December campaign: four stops in under a week. 18 Dec was an abort in the final minute for a launch-complex anomaly, two were upper-wind scrubs, and 22 Dec was a ground-equipment event before gantry removal. On 18 and 22 Dec the first update carried no new date.",
+    "Reference cases: VA271 ground-equipment scrub on 23 Nov 2026 was rescheduled to 24 Nov and it launched that day. From memory, not re-checked: VA263 in 2025 slipped about a week and then three more days for ground issues, and Ariane 5 VA261 in 2023 went about 12 days with no date and launched about three weeks late."
+   ],
+   "sources": [
+    "https://newsroom.arianespace.com/flight-va272-launch-update-543452",
+    "https://newsroom.arianespace.com/lancement-va272-dernieres-informations-sur-le-lancement/",
+    "https://newsroom.arianespace.com/?p=51751",
+    "https://cnes.fr/evenements/va272-suivez-lancement-dariane-6-satellite-europeen-metop-sgb1",
+    "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/meteorological-missions/metop-second-generation/watch-live-metop-sg-b1-launch-on-ariane-6",
+    "https://en.wikipedia.org/wiki/MetOp-SG_B1",
+    "https://en.wikipedia.org/wiki/List_of_Ariane_launches_(2020%E2%80%932029)",
+    "https://spaceflightnow.com/2026/12/20/live-coverage-arianespace-to-launch-metop-sgb1-following-ground-system-issue/",
+    "https://scopetrader.com/ariane-6-launch-delay/",
+    "https://refrance.fr/ariane-6-le-tir-de-metop-sgb1-repousse-a-debut-janvier-apres-un-incident-sur-les-moyens-au-sol/",
+    "https://www.beloud.com/news/154484011",
+    "https://newspaceeconomy.ca/2026/12/27/avio-vega-c-vv31-rescheduled-december-28-iride-nimbus/",
+    "https://newspaceeconomy.ca/2026/12/23/arianespace-metop-sgb1-va272-january-2027-ground-equipment/",
+    "https://newspaceeconomy.ca/2026/12/18/arianespace-va272-metop-sgb1-launch-postponed/",
+    "https://www.franceguyane.fr/actualite/economie-consommation/nouveau-report-des-deux-lancements-attendus-au-centre-spatial-guyanais-1103919.php",
+    "https://www.spacexfrance.com/lancement-ariane-6-interrompu-va271/",
+    "https://www.spacexfrance.com/kourou-bilan-2026-huit-lancements-ariane-6-vega-c-guyane/",
+    "https://www.clubic.com/actualite-645931-vega-c-a-reussi-son-decollage-avec-six-satellites-radar-pendant-qu-ariane-6-attend-toujours-son-tour.html",
+    "https://www.clubic.com/actualite-645883-ariane-6-bloquee-jusqu-en-janvier-c-est-vega-c-qui-va-decoller-de-kourou-ce-lundi-a-suivre-en-direct-et-en-video.html",
+    "https://europeanspaceflight.com/avio-completes-third-and-final-vega-c-mission-of-2026",
+    "https://next2space.com/",
+    "https://github.com/iqpslover-byte/Get_NOTAM/issues/259",
+    "https://karlobag.eu/en/technology/ariane-6-and-metop-sg-b1-european-weather-satellite-launch-delayed-until-early-j-d3158/",
+    "https://beyondtmrw.org/article/why-did-ariane-6-scrub-its-weather-satellite-launch-a-busy-week-for-european-spa",
+    "https://laclepublique.fr/national/articles/2026/2026-12-22-ariane-meteo-glace/",
+    "https://digg.com/science/vnbnbwjt",
+    "https://en.wikipedia.org/wiki/ELA-4"
+   ]
+  }
+ ]
+}
