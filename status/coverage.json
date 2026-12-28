@@ -721,6 +721,18 @@
    "tournament": "minibench",
    "type": "discrete",
    "url": "https://www.metaculus.com/questions/47370"
+  },
+  "47616": {
+   "close_time": "2026-12-28T16:20:44+00:00",
+   "first_seen": "2026-12-28T13:30:00+00:00",
+   "open_time": "2026-12-28T13:20:44+00:00",
+   "post_id": 47371,
+   "resolve_time": "2027-01-08T23:59:00+00:00",
+   "status": "waiting",
+   "title": "What will be the status of Ariane 6 flight VA272 (Metop-SGB1) as of 23:59 UTC on 8 January 2027?",
+   "tournament": "minibench",
+   "type": "multiple_choice",
+   "url": "https://www.metaculus.com/questions/47371"
   }
  }
 }
