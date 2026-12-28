@@ -661,6 +661,18 @@
    "tournament": "minibench",
    "type": "numeric",
    "url": "https://www.metaculus.com/questions/47365"
+  },
+  "47611": {
+   "close_time": "2026-12-28T14:00:45+00:00",
+   "first_seen": "2026-12-28T11:14:02+00:00",
+   "open_time": "2026-12-28T11:00:45+00:00",
+   "post_id": 47366,
+   "resolve_time": "2027-01-08T12:00:00+00:00",
+   "status": "waiting",
+   "title": "What will India's maximum all-India power demand met be on 7 January 2027, in GW?",
+   "tournament": "minibench",
+   "type": "numeric",
+   "url": "https://www.metaculus.com/questions/47366"
   }
  }
 }
