@@ -445,6 +445,18 @@
    "tournament": "minibench",
    "type": "multiple_choice",
    "url": "https://www.metaculus.com/questions/47347"
+  },
+  "47593": {
+   "close_time": "2026-12-28T07:36:58+00:00",
+   "first_seen": "2026-12-28T04:50:56+00:00",
+   "open_time": "2026-12-28T04:36:58+00:00",
+   "post_id": 47348,
+   "resolve_time": "2027-01-08T00:00:00+00:00",
+   "status": "waiting",
+   "title": "What will Destatis report as the revised October 2026 real retail turnover month-on-month change in its 7 January 2027 release?",
+   "tournament": "minibench",
+   "type": "discrete",
+   "url": "https://www.metaculus.com/questions/47348"
   }
  }
 }
