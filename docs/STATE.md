@@ -25,7 +25,7 @@ Kept for whoever works on the bot next. Updated 25 December 2026 after the first
 4. Posted comments name the model actually used. They used to say `metaculus/gpt-4o`.
 5. `status/coverage.json` records every question and flags misses; `status/scorecard.md` scores
    resolved questions per pass, pooled, and with and without second looks.
-6. MiniBench questions ask for two passes, not three.
+6. MiniBench questions ask for one pass (two until 28 Dec 2026). A MiniBench last resort is one cheaper pass and stops at $50 of the cycle's API credit; the daily last-resort limit is $25.
 7. Prompt: named markets to check, work out the underlying number on threshold questions,
    neighbouring ranges in multiple choice, three anchor numbers for numeric spreads.
 

@@ -326,7 +326,7 @@ def test_committed_discrete_and_numeric_forecasts_go_through_the_framework(tmp_p
 
 def test_minibench_asks_for_fewer_passes(monkeypatch):
     assert main.passes_wanted(33121) == main.RUNS_PER_QUESTION == 3
-    assert main.passes_wanted("minibench") == 2
+    assert main.passes_wanted("minibench") == 1
     monkeypatch.setattr(main, "MINIBENCH_RUNS", 5)
     assert main.passes_wanted("MiniBench") == 3          # never more than the main setting
 

@@ -74,7 +74,7 @@ jobs:
           FB_FALLBACK_MODEL: ${{ vars.FB_FALLBACK_MODEL || 'opus,sonnet' }}
           FB_EFFORT: ${{ vars.FB_EFFORT || 'high' }}
           FB_RUNS_PER_QUESTION: ${{ vars.FB_RUNS_PER_QUESTION || '3' }}
-          FB_MINIBENCH_RUNS: ${{ vars.FB_MINIBENCH_RUNS || '2' }} # passes per MiniBench question: coverage decides that ranking
+          FB_MINIBENCH_RUNS: ${{ vars.FB_MINIBENCH_RUNS || '1' }} # one pass per MiniBench question: coverage decides that ranking, and research sessions share a plan allowance
           FB_AGENT_CONCURRENCY: ${{ vars.FB_AGENT_CONCURRENCY || '3' }}
           FB_RUN_MINIBENCH: ${{ vars.FB_RUN_MINIBENCH || 'true' }}
           FB_RUN_MARKET_PULSE: ${{ vars.FB_RUN_MARKET_PULSE || 'true' }}
@@ -99,7 +99,8 @@ jobs:
           FB_RESCUE_MODEL: ${{ vars.FB_RESCUE_MODEL || 'claude-fable-5-2' }}
           FB_RESCUE_RUNS: ${{ vars.FB_RESCUE_RUNS || '2' }}
           FB_RESCUE_AT_MINUTES: ${{ vars.FB_RESCUE_AT_MINUTES || '55' }}
-          FB_RESCUE_DAILY_USD: ${{ vars.FB_RESCUE_DAILY_USD || '15' }}
+          FB_RESCUE_DAILY_USD: ${{ vars.FB_RESCUE_DAILY_USD || '25' }}
+          FB_RESCUE_MINIBENCH_CYCLE_USD: ${{ vars.FB_RESCUE_MINIBENCH_CYCLE_USD || '50' }} # MiniBench stops here; the rest of the cycle's credit is for the season
           FB_RESCUE_MONTHLY_USD: ${{ vars.FB_RESCUE_MONTHLY_USD || '80' }}
           FB_EXTRA_TOURNAMENT_ID: ${{ vars.FB_EXTRA_TOURNAMENT_ID }} # other one-off contests that pay bots; the ACX yearly contest is found by itself
           FB_RUN_ACX: ${{ vars.FB_RUN_ACX || 'true' }}

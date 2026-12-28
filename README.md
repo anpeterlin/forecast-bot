@@ -102,7 +102,7 @@ Variables (same page → Variables tab), all optional:
 | `FB_FALLBACK_MODEL` | `opus,sonnet` | Models tried if the first is unavailable |
 | `FB_EFFORT` | `high` | Reasoning effort |
 | `FB_RUNS_PER_QUESTION` | `3` | Independent passes per question |
-| `FB_MINIBENCH_RUNS` | `2` | Independent passes per MiniBench question (about 60 questions arrive in a few days, each open about three hours) |
+| `FB_MINIBENCH_RUNS` | `1` | Independent passes per MiniBench question (about 60 questions arrive in a few days, each open about three hours) |
 | `FB_AGENT_CONCURRENCY` | `3` | Passes running at once |
 | `FB_RUN_MINIBENCH` | `true` | Also forecast on MiniBench |
 | `FB_RUN_MARKET_PULSE` | `true` | Also forecast on the open Market Pulse round and keep those forecasts current |
@@ -127,7 +127,9 @@ Variables (same page → Variables tab), all optional:
 | `FB_RESCUE_MODEL` | `claude-fable-5-2` | Model for last-resort passes |
 | `FB_RESCUE_RUNS` | `2` | Passes per last-resort forecast |
 | `FB_RESCUE_AT_MINUTES` | `55` | A question with this many minutes or fewer left and no forecast is taken on |
-| `FB_RESCUE_DAILY_USD`, `FB_RESCUE_MONTHLY_USD` | `15`, `80` | Estimated spend at which last-resort forecasts stop for the day and the month |
+| `FB_RESCUE_DAILY_USD`, `FB_RESCUE_MONTHLY_USD` | `25`, `80` | Estimated spend at which last-resort forecasts stop for the day and the month |
+| `FB_RESCUE_MINIBENCH_RUNS`, `_SEARCHES`, `_FETCHES`, `_FETCH_TOKENS` | `1`, `5`, `3`, `8000` | The cheaper pass used for a MiniBench last resort |
+| `FB_RESCUE_MINIBENCH_CYCLE_USD` | `50` | MiniBench last resorts stop once the cycle's API spend reaches this, leaving the rest for the season |
 | `AIB_TOURNAMENT_ID` | (auto) | Force specific tournament ids, comma-separated |
 
 ## Run and test

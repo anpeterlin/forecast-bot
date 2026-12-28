@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import dataclasses
 import json
 import logging
 import os
@@ -84,7 +85,7 @@ RUNS_PER_QUESTION = int(os.getenv("FB_RUNS_PER_QUESTION", "3"))
 # MiniBench sends about 60 questions in a few days, each open about three hours, and there
 # coverage decides the ranking before accuracy does. Two passes a question keeps the research
 # sessions inside their time and usage, so fewer questions close unanswered.
-MINIBENCH_RUNS = max(1, int(os.getenv("FB_MINIBENCH_RUNS", "2") or 2))
+MINIBENCH_RUNS = max(1, int(os.getenv("FB_MINIBENCH_RUNS", "1") or 1))
 OPTION_FLOOR = float(os.getenv("FB_OPTION_FLOOR", "0.005"))
 REFRESH_HOURS = float(os.getenv("FB_REFRESH_HOURS", "168"))  # the oldest a standing forecast may get, far from the close
 # Market Pulse counts only the forecast standing when a question closes (its own page: "only your
@@ -120,8 +121,16 @@ RESCUE_MIN_MINUTES = float(os.getenv("FB_RESCUE_MIN_MINUTES", "12") or 12)
 RESCUE_RUNS = max(1, int(os.getenv("FB_RESCUE_RUNS", "2") or 2))
 RESCUE_MAX_PER_RUN = max(1, int(os.getenv("FB_RESCUE_MAX_PER_RUN", "3") or 3))
 # Estimated spend at which last-resort forecasts stop for the day and for the calendar month.
-RESCUE_DAILY_USD = float(os.getenv("FB_RESCUE_DAILY_USD", "15") or 15)
+RESCUE_DAILY_USD = float(os.getenv("FB_RESCUE_DAILY_USD", "25") or 25)
 RESCUE_MONTHLY_USD = float(os.getenv("FB_RESCUE_MONTHLY_USD", "80") or 80)
+# MiniBench asks far more questions than the season for a fraction of the prize money, so its
+# last-resort forecasts are cheaper (one pass, fewer searches and pages) and stop once the cycle's
+# spend reaches a ceiling, which keeps the rest of the credit for the season's questions.
+RESCUE_MINIBENCH_RUNS = max(1, int(os.getenv("FB_RESCUE_MINIBENCH_RUNS", "1") or 1))
+RESCUE_MINIBENCH_SEARCHES = int(os.getenv("FB_RESCUE_MINIBENCH_SEARCHES", "5") or 5)
+RESCUE_MINIBENCH_FETCHES = int(os.getenv("FB_RESCUE_MINIBENCH_FETCHES", "3") or 3)
+RESCUE_MINIBENCH_FETCH_TOKENS = int(os.getenv("FB_RESCUE_MINIBENCH_FETCH_TOKENS", "8000") or 8000)
+RESCUE_MINIBENCH_CYCLE_USD = float(os.getenv("FB_RESCUE_MINIBENCH_CYCLE_USD", "50") or 50)
 # The Claude plan's included API credit renews each cycle and what is unused is lost, so the job
 # spends it on purpose: besides last-resort forecasts it adds passes of its own to forecasts the
 # research sessions wrote, paced so the whole credit is used by the end of the cycle
@@ -977,16 +986,16 @@ def rescue_available() -> bool:
     return RESCUE and api_pass.key_present()
 
 
-def rescue_one(question: MetaculusQuestion, kind: str, left: float, cfg: api_pass.ApiConfig, publish: bool = True) -> dict[str, Any]:
+def rescue_one(question: MetaculusQuestion, kind: str, left: float, cfg: api_pass.ApiConfig, publish: bool = True,
+               runs: int | None = None) -> dict[str, Any]:
     """Research, forecast and post one question from inside the job. Returns what happened and what it cost."""
-    import dataclasses
-
+    runs = runs or RESCUE_RUNS
     qid = int(question.id_of_question)  # type: ignore[arg-type]
     limit = max(120.0, min(cfg.deadline_s, (left - 6.0) * 60.0))  # leave six minutes to pool and post
     bot = build_bot(publish, api_config=dataclasses.replace(cfg, deadline_s=limit))
-    bot.predictions_per_research_report = RESCUE_RUNS
+    bot.predictions_per_research_report = runs
     bot.skip_previously_forecasted_questions = False
-    bot.required_successful_predictions = 0.5 / RESCUE_RUNS  # one good pass is enough to post; none is a failure
+    bot.required_successful_predictions = 0.5 / runs  # one good pass is enough to post; none is a failure
     error = None
     try:
         reports = asyncio.run(bot.forecast_questions([question], return_exceptions=True))
@@ -1037,7 +1046,7 @@ def run_rescues(
     """
     if not rescue_available():
         return {}
-    candidates: list[tuple[float, MetaculusQuestion, str]] = []
+    candidates: list[tuple[float, MetaculusQuestion, str, bool]] = []
     for tournament_id, q, stale_since in open_questions:
         qid = int(q.id_of_question)  # type: ignore[arg-type]
         if stale_since is not None or qid in posted or tournament_id in refresh or committed.has_forecast(qid):
@@ -1046,13 +1055,16 @@ def run_rescues(
         left = minutes_left(q, now)
         if described is None or left is None or not (RESCUE_MIN_MINUTES <= left <= RESCUE_AT_MINUTES):
             continue
-        candidates.append((left, q, described[0]))
+        candidates.append((left, q, described[0], str(tournament_id).lower() == "minibench"))
     if not candidates:
         return {}
     cfg = api_pass.ApiConfig()
     ledger = record.load()
     done: dict[int, dict[str, Any]] = {}
-    for _, q, kind in sorted(candidates, key=lambda c: c[0])[:RESCUE_MAX_PER_RUN]:
+    taken = 0
+    for _, q, kind, minibench in sorted(candidates, key=lambda c: c[0]):
+        if taken >= RESCUE_MAX_PER_RUN:
+            break
         qid = int(q.id_of_question)  # type: ignore[arg-type]
         clock = datetime.now(timezone.utc)
         day, month = record.rescue_spend(ledger, clock)
@@ -1060,11 +1072,20 @@ def run_rescues(
         if day >= RESCUE_DAILY_USD or month >= RESCUE_MONTHLY_USD or cycle >= record.API_MONTHLY_USD:
             print(f"::warning title=Last-resort budget reached::Estimated spend is ${day:.2f} today and ${month:.2f} this month; question {qid} is left unanswered.")
             break
+        if minibench and cycle >= RESCUE_MINIBENCH_CYCLE_USD:
+            print(f"::warning title=MiniBench last-resort ceiling::Estimated API spend is ${cycle:.2f} this cycle; MiniBench question {qid} is left, the rest of the credit is for the season.")
+            continue
         left = minutes_left(q, clock) or 0.0
         if left < RESCUE_MIN_MINUTES:
             continue
+        taken += 1
         print(f"Last resort: question {qid} ({q.page_url}) closes in {left:.0f} minutes with no forecast; forecasting it here with {cfg.model}.")
-        info = rescue_one(q, kind, left, cfg)
+        if minibench:
+            cheap = dataclasses.replace(cfg, max_searches=RESCUE_MINIBENCH_SEARCHES, max_fetches=RESCUE_MINIBENCH_FETCHES,
+                                        max_fetch_tokens=RESCUE_MINIBENCH_FETCH_TOKENS)
+            info = rescue_one(q, kind, left, cheap, runs=RESCUE_MINIBENCH_RUNS)
+        else:
+            info = rescue_one(q, kind, left, cfg)
         record.note_rescue(ledger, qid, info, datetime.now(timezone.utc))
         record.save(ledger)  # after every attempt, so the spend is on record even if a later step fails
         if info["posted"]:
