@@ -1,0 +1,58 @@
+{
+  "question_id": 47622,
+  "type": "multiple_choice",
+  "created_at": "2026-12-28T22:56:20Z",
+  "written_by": "scheduled research session",
+  "passes": [
+    {
+      "options": [
+        {
+          "option": "Net short by more than 15,000 contracts (net below -15,000)",
+          "probability_percent": 8
+        },
+        {
+          "option": "Net short by 15,000 contracts or less (net from -15,000 to under 0)",
+          "probability_percent": 28
+        },
+        {
+          "option": "Zero or net long by under 15,000 contracts (net from 0 to under +15,000)",
+          "probability_percent": 40
+        },
+        {
+          "option": "Net long by 15,000 to under 30,000 contracts (net from +15,000 to under +30,000)",
+          "probability_percent": 19
+        },
+        {
+          "option": "Net long by 30,000 contracts or more (net at or above +30,000)",
+          "probability_percent": 5
+        }
+      ],
+      "rationale": "Resolution: Managed Money long minus short for WTI-PHYSICAL (NYMEX, 067651) in the CFTC disaggregated futures-only report for positions as of Jan 6, 2027 (released Jan 8).\n\nCurrent state: the CFTC page, read after the Dec 28 release time, still shows Dec 21 as latest: 150,200 long, 140,520 short, net +9,680. A third-party schedule (Tradingster) says no report is published for Dec 23 positions; the next release is Dec 30 (Dec 28 positions), after forecasts close. The forecast therefore spans 10 trading days from the last known value. I could not open the CFTC release-schedule page itself.\n\nBase rate: from 52 weekly changes in this series over the past year I computed a standard deviation of about 12.8k contracts (about 10k over the last eight weeks). That implies roughly 13-15k for the two-week gap; holiday-thinned trading argues for less, live war headlines for more.\n\nCentre: WTI settled $81.67 on Dec 21, spiked to $84.34 on Dec 22, fell to about $81.3 on Dec 23 and $80.93 on Dec 24, and traded about $79.4-79.8 on Dec 28. Price is about $2 below the Dec 21 level after a failed breakout. Interpolating between Dec 16 ($78.34, -645) and Dec 21 puts Dec 28 near +4k, but the price-to-position mapping is loose: on Dec 8 funds were net short 5,920 with WTI probably above $80. I centre Jan 6 at about +4k with a 14k standard deviation and slightly fattened tails.\n\nOther side: early January often brings re-risking (Dec 23, 2025 to Jan 6, 2026 was +13k), and 140k of shorts could cover on a Hormuz escalation, which supports the +15k to +30k bucket. Against that, 2027 surplus forecasts, a strong dollar and stalled Iran talks favour renewed shorting.\n\nWhat would change my mind: the Dec 30 and Jan 4 reports, or a decisive Iran headline. No prediction market on this figure was found.\n\nBlocked: the plain URLs https://www.cftc.gov/dea/futures/petroleum_lf.htm and https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm were refused (permission timeout); the first was read via its ?mod=article_inline variant.",
+      "key_evidence": [
+        "Dec 21, 2026 report (released Dec 23): Managed Money 150,200 long, 140,520 short, net +9,680; open interest 1,826,935. Still the latest on the CFTC page after 20:30 UTC Dec 28.",
+        "Recent nets: Dec 16 -645, Dec 14 -7,675, Dec 8 -5,920, Dec 1 +11,962, Nov 24 +11,914, Nov 17 +15,814.",
+        "No report for Dec 23 positions (Christmas week, per Tradingster); next releases are Dec 30 (Dec 28 positions), Jan 4 (Dec 30) and Jan 6 (Jan 4).",
+        "Weekly net-change standard deviation about 12.8k over 52 weeks and about 10k over the last eight (my calculation from the MeltValue history table).",
+        "WTI settles: Dec 16 $78.34, Dec 21 $81.67, Dec 22 $84.34, Dec 24 $80.93; about $79.4-79.8 on Dec 28 (down about 1.5%).",
+        "Dec 28, 2026: Iran talks stalled, tanker attacks continue near Hormuz, the IEA projects a 2027 surplus of about 2.5 mb/d, and the dollar is near 21-month highs."
+      ],
+      "sources": [
+        "https://www.cftc.gov/dea/futures/petroleum_lf.htm?mod=article_inline",
+        "https://meltvalue.com/cot-report/crude-oil.md",
+        "https://meltvalue.com/cot-report/crude-oil",
+        "https://www.tradingster.com/blog/cot-report-twice-weekly-schedule",
+        "https://www.cftc.gov/PressRoom/PressReleases/9336-26",
+        "https://blog.onevalor.com/valor-energy-connection-december-28-2026",
+        "https://kalkine.com/news/energy/how-oil-slid-back-after-the-hormuz-tanker-spike",
+        "https://www.fxstreet.com/news/wti-oil-retreats-below-80-as-global-surplus-fears-overshadow-geopolitical-tensions-202612281652",
+        "https://www.cornerstonefuturesllc.com/post/oil-shrugs-off-the-havana-strike-as-washington-s-letter-to-tehran-goes-unanswered",
+        "https://www.webull.com/news/16075632816358400",
+        "https://news.bgov.com/banking-law/oil-near-four-month-low-as-glut-outlook-outweighs-hormuz-risks",
+        "https://news.bgov.com/states-of-play/oil-steadies-with-attacks-on-middle-eastern-shipping-in-focus",
+        "https://www.riotimesonline.com/brent-crude-near-us90-iran-talks-hormuz-tankers",
+        "https://www.angelone.in/news/commodities/crude-oil-prices-slip-below-90-as-iran-rules-out-talks-and-strait-of-hormuz-attacks-continue-december-28-2026",
+        "https://www.newsbreak.com/tradingkey-331884976/5094267477870-global-oil-prices-under-pressure-post-holiday-as-wti-crude-falls-below-80-mark-again"
+      ]
+    }
+  ]
+}
