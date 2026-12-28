@@ -1,0 +1,52 @@
+{
+ "question_id": 47621,
+ "type": "binary",
+ "created_at": "2026-12-28T19:00:33Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "probability_yes_percent": 48,
+   "rationale": "Resolution: the printed preliminary trade balance in the MOF's 'Summary of Exports and Imports for December 2026' (due 8 Jan 2027, 16:00 Taipei) must be >= US$16.00bn. Nothing is determined yet; Taiwan publishes no intra-month customs data, and I found no analyst consensus for December (the MOF English release page could not be opened: permission request timed out).\n\nExports: MOF forecasts US$87.6-91.2bn, below November's 92.73. MOF undershot through most of the boom but November missed its 94.2-96.7 range, and TSMC's November revenue fell 4.3% m/m with December implied lower. Record November export orders (US$130.98bn) and firm Korean 1-20 December exports argue against a large drop. I centre exports near 90, sd about 3.5-4.\n\nImports are the swing. YES needs imports of about 74 or less at 90 exports, i.e. a 3-4% fall from November's record 76.84. For a fall: the import/export ratio (0.829 in November) exceeded the roughly 0.82 break-even in only 2 of 11 months of 2026 and reverted after June's spike; imports have run near 0.79 x prior-month exports for six months, implying about 73.3; December 2025 imports fell 10.3% m/m after a November spike. Against: imports rose 5.8%, 8.3% and 11.5% m/m in Sep-Nov and beat consensus by US$6-8bn two months running; the surge is in electronic components (+110% y/y), SSDs and memory, which are structural; Korea's exports to Taiwan rose 161% y/y in 1-20 December versus 150% in 1-20 November, so memory imports are not retreating. Trading Economics' model forecast is US$13bn, but it missed by 6-9bn in each of the last two months.\n\nSynthesis: imports about 74.5 +/- 4.5, exports about 90 +/- 3.5, surplus about 15.5-16.5 with sd about 5, essentially a coin flip around the threshold. The unconditional 2026 base rate (about 64% of months at or above 16bn) pulls up; import momentum and the lower export guide pull down.\n\nWould change my mind: evidence on December capital-equipment import timing, or signs of chip-licence shipment delays clearing or worsening.",
+   "key_evidence": [
+    "9 Dec 2026 (MOF via CNA/Focus Taiwan/LTN): November exports US$92.73bn (+44.8%), imports record US$76.84bn (+59.9%, +11.5% m/m), surplus US$15.90bn; MOF December export forecast US$87.6-91.2bn, no import forecast.",
+    "9 Dec 2026 (cnyes/vlsi.kr): November imports by end use: raw materials US$50.9bn (+69.6%, electronic components +110%), capital equipment US$17.42bn (+37%, semiconductor equipment +39.5%), consumer goods US$7.83bn (+70.1%, SSD imports up 5.1x).",
+    "2026 monthly series (Trading Economics/ING): surplus Jun 12.2, Jul 17.2, Aug 22.3, Sep 23.63, Oct 27.88, Nov 15.90; imports Jun 62.6, Jul 58.3, Aug 60.1, Sep 63.59, Oct 68.89, Nov 76.84; import/export ratio exceeded the ~0.82 break-even only in June and November.",
+    "9 Nov 2026 (Focus Taiwan): MOF forecast November exports at US$94.2-96.7bn; actual 92.73bn missed the range. Bloomberg consensus for November imports was +46.2% vs +59.9% actual; October imports also beat consensus (+75.1% vs +54.5%).",
+    "21 Dec 2026 (Korea Customs via Korean press): Korea 1-20 December exports US$78.9bn (record, vs 77.4bn in 1-20 November), chips US$39.3bn, exports to Taiwan +161.2% y/y (vs +149.7% in 1-20 November), so Taiwan's memory imports are not easing.",
+    "Dec 2026: TSMC November revenue NT$561.9bn, -4.3% m/m with December implied lower; MOEA record November export orders US$130.98bn, December guided to US$123.1-127.0bn; December 2025 analog: imports fell 10.3% m/m and surplus rose from 16.09bn to 19.43bn."
+   ],
+   "sources": [
+    "https://focustaiwan.tw/business/202612090019",
+    "https://focustaiwan.tw/business/202612220020",
+    "https://www.taipeitimes.com/News/biz/archives/2026/12/10/2003869179",
+    "https://www.ctee.com.tw/news/20261221700806-430701",
+    "https://finance.technews.tw/2026/12/09/taiwan-november-exports-reach-92-73-billion/",
+    "https://www.cna.com.tw/news/afe/202612090258.aspx",
+    "https://ec.ltn.com.tw/article/breakingnews/5667880",
+    "https://news.cnyes.com/news/id/6686146",
+    "https://tw.news.yahoo.com/11%E6%9C%88%E5%87%BA%E5%8F%A3%E6%AD%B7%E5%B9%B4%E6%AC%A1%E9%AB%98-%E8%B2%A1%E9%83%A8%E7%9C%8B%E7%BE%8E%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6%E5%BD%B1%E9%9F%BF-094757689.html",
+    "https://www.vlsi.kr/en/taiwan-exports-nov26-mb-en/",
+    "https://tradingeconomics.com/taiwan/balance-of-trade",
+    "https://tradingeconomics.com/taiwan/imports",
+    "https://tradingeconomics.com/taiwan/balance-of-trade/news/565624",
+    "https://tradingeconomics.com/taiwan/balance-of-trade/news/557602",
+    "https://tradingeconomics.com/taiwan/imports-yoy/news/590498",
+    "https://www.tradingeconomics.com/taiwan/imports-yoy/news/508423",
+    "https://www.taipeitimes.com/News/front/archives/2026/11/10/2003867461",
+    "https://focustaiwan.tw/business/202611090020",
+    "https://chipdispatch.com/articles/taiwan-export-growth-slows-to-44-8-amid-tighter-u-s-chip-controls",
+    "https://news.bgov.com/international-trade/taiwan-says-tariffs-ai-controls-wont-derail-booming-exports",
+    "https://news.cts.com.tw/cna/money/202612/202612093110297.html",
+    "https://vocus.cc/article/6b2fc796fd89780001bedc6d",
+    "https://think.ing.com/snaps/taiwans-trade-surplus-falls-short-of-lofty-expectations-in-june/",
+    "https://think.ing.com/snaps/taiwans-trade-surplus-nearly-doubled-in-2025-amid-ai-driven-demand/",
+    "https://www.focus-economics.com/countries/taiwan/news/trade/taiwan-merchandise-trade-09-01-2026-merchandise-trade-surplus-widens-in-december/",
+    "https://finance.ettoday.net/news/3098511",
+    "https://www.koreancenter.or.kr/news/articleView.html?idxno=1457045",
+    "https://biz.heraldcorp.com/article/10945643",
+    "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/12/21/south-korea039s-exports-hit-record-high-in-20-days-of-december-on-semiconductor-boom",
+    "https://focustaiwan.tw/business/202612160024"
+   ]
+  }
+ ]
+}
