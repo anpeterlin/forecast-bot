@@ -476,7 +476,7 @@
    "open_time": "2026-12-28T05:23:18+00:00",
    "post_id": 47350,
    "resolve_time": "2027-01-07T12:00:00+00:00",
-   "status": "waiting",
+   "status": "missed",
    "title": "What will Japan's November 2026 preliminary real wage growth be, year-on-year?",
    "tournament": "minibench",
    "type": "numeric",
@@ -589,6 +589,18 @@
    "tournament": "minibench",
    "type": "numeric",
    "url": "https://www.metaculus.com/questions/47359"
+  },
+  "47605": {
+   "close_time": "2026-12-28T11:21:30+00:00",
+   "first_seen": "2026-12-28T08:33:20+00:00",
+   "open_time": "2026-12-28T08:21:30+00:00",
+   "post_id": 47360,
+   "resolve_time": "2027-01-08T23:00:00+00:00",
+   "status": "waiting",
+   "title": "What will be the percent change in Applied Digital's (APLD) closing stock price from January 7, 2027 to January 8, 2027?",
+   "tournament": "minibench",
+   "type": "numeric",
+   "url": "https://www.metaculus.com/questions/47360"
   }
  }
 }
