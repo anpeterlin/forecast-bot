@@ -1,10 +1,10 @@
 # Scorecard
 
-Written by the posting job. Last updated 2026-12-27T19:11:23+00:00.
+Written by the posting job. Last updated 2026-12-28T01:16:20+00:00.
 
 ## Coverage
 
-- Questions seen: 22 (missed 1, posted 21)
+- Questions seen: 23 (missed 1, posted 21, waiting 1)
 - Closed questions answered: 21 of 22 (95.5%)
 - Missed question ids: [47501]
 - Minutes from a question opening to its forecast being posted: mean 69.98, worst 119.3

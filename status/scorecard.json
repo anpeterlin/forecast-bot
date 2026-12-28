@@ -11,9 +11,10 @@
  "baseline_points_by_type": {},
  "by_status": {
   "missed": 1,
-  "posted": 21
+  "posted": 21,
+  "waiting": 1
  },
- "checked": "2026-12-27T19:11:23+00:00",
+ "checked": "2026-12-28T01:16:20+00:00",
  "closed_answered": 21,
  "closed_questions": 22,
  "coverage_percent": 95.5,
@@ -45,7 +46,7 @@
    "share_of_window_gone": 0.52
   }
  ],
- "questions_seen": 22,
+ "questions_seen": 23,
  "resolved_and_scored": 0,
- "updated": "2026-12-27T19:11:23+00:00"
+ "updated": "2026-12-28T01:16:20+00:00"
 }
