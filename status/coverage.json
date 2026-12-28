@@ -789,6 +789,18 @@
    "tournament": "minibench",
    "type": "discrete",
    "url": "https://www.metaculus.com/questions/47375"
+  },
+  "47621": {
+   "close_time": "2026-12-28T20:57:31+00:00",
+   "first_seen": "2026-12-28T18:16:45+00:00",
+   "open_time": "2026-12-28T17:57:31+00:00",
+   "post_id": 47376,
+   "resolve_time": "2027-01-08T08:00:00+00:00",
+   "status": "waiting",
+   "title": "Will Taiwan's December 2026 trade surplus be at least US$16 billion?",
+   "tournament": "minibench",
+   "type": "binary",
+   "url": "https://www.metaculus.com/questions/47376"
   }
  }
 }
