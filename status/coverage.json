@@ -656,7 +656,7 @@
    "open_time": "2026-12-28T10:47:13+00:00",
    "post_id": 47365,
    "resolve_time": "2027-01-08T23:00:00+00:00",
-   "status": "waiting",
+   "status": "missed",
    "title": "What will NVIDIA's (NVDA) closing share price be on January 8, 2027?",
    "tournament": "minibench",
    "type": "numeric",
