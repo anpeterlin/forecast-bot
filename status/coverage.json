@@ -457,6 +457,18 @@
    "tournament": "minibench",
    "type": "discrete",
    "url": "https://www.metaculus.com/questions/47348"
+  },
+  "47594": {
+   "close_time": "2026-12-28T08:14:27+00:00",
+   "first_seen": "2026-12-28T05:16:29+00:00",
+   "open_time": "2026-12-28T05:14:27+00:00",
+   "post_id": 47349,
+   "resolve_time": "2027-01-07T09:00:00+00:00",
+   "status": "waiting",
+   "title": "Will Germany's November 2026 real retail turnover be higher than in October 2026 (month-on-month, calendar and seasonally adjusted)?",
+   "tournament": "minibench",
+   "type": "binary",
+   "url": "https://www.metaculus.com/questions/47349"
   }
  }
 }
