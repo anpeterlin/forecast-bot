@@ -180,6 +180,29 @@
    "post_id": 47248,
    "posted_at": "2026-12-24T03:57:18+00:00",
    "rebuilt_from_history": true,
+   "resolution": "no",
+   "resolved_at": "2026-12-28T16:21:00+00:00",
+   "score": {
+    "first_pool": -31.0,
+    "first_two": -28.6,
+    "happened": false,
+    "metaculus": {
+     "baseline_score": -21.16,
+     "coverage": 0.68,
+     "peer_score": -1.1,
+     "relative_legacy_score": -0.04,
+     "spot_baseline_score": -31.02,
+     "spot_peer_score": -1.57,
+     "weighted_coverage": 0.68
+    },
+    "p_yes": 0.5967,
+    "passes": [
+     -25.2,
+     -32.2,
+     -35.8
+    ],
+    "posted": -31.0
+   },
    "status": "posted",
    "title": "Will the Bank of Japan’s December 2026 Summary of Opinions use the word “neutral” at least five times?",
    "tournament": "33121",
