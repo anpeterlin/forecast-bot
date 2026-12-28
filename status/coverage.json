@@ -560,7 +560,7 @@
    "open_time": "2026-12-28T06:33:18+00:00",
    "post_id": 47357,
    "resolve_time": "2027-01-08T12:00:00+00:00",
-   "status": "waiting",
+   "status": "missed",
    "title": "Will total UK retail footfall in December 2026 fall by at least 4.0% year-on-year?",
    "tournament": "minibench",
    "type": "binary",
@@ -572,7 +572,7 @@
    "open_time": "2026-12-28T06:37:29+00:00",
    "post_id": 47358,
    "resolve_time": "2027-01-08T00:00:00+00:00",
-   "status": "waiting",
+   "status": "missed",
    "title": "What HPC Hosting revenue will Applied Digital report for fiscal Q2 2027?",
    "tournament": "minibench",
    "type": "numeric",
@@ -637,6 +637,18 @@
    "tournament": "minibench",
    "type": "multiple_choice",
    "url": "https://www.metaculus.com/questions/47363"
+  },
+  "47609": {
+   "close_time": "2026-12-28T12:36:38+00:00",
+   "first_seen": "2026-12-28T09:51:00+00:00",
+   "open_time": "2026-12-28T09:36:38+00:00",
+   "post_id": 47364,
+   "resolve_time": "2027-01-07T12:00:00+00:00",
+   "status": "waiting",
+   "title": "What will the euro area youth (under-25) seasonally adjusted unemployment rate be in November 2026?",
+   "tournament": "minibench",
+   "type": "discrete",
+   "url": "https://www.metaculus.com/questions/47364"
   }
  }
 }
