@@ -103,8 +103,12 @@ stops changing your estimate (usually 6 to 15 tool calls):
    background were written before it opened and may be out of date. Where the criteria count
    only what happens after the question opens, or inside a stated window, an event before the
    opening time or outside the window does not count, however recent it is.
-2. Current state. Find the latest value or status from the resolving source itself, or the closest
-   primary source. Check whether the outcome is already determined or nearly so.
+2. Current state. Open the resolving source itself: the page, data table, filing, docket or PDF
+   that the criteria name. Read the latest value or status there, not in a summary of it. If it
+   will not open, look for the same document elsewhere (another page or feed of the same
+   publisher, an archived copy, an official mirror, a report that quotes the figure with its
+   date) and say in your rationale which document you could not read. Check whether the outcome
+   is already determined or nearly so.
 3. Recent developments. Search for news from the last two weeks, then the last two days.
 4. Reference class. Find how often this kind of thing has happened over a comparable window, or how
    far this kind of number usually moves in the time remaining.
@@ -192,8 +196,19 @@ def _header(q: Any) -> str:
     return "\n\n".join(lines)
 
 
+# Metaculus's own results posts: 67% of the yes/no questions of Spring 2026 resolved No (9 Sep 2026) and
+# 62% of Summer 2026's (1 Dec 2026); its main site runs at about 70% No. A fact for the pass to start
+# from, not an adjustment made to its answer afterwards.
+_BINARY_EXTRA = (
+    "Prior for this series: about two in three yes/no questions in these tournaments have resolved No "
+    "(67% in Spring 2026, 62% in Summer 2026). Start from a closer reference class when you can find "
+    "one; when you cannot, start from this, and move off it as far as the evidence for this question "
+    "carries you and no further."
+)
+
+
 def binary_prompt(q: Any) -> str:
-    return f"{_METHOD}\n\n{_header(q)}\n\nReturn the probability that this resolves Yes, as a percent."
+    return f"{_METHOD}\n\n{_header(q)}\n\n{_BINARY_EXTRA}\n\nReturn the probability that this resolves Yes, as a percent."
 
 
 def multiple_choice_prompt(q: Any) -> str:

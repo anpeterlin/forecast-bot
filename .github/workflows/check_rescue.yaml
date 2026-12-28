@@ -5,6 +5,11 @@ name: Check last-resort forecaster
 
 on:
   workflow_dispatch:
+    inputs:
+      size:
+        description: "Size of the pass: lean, standard or full (see forecaster/budget.py)"
+        required: false
+        default: "full"
 
 permissions:
   contents: read
@@ -30,3 +35,4 @@ jobs:
           METACULUS_TOKEN: ${{ secrets.METACULUS_TOKEN }}
           FB_RESCUE_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           FB_RESCUE_MODEL: ${{ vars.FB_RESCUE_MODEL || 'claude-fable-5-2' }}
+          FB_RESCUE_CHECK_SIZE: ${{ inputs.size || 'full' }}

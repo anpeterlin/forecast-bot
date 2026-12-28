@@ -10,9 +10,17 @@ It calls the Messages API directly. Anthropic's web search and web fetch tools r
 Anthropic's side, and the answer comes back through one tool call, so it arrives as
 structured data. Nothing here starts a process, reads a file, or sees any other secret.
 
-API details were checked against the Claude Platform documentation on 25 December 2026:
-tool types web_search_20250305 and web_fetch_20250910, the pause_turn stop reason, automatic
-prompt caching with a top-level cache_control field, and the usage fields used for costing.
+API details were checked against the Claude Platform documentation on 25 and 28 December 2026:
+the pause_turn stop reason, automatic prompt caching with a top-level cache_control field, the
+usage fields used for costing, and the tool versions. The pass asks for web_search_20260318 and
+web_fetch_20260318: with these Claude filters search results and pages with code before they
+reach its context, so a pass reads the same sources for fewer tokens (the documentation: no
+charge for that code beyond tokens, no beta header, supported on claude-fable-5-2). If the API
+refuses the first request, the pass falls back to the first tool versions (web_search_20250305,
+web_fetch_20250910) and carries on. The same pages say that max_uses counts per request, so a
+pass that is continued over several requests keeps its own count and hands each request only
+what is left. claude-fable-5-2 thinks adaptively at high effort when a request says nothing
+about thinking, which is what a research pass wants, so the request says nothing.
 """
 from __future__ import annotations
 
@@ -68,6 +76,11 @@ class ApiConfig:
     deadline_s: float = field(default_factory=lambda: float(os.getenv("FB_RESCUE_PASS_SECONDS", "540") or 540))
     api_version: str = field(default_factory=lambda: os.getenv("FB_API_VERSION", "2026-10-21").strip() or "2026-10-21")
     blocked_domains: tuple[str, ...] = ("metaculus.com",)  # the bot never reads the community prediction
+    search_tool: str = field(default_factory=lambda: os.getenv("FB_API_SEARCH_TOOL", "web_search_20260318").strip() or "web_search_20260318")
+    fetch_tool: str = field(default_factory=lambda: os.getenv("FB_API_FETCH_TOOL", "web_fetch_20260318").strip() or "web_fetch_20260318")
+
+
+FIRST_SEARCH_TOOL, FIRST_FETCH_TOOL = "web_search_20250305", "web_fetch_20250910"  # accepted everywhere; the fallback
 
 
 def key_present() -> bool:
@@ -89,11 +102,16 @@ def estimate_cost(model: str, usage: dict[str, int]) -> float:
     return tokens / 1e6 + usage.get("web_search_requests", 0) * _SEARCH_USD
 
 
-def _tools(schema: dict[str, Any], cfg: ApiConfig, with_fetch: bool) -> list[dict[str, Any]]:
+def _tools(schema: dict[str, Any], cfg: ApiConfig, with_fetch: bool, first_versions: bool = False,
+           searches_used: int = 0, fetches_used: int = 0) -> list[dict[str, Any]]:
+    """The tools for one request. The limits are what the pass has left, because the API counts max_uses per request."""
     blocked = list(cfg.blocked_domains)
-    tools: list[dict[str, Any]] = [{"type": "web_search_20250305", "name": "web_search", "max_uses": cfg.max_searches}]
+    search_type = FIRST_SEARCH_TOOL if first_versions else cfg.search_tool
+    fetch_type = FIRST_FETCH_TOOL if first_versions else cfg.fetch_tool
+    tools: list[dict[str, Any]] = [{"type": search_type, "name": "web_search", "max_uses": max(1, cfg.max_searches - searches_used)}]
     if with_fetch:
-        tools.append({"type": "web_fetch_20250910", "name": "web_fetch", "max_uses": cfg.max_fetches, "max_content_tokens": cfg.max_fetch_tokens})
+        tools.append({"type": fetch_type, "name": "web_fetch", "max_uses": max(1, cfg.max_fetches - fetches_used),
+                      "max_content_tokens": cfg.max_fetch_tokens})
     if blocked:
         for tool in tools:
             tool["blocked_domains"] = blocked
@@ -165,6 +183,7 @@ def run_pass(
     usage = {k: 0 for k in ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens", "web_search_requests", "web_fetch_requests")}
     started = time.monotonic()
     with_fetch, nudged, requests_made, retries = True, False, 0, 0
+    first_versions = cfg.search_tool == FIRST_SEARCH_TOOL and cfg.fetch_tool == FIRST_FETCH_TOOL
     required = [k for k in (schema.get("required") or []) if k != "rationale"]
 
     def spent() -> float:
@@ -183,7 +202,7 @@ def run_pass(
             "cache_control": {"type": "ephemeral"},
             "system": _SYSTEM,
             "messages": messages,
-            "tools": _tools(schema, cfg, with_fetch),
+            "tools": _tools(schema, cfg, with_fetch, first_versions, usage["web_search_requests"], usage["web_fetch_requests"]),
         }
         try:
             status, response_headers, payload = post(API_URL, headers, body, max(30.0, left))
@@ -204,6 +223,11 @@ def run_pass(
                 raise ApiUnavailable(f"no API credit is available ({message})", spent())
             if status == 400 and with_fetch and "web fetch" in low and "not enabled" in low:
                 with_fetch = False  # the organization has web fetch turned off: search results still carry the content
+                continue
+            if status == 400 and not first_versions and len(messages) == 1:
+                # Refused before any research was done. The newer tool versions are the one thing here that an
+                # account or a model may not take, so try once more with the first versions.
+                first_versions = True
                 continue
             if status in (429, 500, 502, 503, 504, 529):
                 retries += 1
@@ -229,7 +253,8 @@ def run_pass(
         content = payload.get("content") or []
         for block in content:
             if isinstance(block, dict) and block.get("type") == "tool_use" and block.get("name") == ANSWER_TOOL and usable(block.get("input")):
-                return {"output": block["input"], "cost_usd": spent(), "usage": dict(usage), "model": cfg.model, "requests": requests_made}
+                return {"output": block["input"], "cost_usd": spent(), "usage": dict(usage), "model": cfg.model, "requests": requests_made,
+                        "tools": "first" if first_versions else "current"}
 
         stop = payload.get("stop_reason")
         if content:  # an empty assistant turn would be refused
@@ -250,7 +275,8 @@ def run_pass(
         text = "\n".join(str(b.get("text") or "") for b in content if isinstance(b, dict) and b.get("type") == "text")
         written = _last_json_object(text)
         if usable(written):  # the answer was written out instead of submitted
-            return {"output": written, "cost_usd": spent(), "usage": dict(usage), "model": cfg.model, "requests": requests_made}
+            return {"output": written, "cost_usd": spent(), "usage": dict(usage), "model": cfg.model, "requests": requests_made,
+                    "tools": "first" if first_versions else "current"}
         if nudged:
             raise ApiPassError(f"the pass ended without submitting a forecast (stop reason {stop})", spent())
         nudged = True

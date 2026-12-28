@@ -23,6 +23,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable, Sequence
 
+from forecaster import budget
+
 STATUS_DIR = Path(os.getenv("FB_STATUS_DIR", "status"))
 COVERAGE = "coverage.json"
 SCORECARD = "scorecard.json"
@@ -129,10 +131,23 @@ def close_out(ledger: dict[str, Any], now: datetime) -> list[tuple[int, dict[str
 
 
 # ------------------------------------------------------------------------------ last-resort forecasts
+def _work(usages: Any) -> dict[str, int]:
+    """Tokens read and written and tools used over one or more passes, from the usage the API reported."""
+    rows = [u for u in (usages if isinstance(usages, list) else [usages]) if isinstance(u, dict)]
+    total = lambda *keys: int(sum(int(u.get(k) or 0) for u in rows for k in keys))  # noqa: E731
+    return {
+        "tokens_in": total("input_tokens", "cache_creation_input_tokens"),
+        "tokens_cached": total("cache_read_input_tokens"),
+        "tokens_out": total("output_tokens"),
+        "searches": total("web_search_requests"),
+        "fetches": total("web_fetch_requests"),
+    }
+
+
 def note_rescue(ledger: dict[str, Any], question_id: int, info: dict[str, Any], now: datetime) -> None:
     """Record one last-resort attempt and what it cost, whether or not it ended in a posted forecast."""
     log = ledger.setdefault("last_resort", [])
-    log.append({
+    row = {
         "at": _iso(now),
         "question_id": int(question_id),
         "usd": round(float(info.get("cost_usd") or 0.0), 4),
@@ -140,7 +155,14 @@ def note_rescue(ledger: dict[str, Any], question_id: int, info: dict[str, Any], 
         "passes": int(info.get("passes") or 0),
         "model": info.get("model"),
         "error": info.get("error"),
-    })
+    }
+    if info.get("size"):  # what the pass was allowed to read, and what it did read: the cost of each size is learned from these
+        row["size"] = str(info["size"])
+    if info.get("usage"):
+        row["work"] = _work(info["usage"])
+    if info.get("tools"):
+        row["tools"] = info["tools"]
+    log.append(row)
     del log[:-500]  # the last 500 attempts are plenty for the monthly budget and for a look back
 
 
@@ -162,14 +184,21 @@ def cycle_bounds(now: datetime, day: int | None = None) -> tuple[datetime, datet
 def note_api_pass(ledger: dict[str, Any], question_id: int, info: dict[str, Any], now: datetime) -> None:
     """Record one extra pass the job ran through the Claude API and what it cost, used or not."""
     log = ledger.setdefault("api_extra", [])
-    log.append({
+    row = {
         "at": _iso(now),
         "question_id": int(question_id),
         "usd": round(float(info.get("cost_usd") or 0.0), 4),
         "used": bool(info.get("used")),
         "model": info.get("model"),
         "error": info.get("error"),
-    })
+    }
+    if info.get("size"):
+        row["size"] = str(info["size"])
+    if info.get("usage"):
+        row["work"] = _work(info["usage"])
+    if info.get("tools"):
+        row["tools"] = info["tools"]
+    log.append(row)
     del log[:-3000]
 
 
@@ -289,8 +318,31 @@ def _mean(values: Iterable[float]) -> float | None:
     return round(sum(values) / len(values), 2) if values else None
 
 
-def summarise(ledger: dict[str, Any], now: datetime) -> dict[str, Any]:
-    """Totals over the ledger. Everything here is recomputed from the entries each time."""
+def fallback_plan(ledger: dict[str, Any], now: datetime, skip: Iterable[Any] = ()) -> dict[str, Any]:
+    """Where the fallback stands: how often the sessions failed lately and what a last resort gets now."""
+    _, end = cycle_bounds(now)
+    look = budget.outlook(ledger, now, end, skip=skip)
+    left = API_MONTHLY_USD - api_cycle_spend(ledger, now)["total_usd"]
+    plans = {}
+    for label, tournament in (("minibench", budget.MINIBENCH), ("season", "season")):
+        plan = budget.plan_rescue(ledger, left, look, tournament)
+        plans[label] = "none: the credit is used up" if plan is None else f"{plan.passes} {plan.size.name} (about ${plan.usd:.2f})"
+    return {
+        "sessions_down_now": budget.sessions_down(ledger, now, skip=skip),
+        "share_sessions_failed_recently": look.share,
+        "last_resorts_expected_this_cycle": round(look.units_left, 1),
+        "credit_left_usd": round(left, 2),
+        "held_for_last_resorts_usd": min(round(max(left, 0.0), 2), budget.rescue_reserve(ledger, look)),
+        "a_last_resort_gets": plans,
+        "cost_per_pass_usd": {size.name: budget.expected_cost(ledger, size) for size in budget.SIZES.values()},
+    }
+
+
+def summarise(ledger: dict[str, Any], now: datetime, skip: Iterable[Any] = ()) -> dict[str, Any]:
+    """Totals over the ledger. Everything here is recomputed from the entries each time.
+
+    `skip` names the tournaments whose forecasts are refreshed; the fallback does not serve them.
+    """
     entries = list(ledger["questions"].values())
     by_status: dict[str, int] = {}
     for e in entries:
@@ -320,6 +372,10 @@ def summarise(ledger: dict[str, Any], now: datetime) -> dict[str, Any]:
         }
     if attempts or ledger.get("api_extra"):
         out["api_credit"] = api_cycle_spend(ledger, now)
+        try:
+            out["fallback"] = fallback_plan(ledger, now, skip)
+        except Exception:  # a notice only: never lose the scorecard over it
+            pass
     kinds: dict[str, Any] = {}
     for kind in sorted({str(e.get("type")) for e in scored}):
         rows = [e["score"] for e in scored if str(e.get("type")) == kind]
@@ -339,6 +395,14 @@ def summarise(ledger: dict[str, Any], now: datetime) -> dict[str, Any]:
             }
         if kind == "binary":
             block["calibration"] = _calibration([(r.get("p_yes"), r.get("happened")) for r in rows])
+            # By outcome: about two thirds of this series' yes/no questions resolve No, and a bot that
+            # believes too readily that things will happen loses its points there.
+            sides = {}
+            for label, flag in (("yes", True), ("no", False)):
+                part = [r for r in rows if r.get("happened") is flag]
+                if part:
+                    sides[label] = {"count": len(part), "posted": _mean(r.get("posted") for r in part), "mean_p_yes": _mean(r.get("p_yes") for r in part)}
+            block["by_outcome"] = sides
         if kind in ("numeric", "discrete", "date"):
             spots = [r.get("cumulative") for r in rows if isinstance(r.get("cumulative"), (int, float))]
             if spots:
@@ -400,6 +464,15 @@ def scorecard_text(summary: dict[str, Any]) -> str:
             f"- API credit, cycle {credit['cycle_start']} to {credit['cycle_end']}: estimated ${credit['total_usd']:.2f} of ${credit['budget_usd']:.0f} used "
             f"(${credit['extra_passes_usd']:.2f} on {credit['extra_passes_used']} extra passes, ${credit['last_resort_usd']:.2f} on last-resort forecasts)"
         )
+    plan = summary.get("fallback")
+    if plan:
+        gets = plan.get("a_last_resort_gets") or {}
+        lines.append(
+            f"- Fallback: the sessions failed on about {plan['share_sessions_failed_recently']:.0%} of recent questions"
+            + (" and look to be down now" if plan.get("sessions_down_now") else "")
+            + f"; about {plan['last_resorts_expected_this_cycle']:.0f} more last resorts are expected this cycle; ${plan['held_for_last_resorts_usd']:.2f} "
+            f"of the ${plan['credit_left_usd']:.2f} left is held for them. A last resort now gets: MiniBench {gets.get('minibench')}, season {gets.get('season')}."
+        )
     lines += ["", "## Scores on resolved questions", ""]
     kinds = summary.get("baseline_points_by_type") or {}
     if not kinds:
@@ -418,6 +491,9 @@ def scorecard_text(summary: dict[str, Any]) -> str:
             if b.get("second_look"):
                 s = b["second_look"]
                 lines.append(f"\nSecond looks, {kind}: {s['count']} questions, posted {s['posted']} against {s['without_it']} without the second look.")
+            for label, side in (b.get("by_outcome") or {}).items():
+                said = f"{side['mean_p_yes']:.0%}" if isinstance(side.get("mean_p_yes"), (int, float)) else "unknown"
+                lines.append(f"\nYes/no questions that resolved {label.capitalize()}: {side['count']}, mean posted {said} Yes, mean score {side.get('posted')}.")
             for row in b.get("calibration") or []:
                 lines.append(f"\nPosted between {row['posted_between']}: {row['count']} questions, mean posted {row['mean_posted']:.0%}, resolved Yes {row['share_yes']:.0%}.")
             for key in ("result_inside_10_to_90", "result_inside_1_to_99"):

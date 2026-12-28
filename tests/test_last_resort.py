@@ -1,5 +1,5 @@
 """The last-resort forecaster: the Claude API pass, which questions it takes, its budget, and the posting path."""
-import asyncio, json
+import asyncio, json, threading, time
 from datetime import datetime, timedelta, timezone
 
 import pytest
@@ -45,11 +45,34 @@ def test_pass_researches_on_the_server_and_returns_the_submitted_answer():
     assert url == "https://api.anthropic.com/v1/messages" and headers["x-api-key"] == "test-key" and headers["anthropic-version"]
     assert body["model"] == "claude-fable-5-2" and body["cache_control"] == {"type": "ephemeral"}
     kinds = {t.get("type") or t["name"]: t for t in body["tools"]}
-    assert set(kinds) == {"web_search_20250305", "web_fetch_20250910", "submit_forecast"}
-    assert kinds["web_search_20250305"]["blocked_domains"] == ["metaculus.com"] and kinds["web_fetch_20250910"]["max_content_tokens"] == 12000
+    assert set(kinds) == {"web_search_20260318", "web_fetch_20260318", "submit_forecast"} and out["tools"] == "current"
+    assert kinds["web_search_20260318"]["blocked_domains"] == ["metaculus.com"] and kinds["web_fetch_20260318"]["max_content_tokens"] == 12000
     assert kinds["submit_forecast"]["input_schema"] is not None and "blocked_domains" not in kinds["submit_forecast"]
+    assert (kinds["web_search_20260318"]["max_uses"], kinds["web_fetch_20260318"]["max_uses"]) == (10, 8)
     # the paused turn is sent back exactly as it came, so the server carries on where it stopped
     assert server.seen[1][2]["messages"][1] == {"role": "assistant", "content": search}
+    # the API counts max_uses per request, so the second request is handed only what the pass has left
+    assert [t.get("max_uses") for t in server.seen[1][2]["tools"]] == [10 - 3, 8 - 2, None]
+
+def test_tool_limits_hold_over_a_pass_that_is_continued_many_times():
+    search = [{"type": "server_tool_use", "id": "srvtoolu_1", "name": "web_search", "input": {"query": "q"}}]
+    server = Server(*[reply("pause_turn", search)] * 4, reply("tool_use", [submit()]))
+    out = server.run(cfg=ApiConfig(api_key="k", deadline_s=300, max_searches=4, max_fetches=2))
+    assert out["requests"] == 5
+    assert [[t.get("max_uses") for t in body["tools"]][:2] for _, _, body in server.seen] == [[4, 2], [1, 1], [1, 1], [1, 1], [1, 1]]
+
+def test_an_account_that_refuses_the_newer_tools_gets_the_first_versions():
+    refused = (400, {}, {"error": {"type": "invalid_request_error", "message": "tools.0.type: Input tag 'web_search_20260318' does not match any of the expected tags"}})
+    server = Server(refused, reply("tool_use", [submit()]))
+    out = server.run()
+    assert out["output"] == ANSWER and out["tools"] == "first"
+    assert [t.get("type") for t in server.seen[0][2]["tools"]] == ["web_search_20260318", "web_fetch_20260318", None]
+    assert [t.get("type") for t in server.seen[1][2]["tools"]] == ["web_search_20250305", "web_fetch_20250910", None]
+    with pytest.raises(ApiPassError):                       # refused again: the tools were not the reason, so the pass fails as before
+        Server(refused, refused).run()
+    asked_for = ApiConfig(api_key="k", deadline_s=300, search_tool="web_search_20250305", fetch_tool="web_fetch_20250910")
+    with pytest.raises(ApiPassError):                       # already on the first versions: nothing to fall back to
+        Server(refused).run(cfg=asked_for)
 
 def test_cost_is_worked_out_from_the_reported_usage():
     usage = {"input_tokens": 1000, "output_tokens": 500, "cache_read_input_tokens": 40000, "cache_creation_input_tokens": 20000, "web_search_requests": 3}
@@ -90,7 +113,7 @@ def test_busy_answers_are_retried_and_a_disabled_fetch_tool_is_dropped():
     assert busy.run()["output"] == ANSWER and busy.slept == [7.0]
     off = Server((400, {}, {"error": {"type": "invalid_request_error", "message": "Web fetch is not enabled for this organization"}}), reply("tool_use", [submit()]))
     assert off.run()["output"] == ANSWER
-    assert [t.get("type") for t in off.seen[1][2]["tools"]] == ["web_search_20250305", None]
+    assert [t.get("type") for t in off.seen[1][2]["tools"]] == ["web_search_20260318", None]
     stuck = Server(*[(500, {}, {"error": {"type": "api_error", "message": "x"}})] * 4)
     with pytest.raises(ApiPassError):
         stuck.run()
@@ -121,12 +144,29 @@ def test_the_key_does_not_change_where_ordinary_forecasts_come_from(job, monkeyp
     assert main.backend() == "committed" and not main.rescue_available()
     assert main.run_rescues([("t", binary(1, 30), None)], set(), set(), NOW) == {}
 
+def fake_rescues(monkeypatch, outcome):
+    """Stand in for the research: every job is answered by `outcome(job)`. Returns the list the jobs are recorded in."""
+    seen = []
+    def fake(jobs, publish=True, on_done=None):
+        infos = []
+        for job in jobs:
+            seen.append(job)
+            info = {"posted": True, "unavailable": False, "cost_usd": 2.5, "passes": job.runs, "model": job.cfg.model, "size": job.size, "error": None, "usage": []}
+            info.update(outcome(job) or {})
+            if on_done:
+                on_done(job, info)
+            infos.append(info)
+        return infos
+    monkeypatch.setattr(main, "rescue_many", fake)
+    return seen
+
+def closed(ledger, qid, hours_ago, status="missed", tournament="minibench", **more):
+    when = datetime.now(timezone.utc) - timedelta(hours=hours_ago)
+    ledger["questions"][str(qid)] = dict({"status": status, "tournament": tournament, "first_seen": (when - timedelta(hours=3)).isoformat(),
+                                          "close_time": when.isoformat()}, **more)
+
 def test_only_questions_about_to_close_with_no_forecast_are_taken(job, monkeypatch):
-    taken = []
-    def fake(question, kind, left, cfg, publish=True, **_):
-        taken.append((question.id_of_question, kind, round(left)))
-        return {"posted": True, "unavailable": False, "cost_usd": 2.5, "passes": 2, "model": cfg.model, "error": None, "usage": []}
-    monkeypatch.setattr(main, "rescue_one", fake)
+    seen = fake_rescues(monkeypatch, lambda job: None)
     (job / "forecasts").mkdir()
     (job / "forecasts" / "5.json").write_text(json.dumps({"question_id": 5, "type": "binary", "created_at": NOW.isoformat(), "passes": [ANSWER]}))
     questions = [
@@ -138,48 +178,102 @@ def test_only_questions_about_to_close_with_no_forecast_are_taken(job, monkeypat
         ("pulse", binary(6, 30), None),        # a tournament whose forecasts are refreshed, not scored at close
         ("season", binary(7, 30), NOW),        # an update, not a first forecast
         ("minibench", binary(8, 20), None),    # taken, and first because it closes soonest
+        ("season", binary(9, 70), None),       # inside the wider window, which opens only when the sessions are down
     ]
     done = main.run_rescues(questions, {4}, {"pulse"}, NOW)
-    assert [t[0] for t in taken] == [8, 2] and set(done) == {8, 2} and taken[0][1] == "binary"
+    assert [j.question.id_of_question for j in seen] == [8, 2] and set(done) == {8, 2} and seen[0].kind == "binary"
     ledger = record.load()
     assert [(a["question_id"], a["usd"], a["posted"]) for a in ledger["last_resort"]] == [(8, 2.5, True), (2, 2.5, True)]
     assert record.rescue_spend(ledger, datetime.now(timezone.utc)) == (5.0, 5.0)
 
-def test_spending_stops_at_the_daily_limit_and_when_the_api_is_unavailable(job, monkeypatch, capsys):
-    calls = []
-    def fake(question, kind, left, cfg, publish=True, **_):
-        calls.append(question.id_of_question)
-        return {"posted": True, "unavailable": False, "cost_usd": 9.0, "passes": 2, "model": cfg.model, "error": None, "usage": []}
-    monkeypatch.setattr(main, "rescue_one", fake)
+def test_when_the_sessions_are_down_questions_are_taken_earlier(job, monkeypatch, capsys):
+    seen = fake_rescues(monkeypatch, lambda job: None)
+    ledger = record.load()
+    closed(ledger, 101, 1.0); closed(ledger, 102, 0.5)          # the two latest questions closed with no session forecast
+    record.save(ledger)
+    questions = [("minibench", binary(1, 150), None), ("minibench", binary(2, 70), None), ("minibench", binary(3, 40), None)]
+    main.run_rescues(questions, set(), set(), NOW)
+    assert [j.question.id_of_question for j in seen] == [3, 2]   # 70 minutes left is now inside the window; 150 is not
+    assert "no research session answered" in capsys.readouterr().out
+    # one session answer among the latest closings and the ordinary window applies again
+    ledger = record.load(); closed(ledger, 103, 0.2, status="posted"); record.save(ledger)
+    seen.clear()
+    main.run_rescues([("minibench", binary(4, 70), None)], set(), set(), NOW)
+    assert seen == []
+
+def test_the_size_of_a_last_resort_follows_the_credit_and_the_outage(job, monkeypatch):
+    seen = fake_rescues(monkeypatch, lambda job: {"cost_usd": 0.5})
+    quiet = [("minibench", binary(1, 20), None), ("season", binary(2, 30), None)]
+    main.run_rescues(quiet, set(), set(), NOW)
+    full = ApiConfig()
+    # a healthy record and a full credit: a MiniBench question gets one full pass, a season question two
+    assert [(j.size, j.runs, j.cfg.max_searches, j.cfg.max_fetches) for j in seen] == [("full", 1, full.max_searches, full.max_fetches)] + [("full", 2, full.max_searches, full.max_fetches)]
+
+    # the record of 28 December 2026: a round opening while the sessions are down, and $20 of the credit gone
+    ledger = record.load()
+    for i in range(30):
+        closed(ledger, 200 + i, 1 + i * 0.5)
+    ledger["api_extra"] = [{"at": datetime.now(timezone.utc).isoformat(), "question_id": 1, "usd": 20.0, "used": False}]
+    record.save(ledger)
+    seen.clear()
+    burst = [("minibench", binary(10 + i, 20 + i), None) for i in range(12)]
+    done = main.run_rescues(burst, set(), set(), NOW)
+    assert len(seen) == main.RESCUE_MAX_PER_RUN == 8 and len(done) == 8       # all that one run takes, not three
+    assert {(j.size, j.runs, j.cfg.max_searches, j.cfg.max_fetches, j.cfg.max_fetch_tokens) for j in seen} == {("lean", 1, 4, 2, 6000)}
+    assert all(a.get("size") == "lean" for a in record.load()["last_resort"][-8:])
+
+def test_spending_stops_at_the_daily_stop_when_the_credit_is_gone_and_when_the_api_is_unavailable(job, monkeypatch, capsys):
+    seen = fake_rescues(monkeypatch, lambda job: {"cost_usd": 9.0})
     monkeypatch.setattr(main, "RESCUE_DAILY_USD", 15.0)
     questions = [("season", binary(q, 20 + q), None) for q in (1, 2, 3)]
-    assert set(main.run_rescues(questions, set(), set(), NOW)) == {1, 2}        # 9 + 9 reaches the limit of 15: the third is left
-    assert "Last-resort budget reached" in capsys.readouterr().out
-    assert main.run_rescues(questions, set(), set(), NOW) == {} and calls == [1, 2]     # and nothing more today
+    assert set(main.run_rescues(questions, set(), set(), NOW)) == {1, 2, 3}     # planned at about $4 each, so all three fit under the stop
+    assert main.run_rescues([("season", binary(4, 30), None)], set(), set(), NOW) == {}     # $27 on record today: over the stop
+    assert "Last-resort daily stop" in capsys.readouterr().out and [j.question.id_of_question for j in seen] == [1, 2, 3]
+
+    monkeypatch.setattr(record, "STATUS_DIR", job / "credit-gone")
+    monkeypatch.setattr(main, "RESCUE_DAILY_USD", 1000.0)
+    ledger = record.load()
+    ledger["api_extra"] = [{"at": datetime.now(timezone.utc).isoformat(), "question_id": 1, "usd": 99.9, "used": True}]
+    record.save(ledger)
+    assert main.run_rescues(questions, set(), set(), NOW) == {}                 # nothing left in the cycle's credit
+    assert "API credit used up" in capsys.readouterr().out
 
     monkeypatch.setattr(record, "STATUS_DIR", job / "other-status")
-    def down(question, kind, left, cfg, publish=True, **_):
-        calls.append(question.id_of_question)
-        return {"posted": False, "unavailable": True, "cost_usd": 0.0, "passes": 0, "model": cfg.model, "error": "no API credit is available", "usage": []}
-    monkeypatch.setattr(main, "rescue_one", down)
-    assert main.run_rescues(questions, set(), set(), NOW) == {} and calls == [1, 2, 1]   # one failed try, not three
-    assert "Last-resort forecast failed" in capsys.readouterr().out
+    seen = fake_rescues(monkeypatch, lambda job: {"posted": False, "unavailable": True, "cost_usd": 0.0, "passes": 0, "error": "no API credit is available"})
+    for _ in range(3):                                                           # turned away at once: nothing spent, so it is tried again each run
+        assert main.run_rescues(questions[:1], set(), set(), NOW) == {}
+    assert "Last-resort forecast failed" in capsys.readouterr().out and len(seen) == 3
+
+    monkeypatch.setattr(record, "STATUS_DIR", job / "paid-failures")
+    seen = fake_rescues(monkeypatch, lambda job: {"posted": False, "cost_usd": 0.7, "passes": 0, "error": "the pass ended without submitting a forecast"})
+    for _ in range(3):
+        assert main.run_rescues(questions[:1], set(), set(), NOW) == {}
+    assert len(seen) == 2 and "Last resort given up" in capsys.readouterr().out    # two paid tries on one question, then it is left
 
 
-def test_minibench_gets_one_cheaper_pass_and_stops_at_its_ceiling(job, monkeypatch):
-    seen = []
-    def fake(question, kind, left, cfg, publish=True, runs=None):
-        seen.append((question.id_of_question, runs, cfg.max_searches, cfg.max_fetches))
-        return {"posted": True, "unavailable": False, "cost_usd": 6.0, "passes": runs or 2, "model": cfg.model, "error": None, "usage": []}
-    monkeypatch.setattr(main, "rescue_one", fake)
-    monkeypatch.setattr(main, "RESCUE_DAILY_USD", 100.0)
-    monkeypatch.setattr(main, "RESCUE_MINIBENCH_CYCLE_USD", 10.0)
-    questions = [("minibench", binary(1, 20), None), ("minibench", binary(2, 21), None),
-                 ("minibench", binary(3, 22), None), ("season", binary(4, 30), None)]
-    done = main.run_rescues(questions, set(), set(), NOW)
-    assert set(done) == {1, 2, 4}                     # the third MiniBench question is over the ceiling; the season one is not
-    full = ApiConfig()
-    assert seen[0] == (1, 1, 5, 3) and seen[2] == (4, None, full.max_searches, full.max_fetches)
+def test_last_resorts_are_researched_side_by_side_and_each_is_recorded_as_it_finishes(job, monkeypatch):
+    lock, running, peak = threading.Lock(), [0], [0]
+    def slow_pass(prompt, schema, cfg):
+        with lock:
+            running[0] += 1; peak[0] = max(peak[0], running[0])
+        time.sleep(0.25)
+        with lock:
+            running[0] -= 1
+        return {"output": dict(ANSWER), "cost_usd": 0.5, "usage": {"web_search_requests": 2, "cache_creation_input_tokens": 30000}, "model": cfg.model, "requests": 1, "tools": "current"}
+    monkeypatch.setattr(api_pass, "run_pass", slow_pass)
+    monkeypatch.setattr(main, "RESCUE_CONCURRENCY", 3)
+    jobs = [main.RescueJob(binary(300 + i, 40), "binary", ApiConfig(api_key="k"), 1, "lean") for i in range(6)]
+    order = []
+    began = time.monotonic()
+    infos = main.rescue_many(jobs, publish=False, on_done=lambda job, info: order.append(job.question.id_of_question))
+    took = time.monotonic() - began
+    assert [i["posted"] for i in infos] == [True] * 6 and sorted(order) == [300 + i for i in range(6)]
+    assert peak[0] == 3 and took < 6 * 0.25                     # three at a time, never more, and faster than one after another
+    assert all(i["size"] == "lean" and i["tools"] == ["current"] for i in infos)
+    saved = json.loads(committed.forecast_path(303).read_text())
+    assert saved["pass_size"] == "lean" and len(saved["passes"]) == 1
+    late = main.rescue_many([main.RescueJob(binary(400, 3), "binary", ApiConfig(api_key="k"), 1, "lean")], publish=False)
+    assert not late[0]["posted"] and "minutes were left" in late[0]["error"]    # nothing is spent on a question that cannot be posted in time
 
 
 # ---------------------------------------------------------------- the whole path, with the framework in the loop
@@ -202,7 +296,7 @@ def test_a_last_resort_forecast_is_pooled_posted_filed_and_recorded(job, monkeyp
     assert check_forecast.check(77, job) == []
 
     # the same thing through a whole run of the job: posted, kept out of the queue, and on the record
-    monkeypatch.setattr(main, "rescue_one", lambda question, kind, left, cfg, publish=True: {**info, "cost_usd": 2.5})
+    fake_rescues(monkeypatch, lambda job: {**info, "cost_usd": 2.5})
     class Client:
         def get_all_open_questions_from_tournament(self, tournament_id):
             return [binary(78, 40)]
@@ -213,7 +307,7 @@ def test_a_last_resort_forecast_is_pooled_posted_filed_and_recorded(job, monkeyp
             return []
     main.run_committed(Bot(), Client(), ["season"], test=False)
     entry = record.load()["questions"]["78"]
-    assert entry["status"] == "posted" and entry["last_resort"] == {"model": "claude-fable-5-2", "passes": 2, "cost_usd": 2.5}
+    assert entry["status"] == "posted" and entry["last_resort"] == {"model": "claude-fable-5-2", "passes": 2, "cost_usd": 2.5, "size": "full"}
     assert not (committed.QUEUE_DIR / "78.json").exists()
     summary = record.summarise(record.load(), datetime.now(timezone.utc))
     assert summary["last_resort"]["forecasts_posted"] == 1 and "Last-resort forecasts" in record.scorecard_text(summary)
