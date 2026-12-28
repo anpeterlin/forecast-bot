@@ -584,7 +584,7 @@
    "open_time": "2026-12-28T07:10:46+00:00",
    "post_id": 47359,
    "resolve_time": "2027-01-07T12:00:00+00:00",
-   "status": "waiting",
+   "status": "missed",
    "title": "How many job cuts will Challenger report for December 2026 (in thousands)?",
    "tournament": "minibench",
    "type": "numeric",
