@@ -649,6 +649,18 @@
    "tournament": "minibench",
    "type": "discrete",
    "url": "https://www.metaculus.com/questions/47364"
+  },
+  "47610": {
+   "close_time": "2026-12-28T13:47:13+00:00",
+   "first_seen": "2026-12-28T10:50:44+00:00",
+   "open_time": "2026-12-28T10:47:13+00:00",
+   "post_id": 47365,
+   "resolve_time": "2027-01-08T23:00:00+00:00",
+   "status": "waiting",
+   "title": "What will NVIDIA's (NVDA) closing share price be on January 8, 2027?",
+   "tournament": "minibench",
+   "type": "numeric",
+   "url": "https://www.metaculus.com/questions/47365"
   }
  }
 }
