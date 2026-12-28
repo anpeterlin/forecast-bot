@@ -596,7 +596,7 @@
    "open_time": "2026-12-28T08:21:30+00:00",
    "post_id": 47360,
    "resolve_time": "2027-01-08T23:00:00+00:00",
-   "status": "waiting",
+   "status": "missed",
    "title": "What will be the percent change in Applied Digital's (APLD) closing stock price from January 7, 2027 to January 8, 2027?",
    "tournament": "minibench",
    "type": "numeric",
@@ -673,6 +673,18 @@
    "tournament": "minibench",
    "type": "numeric",
    "url": "https://www.metaculus.com/questions/47366"
+  },
+  "47612": {
+   "close_time": "2026-12-28T14:15:29+00:00",
+   "first_seen": "2026-12-28T11:30:26+00:00",
+   "open_time": "2026-12-28T11:15:29+00:00",
+   "post_id": 47367,
+   "resolve_time": "2027-01-08T15:00:00+00:00",
+   "status": "waiting",
+   "title": "Will Los Bronces be under an SMA total-stoppage order authorised by Chile's Second Environmental Tribunal on 8 January 2027?",
+   "tournament": "minibench",
+   "type": "binary",
+   "url": "https://www.metaculus.com/questions/47367"
   }
  }
 }
