@@ -428,7 +428,7 @@
    "open_time": "2026-12-28T02:37:32+00:00",
    "post_id": 47346,
    "resolve_time": "2027-01-08T23:00:00+00:00",
-   "status": "waiting",
+   "status": "missed",
    "title": "What term of imprisonment will Bay County Circuit Judge Shonna Young Gay impose on Charles Edd Caulk Jr. on January 8, 2027?",
    "tournament": "minibench",
    "type": "multiple_choice",
@@ -481,6 +481,30 @@
    "tournament": "minibench",
    "type": "numeric",
    "url": "https://www.metaculus.com/questions/47350"
+  },
+  "47596": {
+   "close_time": "2026-12-28T08:33:37+00:00",
+   "first_seen": "2026-12-28T05:50:33+00:00",
+   "open_time": "2026-12-28T05:33:37+00:00",
+   "post_id": 47351,
+   "resolve_time": "2027-01-07T12:00:00+00:00",
+   "status": "waiting",
+   "title": "In November 2026, will Estonia's unemployment rate be higher than France's?",
+   "tournament": "minibench",
+   "type": "binary",
+   "url": "https://www.metaculus.com/questions/47351"
+  },
+  "47597": {
+   "close_time": "2026-12-28T08:43:48+00:00",
+   "first_seen": "2026-12-28T05:50:33+00:00",
+   "open_time": "2026-12-28T05:43:48+00:00",
+   "post_id": 47352,
+   "resolve_time": "2027-01-07T12:00:00+00:00",
+   "status": "waiting",
+   "title": "What percentage of the UK population aged 16 and over will the ONS estimate identified as lesbian, gay or bisexual in 2025?",
+   "tournament": "minibench",
+   "type": "discrete",
+   "url": "https://www.metaculus.com/questions/47352"
   }
  }
 }
