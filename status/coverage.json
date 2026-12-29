@@ -966,6 +966,18 @@
    "tournament": "minibench",
    "type": "binary",
    "url": "https://www.metaculus.com/questions/47386"
+  },
+  "47632": {
+   "close_time": "2026-12-29T08:23:48+00:00",
+   "first_seen": "2026-12-29T05:37:22+00:00",
+   "open_time": "2026-12-29T05:23:48+00:00",
+   "post_id": 47387,
+   "resolve_time": "2027-01-08T12:00:00+00:00",
+   "status": "waiting",
+   "title": "How many migrants will the Home Office report as prevented by French authorities from crossing the English Channel in the week ending 3 January 2027?",
+   "tournament": "minibench",
+   "type": "numeric",
+   "url": "https://www.metaculus.com/questions/47387"
   }
  }
 }
