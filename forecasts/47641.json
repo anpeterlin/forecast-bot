@@ -1,0 +1,95 @@
+{
+ "question_id": 47641,
+ "type": "numeric",
+ "created_at": "2026-12-29T12:09:52Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "percentiles": [
+    {
+     "percentile": 1,
+     "value": 91
+    },
+    {
+     "percentile": 5,
+     "value": 98
+    },
+    {
+     "percentile": 10,
+     "value": 102
+    },
+    {
+     "percentile": 20,
+     "value": 107.5
+    },
+    {
+     "percentile": 30,
+     "value": 111.5
+    },
+    {
+     "percentile": 40,
+     "value": 115
+    },
+    {
+     "percentile": 50,
+     "value": 118
+    },
+    {
+     "percentile": 60,
+     "value": 121.5
+    },
+    {
+     "percentile": 70,
+     "value": 126
+    },
+    {
+     "percentile": 80,
+     "value": 132
+    },
+    {
+     "percentile": 90,
+     "value": 141
+    },
+    {
+     "percentile": 95,
+     "value": 150
+    },
+    {
+     "percentile": 99,
+     "value": 170
+    }
+   ],
+   "rationale": "Resolution: median of the 10-minute HS readings for station 50360SF between 06:00 and 08:00 CET on 8 Jan 2027, from the province's time-series service. I could not query that service (WebFetch refused the geoservices.buergernetz.bz.it URLs, including the example from the question), so the current value comes from the province's own station page, which shows whole centimetres only.\n\nThe three anchor numbers:\n- Latest value: 108 cm.\n- Date it refers to: 29 Dec 2026, 10:40 local time.\n- Typical movement over the ~10 days left: the pack is still settling at roughly 3-5 cm/day (120.1 cm on 26 Dec 18:00, 111 cm on 28 Dec 19:10, 108 cm now, with air temperature near 0 °C). I expect that to slow as it turns cold from 31 Dec, leaving the existing pack at about 96 cm (range 89-100) by 8 Jan with no new snow.\n\nNew snow: every forecast I read has snow at 2,000 m on 31 Dec, about 10-22 mm of precipitation, i.e. roughly 10-25 cm. The provincial service then expects a fast front on the night of 1-2 Jan and some snow at altitude on 3 Jan (60% reliability); point forecasts add small daily amounts through 7 Jan. Point forecasts total about 42-54 mm through 7 Jan; I take a median of about 40 cm of cumulative fresh snow (10th-90th percentile roughly 20-70 cm). After settling, that adds about 60% of its depth, roughly 24 cm.\n\nMedian is therefore about 118 cm. The low tail (about 91-100 cm) is the case where the 31 Dec event largely misses the northern valleys and later fronts are weak. The high tail (150-170 cm) is a strong northerly snowfall spell on 3-7 Jan like the one before Christmas. Forecasts beyond 3 Jan have little skill, so the right side is wider.\n\nNo prediction market or other forecast on this exact figure was found. A much snowier or drier 31 Dec than forecast, or a clear signal for a multi-day northerly snowfall after 3 Jan, would change the estimate.",
+   "key_evidence": [
+    "29 Dec 2026 10:40: Prettau Merbalm snow depth 108 cm, air temperature 0.8 °C (province station page).",
+    "28 Dec 2026 19:10: same station 111 cm; question background gives 131.4 cm at 26 Dec 07:00 and 120.1 cm at 26 Dec 18:00, so settling is still about 3-5 cm/day.",
+    "Provincial forecast issued 29 Dec 12:30: precipitation from the night of 30 Dec through 31 Dec with snow line 800-1000 m; fast front the night of 1-2 Jan; light snow on the main Alpine ridge 2 Jan; some snow at altitude with north foehn 3 Jan (60% reliability).",
+    "Point forecasts for Prettau/Kasern read 29 Dec: 31 Dec about 10.6-22 mm; 3 Jan about 5-13 mm; small daily amounts 4-7 Jan; totals about 42-54 mm through 7 Jan.",
+    "Snow-forecast.com at 2,400 m for the Ahrntal (issued 29 Dec 06:00): roughly 16-19 cm through 31 Dec and 15-20 cm on 1-3 Jan.",
+    "UnserTirol24 (29 Dec): the 31 Dec low favours the south of South Tyrol (Ulten, Ortler, southern Dolomites), with the north possibly getting less; temperatures turn much colder from 1 Jan."
+   ],
+   "sources": [
+    "https://weather.province.bz.it/en/weather-stations-mountain/50360SF",
+    "https://weather.province.bz.it/en/weather-stations-mountain",
+    "https://wetter.provinz.bz.it/de/suedtirolwetter",
+    "https://weather.province.bz.it/en/mountain-weather",
+    "https://static-wetter.provinz.bz.it/web-data/pdf-forecast/mountain_bulletin_de.pdf",
+    "https://www.unsertirol24.com/2026/12/29/silvester-oben-schnee-unten-regen-und-zu-neujahr-klirrende-kaelte/",
+    "https://www.unsertirol24.com/2026/12/27/suedtirol-schneerekord-im-norden-waermerekord-im-sueden/",
+    "https://www.unsertirol24.com/2026/12/26/das-wetter-bis-silvester/",
+    "https://www.alpen-guide.de/reisefuehrer/wetter/kasern-39030",
+    "https://www.schneehoehen.de/skigebiete/wetter/prettau-39030",
+    "https://www.weerplaza.nl/wintersport/italie/prettau/25293/weersverwachting/",
+    "https://www.weeronline.nl/Europa/Italie/Prettau/4299246/weersverwachting-14dagen",
+    "https://de.snow-forecast.com/resorts/ValliDiTuresEAurinaAhrntal/6day/top",
+    "https://de.snow-forecast.com/resorts/ValliDiTuresEAurinaAhrntal/6day/bot",
+    "https://opensnow.com/location/prettau-bz-it/snow-report",
+    "https://lawinensuedtirol.blogspot.com/feeds/posts/default?alt=rss",
+    "https://nachrichten.jetzt/2026/12/tirol-koennte-zu-silvester-ab-800-metern-10-bis-15-cm-neuschnee-bekommen/",
+    "https://wetter.orf.at/tirol/prognose",
+    "https://wetter-osttirol.at/",
+    "https://www.berliner-kurier.de/article/wetter-silvester-schnee-winter-januar-2027-10736018"
+   ]
+  }
+ ]
+}
