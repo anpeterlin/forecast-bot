@@ -1076,6 +1076,42 @@
    "tournament": "minibench",
    "type": "numeric",
    "url": "https://www.metaculus.com/questions/47394"
+  },
+  "47640": {
+   "close_time": "2026-12-29T13:33:38+00:00",
+   "first_seen": "2026-12-29T10:51:21+00:00",
+   "open_time": "2026-12-29T10:33:38+00:00",
+   "post_id": 47395,
+   "resolve_time": "2027-01-08T17:00:00+00:00",
+   "status": "waiting",
+   "title": "Which danger level will the Euregio avalanche bulletin assign to the Upper Ahr Valley (Hinteres Ahrntal) for 8 January 2027?",
+   "tournament": "minibench",
+   "type": "multiple_choice",
+   "url": "https://www.metaculus.com/questions/47395"
+  },
+  "47641": {
+   "close_time": "2026-12-29T13:42:03+00:00",
+   "first_seen": "2026-12-29T10:51:21+00:00",
+   "open_time": "2026-12-29T10:42:03+00:00",
+   "post_id": 47396,
+   "resolve_time": "2027-01-08T12:00:00+00:00",
+   "status": "waiting",
+   "title": "What will the snow depth at Prettau Merbalm (Ahrntal, South Tyrol, 2,002 m) be at 07:00 CET on 8 January 2027?",
+   "tournament": "minibench",
+   "type": "numeric",
+   "url": "https://www.metaculus.com/questions/47396"
+  },
+  "47642": {
+   "close_time": "2026-12-29T13:44:36+00:00",
+   "first_seen": "2026-12-29T10:51:21+00:00",
+   "open_time": "2026-12-29T10:44:36+00:00",
+   "post_id": 47397,
+   "resolve_time": "2027-01-08T12:00:00+00:00",
+   "status": "waiting",
+   "title": "Will the JMA's 8 January 2027 Nankai Trough monthly assessment report list a deep low-frequency tremor / short-term slow slip episode in the Tokai region?",
+   "tournament": "minibench",
+   "type": "binary",
+   "url": "https://www.metaculus.com/questions/47397"
   }
  }
 }
