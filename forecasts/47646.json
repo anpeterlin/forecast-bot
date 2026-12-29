@@ -1,0 +1,32 @@
+{
+ "question_id": 47646,
+ "type": "binary",
+ "created_at": "2026-12-29T17:53:58Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "probability_yes_percent": 19,
+   "rationale": "Mechanics: YES needs a JMA 噴火に関する火山観測報 for Minamidake with phenomenon time 7 Jan 00:00 to 10 Jan 00:00 JST 2027 that is a 爆発, or a 噴火 with plume amount 中量 or more. Very small eruptions do not count.\n\nCurrent state: JMA's 2026 eruption table (as of 28 Dec) still shows 338 counted eruptions, the last on 1 Dec 17:17. That is 27+ days with none. The 28 Dec bulletin (25-28 Dec) reports only occasional very small eruptions, 0 explosions, no tremor and 2-7 volcanic earthquakes a day. SO2 fell to 1,200 t/day on 22 Dec and inflation has stalled since September. The one mild positive sign is that night glow at Minamidake reappeared on 25-28 Dec; glow was also present in early April before counted eruptions resumed on 9 April.\n\nBase rate: in the low-activity parts of 2026 (Jan-Jun, Nov-Dec) about 27-29% of 3-day windows held a counted eruption, by my count from the daily table. Conditional on a long gap the rate is lower. The 2026 gaps that ran past 20 days lasted 21, 37 and 43 days, which suggests a restart hazard of roughly 1/13 to 1/30 per day. After a restart, about 36% of 3-day windows starting 1-9 days later were hit, from five 2026 restarts.\n\nEstimate: two paths lead to YES. Quiet persists to 7 Jan and the first counted eruption falls in the window, about 7-10%. Or activity restarts between 29 Dec and 6 Jan and a follow-on eruption lands in the window, about 9-18%. Together that gives 16-28%, and I settle on 19% because the gas, seismic and deformation trends are all declining. Cloud cover producing 噴煙量 不明 reports trims it slightly.\n\nNot found: I could not open the resolving VG listing or the tenki.jp Sakurajima page (permission requests timed out), so I have not checked for reports on 29 Dec. The 2024 and 2025 daily lists were also unavailable, so the gap statistics rest on 2026 alone. No prediction market exists for this.\n\nWould change my mind: any counted eruption or explosion before 7 Jan would raise this to 35-45%. A 1 or 4 Jan bulletin showing more earthquakes, tremor or inflation would also raise it.",
+   "key_evidence": [
+    "JMA 2026 噴火観測表, as of 28 Dec 2026: 338 counted eruptions, the last being explosion no. 36 on 1 Dec 17:17 JST; none since (27+ days).",
+    "JMA bulletin of 28 Dec 2026 16:00 (covering 25-28 Dec): only occasional very small eruptions at Minamidake, 0 explosions, no tremor, volcanic earthquakes 7/6/2/7 per day, night glow observed; next bulletin 1 Jan 2027.",
+    "JMA bulletin no. 113 of 25 Dec 2026: SO2 1,200 t/day on 22 Dec (previously 2,400); GNSS inflation since about May has stalled since about September.",
+    "Earlier 2026 gaps between counted eruptions that ran past 20 days: 19 Jan to 25 Feb (37 days), 25 Feb to 9 Apr (43 days), 21 Jun to 12 Jul (21 days).",
+    "By my count from the 2026 daily table, 49 of 181 three-day windows in Jan-Jun and 17 of 58 in Nov-Dec contained a counted eruption (27-29%), without conditioning on a long gap.",
+    "JMA bulletin of 3 Apr 2026: very small eruptions plus night glow, the same picture as now, six days before counted eruptions resumed on 9 Apr; 2024 had months with only 1 counted eruption (April, June)."
+   ],
+   "sources": [
+    "https://www.data.jma.go.jp/vois/data/report/volinfo/VK20261225160000_506.html",
+    "https://www.data.jma.go.jp/vois/data/report/volinfo/VK20261221160000_506.html",
+    "https://www.data.jma.go.jp/vois/data/report/volinfo/VK20261218160000_506.html",
+    "https://miyazaki-pref.site.ktaiwork.jp/2026/12/28/%E3%80%90%E7%81%AB%E5%B1%B1%E6%83%85%E5%A0%B1%E3%80%91-1640/",
+    "https://news.web.nhk/newsweb/na/nd-20261228de99039",
+    "https://www.jma-net.go.jp/kagoshima/vol/data/skr_exp_list/skr_exp_2026.html",
+    "https://ds.data.jma.go.jp/svd/vois/data/report/volinfo/VK20260403160000_506.html",
+    "https://www.data.jma.go.jp/vois/data/report/volinfo/VK20260326160000_506.html",
+    "https://www.data.jma.go.jp/vois/data/report/monthly_v-act_doc/fukuoka/2024y/506_24y.pdf",
+    "https://www.data.jma.go.jp/vois/data/report/monthly_v-act_doc/fukuoka/2025y/506_25y.pdf"
+   ]
+  }
+ ]
+}
