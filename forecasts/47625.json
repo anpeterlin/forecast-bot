@@ -1,0 +1,41 @@
+{
+ "question_id": 47625,
+ "type": "binary",
+ "created_at": "2026-12-29T01:56:38Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "probability_yes_percent": 20,
+   "rationale": "Resolution: Home Office weekly summary row for w/e Sun 3 Jan 2027 (Mon 28 Dec–Sun 3 Jan), due 8 Jan; YES only if migrants prevented > migrants arrived; a 0 vs 0 tie is NO (a placeholder 0 later filled non-zero would count).\n\nCurrent state: gov.uk daily page (updated 28 Dec) shows zero arrivals every day 21–27 Dec; none since 8 Dec. The weekly page still shows only w/e 13 Dec (405 vs 463); the 29 Dec release lands after forecasts close.\n\nWeather decides this. Calais/Dover marine forecasts read 29 Dec show the whole week unfavourable: SW/W 12–22 kt with gusts 30–40 kt and seas 0.7–1.6 m on 29–31 Dec; 1 Jan gusts to 41 kt, seas up to about 2 m; 2–3 Jan 40–58 km/h winds. Met Office long-range (1–10 Jan): Atlantic lows, stronger winds. No period combines light wind with seas under 0.5 m. I put P(arrivals = 0) near 0.88.\n\nBase rates from the 52 weeks on boatwatch.uk (w/e 21 Dec 2025–13 Dec 2026): 11 zero-arrival weeks, of which only 3 had prevented > 0 (50, 46, 83), 8 were 0 vs 0 (27%; 4/12 adding w/e 7 Dec 2025's 0 vs 438). In 41 weeks with arrivals, prevented exceeded arrivals 5 times (12%; roughly 4/12 in Nov–Feb). Overall YES rate 8/52 = 15%. Holiday precedent is poor: w/e 28 Dec 2025 was 17 vs 0, w/e 4 Jan 2026 was 0 vs 0.\n\nEstimate: 0.88 × ~0.18 (non-zero preventions need attempted launches, unlikely in sustained 15–20 kt winds, though three-plus weeks of pent-up demand and late-filled French figures add something) + 0.12 × ~0.35 (a short marginal window favours preventions, but post-pause surges favour arrivals) ≈ 0.20.\n\nOther side: the question's recent 10 weeks show 4 YES and small early-January weeks in 2025/2026 went YES (61 vs 140, 67 vs 276, 32 vs 92), but those had arrivals, i.e. crossable weather.\n\nWould change my mind: a calmer window appearing for 1–3 Jan, any arrivals on 28–29 Dec, or the 29 Dec release showing non-zero preventions for the zero-arrival w/e 20 Dec.\n\nNot found/blocked: Home Office time-series ODS and datahub weekly CSV (fetch blocked); no prediction market found; 28 Dec daily figure not yet published.",
+   "key_evidence": [
+    "gov.uk 'last 7 days' page, updated 28 Dec 2026: 0 arrivals on each of 21–27 Dec 2026; last arrivals were 8 Dec (85 people, 2 boats).",
+    "gov.uk weekly summary, updated 28 Dec 2026: latest row still w/e 13 Dec (405 arrived, 463 prevented, 19 events); releases moved to 29 Dec and 4 Jan, so w/e 3 Jan is due 8 Jan.",
+    "Meteoconsult Calais marine forecast (28 Dec run, read 29 Dec): 30 Dec 12–22 kt, gusts to 40 kt, sea 0.7–1.6 m; 31 Dec W 14–21 kt, sea 1.0–1.4 m; 1 Jan SW 4 turning WNW 5, gusts to 41 kt, sea 1.3–2.3 m.",
+    "Cabaigne Calais marine forecast (read 29 Dec): 2 Jan winds to 53 km/h with gusts to 80; 3 Jan 41–58 km/h; no period through 3 Jan with wind under 15 km/h and waves under 0.5 m. Windfinder Dover 29–30 Dec: 12–23 kt, gusts to 34 kt.",
+    "Boatwatch.uk weekly table (Home Office figures, w/e 21 Dec 2025–13 Dec 2026): 11 zero-arrival weeks, prevented > 0 in only 3 (50, 46, 83); prevented > arrived in 5 of 41 weeks with arrivals; overall YES-type weeks 8 of 52.",
+    "Holiday precedent from the same table: w/e 28 Dec 2025 was 17 arrived vs 0 prevented; w/e 4 Jan 2026 was 0 vs 0 with 0 events."
+   ],
+   "sources": [
+    "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats/weekly-summary-of-small-boat-arrivals-and-preventions",
+    "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats/migrants-detected-crossing-the-english-channel-in-small-boats-last-7-days",
+    "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats",
+    "https://boatwatch.uk/weekly",
+    "https://marine.meteoconsult.fr/meteo-marine/bulletin-detaille/port-289/previsions-meteo-calais-demain",
+    "https://marine.meteoconsult.fr/meteo-marine/bulletin-detaille/port-289/previsions-meteo-calais-jeudi?period=1",
+    "https://marine.meteoconsult.fr/meteo-marine/bulletin-detaille/port-289/previsions-meteo-calais-vendredi",
+    "https://www.cabaigne.net/france/nord-pas-de-calais/calais/meteo-marine.html",
+    "https://en.windfinder.com/forecast/dover",
+    "https://windy.app/forecast2/spot/62873/Strait+of+Dover%2C+United+Kingdom",
+    "https://weather.metoffice.gov.uk/long-range-forecast?googsrc=ai-uk",
+    "https://www.metoffice.gov.uk/blog/2026/10-day-trend-very-mild-christmas-before-a-cooler-start-to-2027",
+    "https://www.metoffice.gov.uk/blog/2026/christmas-weekend-weather-exceptionally-mild-conditions-followed-by-rain-wind-and-sunshine",
+    "https://uk.news.yahoo.com/met-office-forecasts-snow-cold-100817039.html",
+    "https://thepinknews.com/2026/12/27/will-it-snow-new-years-eve-2026-met-office",
+    "https://www.yourweather.co.uk/news/forecasts/new-year-weather-outlook-unsettled-start-to-2027-likely-as-rain-wind-and-colder-conditions-return.html",
+    "https://wesearch.press/editorial/channel-small-boats-zero-arrivals-december-week-2026/",
+    "https://datahub.io/core/uk-small-boat-arrivals",
+    "https://www.gbnews.com/news/migrant-crisis-france-worse-stopping-channel-migrants-500million-deal-shabana-mahmood"
+   ]
+  }
+ ]
+}
