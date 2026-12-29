@@ -1,0 +1,95 @@
+{
+ "question_id": 47629,
+ "type": "discrete",
+ "created_at": "2026-12-29T03:55:16Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "outcomes": [
+    {
+     "value": 3,
+     "probability_percent": 70
+    },
+    {
+     "value": 4,
+     "probability_percent": 20
+    },
+    {
+     "value": 5,
+     "probability_percent": 6
+    },
+    {
+     "value": 6,
+     "probability_percent": 2
+    },
+    {
+     "value": 7,
+     "probability_percent": 1
+    },
+    {
+     "value": 8,
+     "probability_percent": 0.4
+    },
+    {
+     "value": 9,
+     "probability_percent": 0.2
+    },
+    {
+     "value": 10,
+     "probability_percent": 0.1
+    },
+    {
+     "value": 11,
+     "probability_percent": 0.05
+    },
+    {
+     "value": 12,
+     "probability_percent": 0.05
+    },
+    {
+     "value": 13,
+     "probability_percent": 0.05
+    },
+    {
+     "value": 14,
+     "probability_percent": 0.03
+    },
+    {
+     "value": 15,
+     "probability_percent": 0.02
+    }
+   ],
+   "above_range_percent": 0.1,
+   "below_range_percent": 0,
+   "key_evidence": [
+    "22-23 Dec 2026: MINSAL and Undersecretary Pizarro confirm three sumarios sanitarios (26 Nov, 1 Dec, 19 Dec), all against Anglo American; Pizarro says 'no descartamos que puedan cursarse aún más'.",
+    "7-19 Dec 2026: the count stayed at two from 1 Dec to 19 Dec despite two further discharges (Chomali cited four discharges before 19 Dec) and Pizarro's 17 Dec remark that more would 'probably' come; the third followed only the major 19 Dec spill.",
+    "28 Dec 2026: Anglo American's reports to the SMA show unneutralised acid still seeping into the Estero San Francisco at about 1 L/s (roughly 86,400 L/day) from 23 to 27 Dec; emergency pond at 96% capacity on 25 Dec, 8 of 26 pumps out of service.",
+    "28 Dec 2026: Mining Minister Mas says there are 'no new operational discharges', only remnants of the 19 Dec event; Diario Financiero reports the SMA, not the health authority, is preparing new measures.",
+    "26-28 Dec 2026: MINSAL releases narrow the lettuce ban to one predio, reopen irrigation intakes and announce the 'Plan Una Salud Cuenca Mapocho'; none mentions a new sumario or any action against growers or vendors.",
+    "28 Dec 2026: none of the coverage read (BioBio, El Mostrador, DF, Chilevisión, Radio UChile) reports a fourth sumario or any Seremi de Salud RM reaction to the continued seepage."
+   ],
+   "rationale": "Resolution: the highest cumulative count of sumarios sanitarios opened by the SEREMI de Salud Metropolitana over the Mapocho contingency, as reported by the health authority by 8 Jan 2027. The count is 3 now, and I found no report of a fourth as of 28 Dec.\n\nBase rate: three sumarios in about 34 days, but they are event-driven, not steady. The first two came in the first week; the third came only with the large 19 Dec spill. Between 1 and 19 Dec, two smaller discharges and an explicit 'probably more will come' produced none. In the nine days since 19 Dec, continued seepage, an SMA finding of about 10 L/s on 21 Dec and the lettuce episode also produced none.\n\nDecisive evidence for staying at 3: the government treats the current seepage as remnants of the 19 Dec event, which the third sumario presumably already covers. Health messaging has shifted to reassurance (intakes reopened, lettuce ban lifted). The contaminated-lettuce grower is treated as a victim, so a sumario against growers or vendors looks unlikely. The window is 11 days and spans New Year.\n\nCase for 4 or more: a new overflow is plausible, at roughly 25%, given a pond at 96%, peak snowmelt, failed pumps and a containment barrier that failed in under 16 hours. A new major discharge would probably bring a fourth sumario, quickly announced. Add a small chance of one over the persistent seepage under media and congressional pressure, or over non-compliance with the Seremi's sampling orders. That gives about 30% for 4 or more, with a thin tail for multiple new proceedings.\n\nNot found: the Reporte Mapocho page and the MINSAL news category page could not be fetched (the MINSAL home page list was read instead), so the '3 sumarios' line there is unverified after 23 Dec. No prediction market exists for this question.\n\nWhat would change my mind: a new discharge event acknowledged by the government, or any Seremi or MINSAL statement citing four or more.",
+   "sources": [
+    "https://www.latercera.com/nacional/noticia/crisis-ambiental-salud-no-descarta-nuevos-sumarios-sanitarios-contra-anglo-american-e-insiste-en-que-agua-potable-es-segura/",
+    "https://www.minsal.cl/ministerio-de-salud-restringe-venta-de-lechugas-solo-del-predio-donde-se-detecto-muestra-contaminada/",
+    "https://www.minsal.cl/",
+    "https://www.minsal.cl/ministra-chomali-anuncia-plan-para-la-cuenca-del-mapocho-con-enfoque-intersectorial-para-proteger-la-salud-la-seguridad-de-los-alimentos-y-el-medio-ambiente/",
+    "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/19/gobierno-decreta-emergencia-agricola-y-cursa-tercer-sumario-sanitario-a-los-bronces-por-derrames.shtml",
+    "https://www.biobiochile.cl/especial/bbcl-investiga/noticias/articulos/2026/12/28/parche-de-anglo-american-duro-menos-de-16-horas-acido-volvio-a-filtrarse-a-afluente-del-mapocho.shtml",
+    "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/28/anglo-american-detalla-obras-de-contencion-en-los-bronces-tras-nueva-filtracion-en-las-ultimas-horas.shtml",
+    "https://www.biobiochile.cl/noticias/nacional/region-metropolitana/2026/12/28/gobierno-exige-reforzar-tuberias-en-los-bronces-ante-deshielos-y-anglo-american-admite-infiltraciones.shtml",
+    "https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2026/12/28/vecinos-de-villa-alemana-se-suman-a-manifestaciones-tras-derrames-en-los-bronces-de-anglo-american.shtml",
+    "https://df.cl/empresas/actualidad/anglo-american-reconoce-que-persisten-las-filtraciones-de-acido-al-estero",
+    "https://www.elmostrador.cl/noticias/pais/2026/12/28/crisis-del-mapocho-anglo-american-admite-que-siguen-las-filtraciones-desde-los-bronces/",
+    "https://www.elmostrador.cl/noticias/pais/2026/12/28/los-bronces-gobierno-enfrenta-criticas-en-comision-investigadora-y-confirma-nuevas-filtraciones/",
+    "https://radio.uchile.cl/2026/12/28/anglo-american-reconoce-nuevas-filtraciones-de-solucion-industrial-al-estero-san-francisco-172-mil-800-litros-en-48-horas",
+    "https://www.chilevision.cl/noticias/nacional/gobierno-confirma-que-continuan-filtraciones-al-estero-san-francisco-desde-la-mina-los-bronces",
+    "https://www.latercera.com/nacional/noticia/ministra-chomali-remarca-que-la-situacion-todavia-no-esta-controlada-en-los-bronces-hasta-anoche-tarde-todavia-seguia-un-pequeno-flujo/",
+    "https://www.latercera.com/nacional/noticia/minsal-afirma-que-continua-el-monitoreo-por-derrames-en-afluente-del-mapocho-y-no-descarta-nuevos-sumarios-contra-los-bronces/",
+    "https://www.cooperativa.cl/noticias/pais/medioambiente/contaminacion/seremi-de-salud-instruyo-dos-sumarios-contra-anglo-american-por-derrames/2026-12-07/134023.html",
+    "https://chilepaisminero.com/los-bronces-ministro-ve-pocos-avances-a-dos-dias-del-plazo/"
+   ]
+  }
+ ]
+}
