@@ -1064,6 +1064,18 @@
    "tournament": "minibench",
    "type": "numeric",
    "url": "https://www.metaculus.com/questions/47393"
+  },
+  "47639": {
+   "close_time": "2026-12-29T13:22:58+00:00",
+   "first_seen": "2026-12-29T10:29:57+00:00",
+   "open_time": "2026-12-29T10:22:58+00:00",
+   "post_id": 47394,
+   "resolve_time": "2027-01-08T15:00:00+00:00",
+   "status": "waiting",
+   "title": "What will the preliminary January 2027 University of Michigan Index of Consumer Sentiment be?",
+   "tournament": "minibench",
+   "type": "numeric",
+   "url": "https://www.metaculus.com/questions/47394"
   }
  }
 }
