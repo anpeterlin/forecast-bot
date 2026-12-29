@@ -1,0 +1,86 @@
+{
+ "question_id": 47626,
+ "type": "numeric",
+ "created_at": "2026-12-29T01:56:38Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "percentiles": [
+    {
+     "percentile": 1,
+     "value": 466
+    },
+    {
+     "percentile": 5,
+     "value": 470.5
+    },
+    {
+     "percentile": 10,
+     "value": 472.5
+    },
+    {
+     "percentile": 20,
+     "value": 474.8
+    },
+    {
+     "percentile": 30,
+     "value": 476.3
+    },
+    {
+     "percentile": 40,
+     "value": 477.5
+    },
+    {
+     "percentile": 50,
+     "value": 478.5
+    },
+    {
+     "percentile": 60,
+     "value": 479.6
+    },
+    {
+     "percentile": 70,
+     "value": 480.9
+    },
+    {
+     "percentile": 80,
+     "value": 482.6
+    },
+    {
+     "percentile": 90,
+     "value": 485.2
+    },
+    {
+     "percentile": 95,
+     "value": 487.5
+    },
+    {
+     "percentile": 99,
+     "value": 492
+    }
+   ],
+   "rationale": "Resolution: the \"Oil\" figure in the first Baker Hughes U.S. release after Dec 30, 2026 (scheduled Fri Jan 8, 2027), as first published. That is two releases ahead of the latest print (Dec 30, then Jan 8).\n\nThree anchor numbers: (1) latest value 477 oil rigs; (2) it refers to the week ending Dec 23, 2026; (3) typical two-release move: across the 24 overlapping two-week windows since July 2026 the mean was about +2.7 with SD about 3.7 (range -8 to +7). Extremes in the last two years include +15 over two weeks in May 2026 and -19 in one week in June 2025.\n\nCentre: the oil count has risen 455 to 477 over the 13 weeks since Sep 25 (about +1.7 per week), which implies roughly +3 over two releases. I shade that down for year-end seasonality. Changes from the pre-Christmas print to the first full January print were 0 (2025-26), -1 to -3 (2024-25), +3 (2023-24), -4 (2022-23) and +1 (2021-22, during a +3/week uptrend), i.e. about 2-4 rigs below trend as contracts roll off. Net expected change is about +1 to +2, so the median is 478-479, with roughly 40% probability of 477 or lower.\n\nSupporting evidence: WTI settled $79.89 and Brent $90.15 on Dec 28, steady and still strongly economic, so no price shock inside the window. Softening signs are a falling frac spread count, steep backwardation and a forecast 2027 glut, but rigs respond with a lag of months, so these barely affect a two-week horizon.\n\nWidth: SD about 4.5, with fatter tails (466 and 492) for one-off jumps or reclassifications.\n\nNot found: no market or analyst projection for this specific print. The Baker Hughes primary page could not be fetched (permission request timed out); 477 was cross-checked against Reuters via BOE Report, RBN and the AOGR weekly table. RBN reports the total as 613 rather than 614 (misc 9 vs 10), which does not affect the oil figure.\n\nWould change my mind: a Dec 30 print that moves 4 or more rigs either way, or a sharp crude sell-off.",
+   "key_evidence": [
+    "Dec 23, 2026 Baker Hughes release: U.S. oil rigs 477 (+1), total 614, gas 127; third straight weekly rise (Reuters via BOE Report; RBN confirms oil 477).",
+    "2026 weekly oil prints (AOGR table): 455 (Sep 25), 462 (Oct 30), 469 (Nov 20), 470 (Nov 25), 470 (Dec 4), 472 (Dec 11), 476 (Dec 18), 477 (Dec 23), about +1.7 per week over 13 weeks.",
+    "Two-week oil-count changes since July 2026: mean about +2.7, SD about 3.7, range -8 to +7; larger outliers were +15 over two weeks in May 2026 and -19 in one week in June 2025.",
+    "Holiday seasonality: pre-Christmas to first full January print was 409 to 409 (2025-26), 483 to 482 to 480 (2024-25), 498 to 501 (2023-24), 622 to 618 (2022-23), 480 to 481 (2021-22); the first January print tends to run below trend.",
+    "Dec 28, 2026: WTI settled $79.89, Brent $90.15 (Rigzone/Bloomberg); prices steady around $80/$90 through late December, with a 2027 glut expected.",
+    "Primary Vision frac spread count fell to 181 for the week ending Dec 11 (question background says 174 by late December), showing softer completions, but Permian rigs were +2 in the Dec 23 week (RBN)."
+   ],
+   "sources": [
+    "https://boereport.com/2026/12/23/us-energy-firms-add-drilling-rigs-for-third-week-in-a-row-baker-hughes-says/",
+    "https://rbnenergy.com/daily-posts/analyst-insight/us-rig-count-two-613-ahead-christmas-permian-leads",
+    "https://boereport.com/2026/12/18/us-energy-firms-drilling-rig-count-rises-to-highest-since-april-2024-says-baker-hughes/amp/",
+    "https://rbnenergy.com/daily-posts/analyst-insight/us-rig-count-four-611-highest-april-2024-oil-rigs-lead",
+    "https://oilprice.com/Energy/Crude-Oil/US-Oil-Drilling-Continues-to-Increase.html",
+    "https://oilprice.com/Energy/Energy-General/US-Oil-Drilling-Inches-Up-Just-as-Prices-Crash.html",
+    "https://www.aogr.com/web-exclusives/us-rig-count/2026",
+    "https://www.aogr.com/web-exclusives/us-rig-count/2025",
+    "https://www.rigzone.com/news/north_america_drops_16_rigs_week_on_week-06-jan-2026-182693-article/",
+    "https://www.rigzone.com/news/wire/crude_falls_as_stronger_dollar_limits_gains-28-dec-2026-185416-article/",
+    "https://www.nationthailand.com/news/world/40075037"
+   ]
+  }
+ ]
+}
