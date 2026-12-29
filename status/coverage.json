@@ -1024,6 +1024,18 @@
    "tournament": "minibench",
    "type": "multiple_choice",
    "url": "https://www.metaculus.com/questions/47390"
+  },
+  "47636": {
+   "close_time": "2026-12-29T10:08:35+00:00",
+   "first_seen": "2026-12-29T07:15:38+00:00",
+   "open_time": "2026-12-29T07:08:35+00:00",
+   "post_id": 47391,
+   "resolve_time": "2027-01-08T14:00:00+00:00",
+   "status": "waiting",
+   "title": "Will the December 2026 jobs report show average hourly earnings up less than 3.2% from a year earlier?",
+   "tournament": "minibench",
+   "type": "binary",
+   "url": "https://www.metaculus.com/questions/47391"
   }
  }
 }
