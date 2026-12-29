@@ -978,6 +978,30 @@
    "tournament": "minibench",
    "type": "numeric",
    "url": "https://www.metaculus.com/questions/47387"
+  },
+  "47633": {
+   "close_time": "2026-12-29T08:39:01+00:00",
+   "first_seen": "2026-12-29T05:50:48+00:00",
+   "open_time": "2026-12-29T05:39:01+00:00",
+   "post_id": 47388,
+   "resolve_time": "2027-01-09T12:00:00+00:00",
+   "status": "waiting",
+   "title": "What will EIP-8560's status be on eips.ethereum.org on 9 January 2027: Final, Last Call, Review, or other?",
+   "tournament": "minibench",
+   "type": "multiple_choice",
+   "url": "https://www.metaculus.com/questions/47388"
+  },
+  "47634": {
+   "close_time": "2026-12-29T08:47:38+00:00",
+   "first_seen": "2026-12-29T05:50:48+00:00",
+   "open_time": "2026-12-29T05:47:38+00:00",
+   "post_id": 47389,
+   "resolve_time": "2027-01-08T12:00:00+00:00",
+   "status": "waiting",
+   "title": "How many deaths will be registered in England and Wales in the week ending 11 December 2026, according to the ONS release of 8 January 2027?",
+   "tournament": "minibench",
+   "type": "numeric",
+   "url": "https://www.metaculus.com/questions/47389"
   }
  }
 }
