@@ -1,0 +1,36 @@
+{
+ "question_id": 47636,
+ "type": "binary",
+ "created_at": "2026-12-29T07:57:04Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "probability_yes_percent": 45,
+   "rationale": "Resolution: first-published December 2026 12-month change in all-employee private AHE (SA) in the Jan 8, 2027 release; YES if 3.1% or lower. FRED (CES0500000003) shows Dec 2025 = $37.02 and Nov 2026 = $38.10. The CES benchmark comes with the January report, so the base should not move. December therefore prints 3.2% if its level is $38.19 or higher and 3.1% at $38.18 or lower. That means a gain of 9 cents or more from the currently published November level, net of any November revision, resolves NO.\n\nThis is close to a coin flip. The 2026 monthly gains in the current vintage average 9.8 cents with a median of 10, and Aug-Nov averaged 11.5. First-print-to-first-print level changes, which I reconstructed from published y/y figures, average about 9 cents with a standard deviation near 5-6, including prior-month revisions of roughly 2-3 cents in either direction. A normal approximation gives about 50-58% for NO.\n\nLeaning NO: Continuum projects +0.29% m/m and explicitly 3.2% y/y. A thin Kalshi m/m market puts roughly 55% on a 0.3% or higher print. Recent revisions to September and October were upward, jobless claims are low and inflation is rising.\n\nLeaning YES: the December reference week is Dec 6-12, so the 15th falls outside it. From my recollection of past first prints (not re-checked online), such months run about 0.05pp softer, and Decembers with this calendar were weak in 2013, 2014, 2015 and 2019. First prints undershot the 0.3% consensus in three of the last six months. Payroll momentum is weak. Calendar model forecasts sit at 2.9-3.1%, which I weight lightly because they are not economist consensus.\n\nMapping m/m outcomes to the level threshold: a 0.3% or higher print gives NO about 88% of the time, a 0.2% print about 35%, and 0.1% or lower about 5%. With calendar-adjusted weights this yields NO at roughly 52-57%.\n\nI could not open the BLS pages (permission not granted in time), so levels come from FRED and secondary reports. No real economist consensus has been published yet. A consensus of 0.3% m/m with 3.2% y/y would move me toward 40%; one of 0.2% with 3.1% would move me toward 55%.",
+   "key_evidence": [
+    "FRED CES0500000003 (stored copy retrieved 2026-12-28): Nov 2025 $37.00, Dec 2025 $37.02, Sep 2026 $37.88, Oct 2026 $38.02, Nov 2026 $38.10. December needs $38.19 or higher (+9 cents) to print 3.2%.",
+    "Nov 2026 report (Dec 4, 2026): AHE +8 cents (+0.2%) to $38.10 against a 0.3% consensus; y/y 3.0%; October's y/y revised up from 3.1% to 3.2%; payrolls -6k.",
+    "Continuum Economics preview (Dec 17, 2026): December AHE +0.3% (0.29% unrounded), 'a 3.2% yr/yr rise in December, up from 3.0%'; payrolls +125k; mild early-December weather.",
+    "Kalshi December AHE m/m market, via public.com: 'Above 0.2%' at about 50-59c (roughly 55%) on only $40 volume; 'Above 0.1%' about 80%; 'Above 0.3%' about 27%.",
+    "2026 monthly gains (current vintage): 13, 12, 8, 6, 8, 10, 5, 12, 12, 14, 8 cents; mean 9.8, median 10; 6 of 11 months at 9 cents or more. First prints were 0.3, 0.1, 0.3, 0.1, 0.4, 0.2 for Jun-Nov against a 0.3% consensus each month.",
+    "December 2026 reference week is Dec 6-12 (15th outside). From memory, past Decembers with this calendar printed +0.1% (2013), -0.2% (2014), 0.0% (2015), +0.1% (2019), +0.3% (2024) and +0.3% (2025, since revised to +2 cents). Calendar model forecasts for December y/y: Trading Economics 3.0%, MQL5 2.9%, one early calendar 3.1% (Admiral Markets, Dec 25)."
+   ],
+   "sources": [
+    "https://fred.stlouisfed.org/data/CES0500000003",
+    "https://continuumeconomics.com/a/5eaa7dac/preview-due-january-8-us-december-employment-non-farm-payrolls-a-rebound-after-a-weak-month",
+    "https://continuumeconomics.com/a/ea53ed6d/preview-due-january-8-us-december-employment-non-farm-payrolls-a-rebound-after-a-weak-month",
+    "https://www.wichitaliberty.org/economics/november-2026-jobs-report-employment-situation/",
+    "https://www.epi.org/blog/a-weakening-labor-market-the-economy-lost-6000-jobs-in-november-as-wage-growth-continued-to-slow/",
+    "https://admiralmarkets.com/analytics/traders-blog/week-ahead-4-january-2027",
+    "https://admiralmarkets.com/analytics/traders-blog/nonfarm-payrolls-preview-8-january-2027",
+    "https://tradingeconomics.com/united-states/average-hourly-earnings-yoy",
+    "https://www.investing.com/economic-calendar/average-hourly-earnings-(yoy)-1777",
+    "https://www.fxempire.com/tools/economic-calendar/united-states/average-hourly-earnings",
+    "https://www.mql5.com/en/economic-calendar/united-states/average-hourly-earnings-yy",
+    "https://public.com/prediction-markets/us-hourly-earnings-growth-in-december-q9rg2wx",
+    "https://kalshi.com/markets/kxaheg",
+    "https://forexfundamentals.com/economic-calendar/us-average-hourly-earnings/2027-01-08"
+   ]
+  }
+ ]
+}
