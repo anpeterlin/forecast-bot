@@ -1,0 +1,60 @@
+{
+ "question_id": 47640,
+ "type": "multiple_choice",
+ "created_at": "2026-12-29T12:09:52Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "options": [
+    {
+     "option": "Level 1 — Low",
+     "probability_percent": 1
+    },
+    {
+     "option": "Level 2 — Moderate",
+     "probability_percent": 23
+    },
+    {
+     "option": "Level 3 — Considerable",
+     "probability_percent": 67
+    },
+    {
+     "option": "Level 4 — High",
+     "probability_percent": 7
+    },
+    {
+     "option": "Level 5 — Very High",
+     "probability_percent": 0.5
+    },
+    {
+     "option": "No danger rating published for the region for 8 January 2027",
+     "probability_percent": 1.5
+    }
+   ],
+   "rationale": "Resolution: highest danger level shown for Hinteres Ahrntal (IT-32-BZ-05-03) in the final avalanche.report bulletin valid 8 Jan 2027 (higher elevation band counts; a morning update supersedes). I could not load avalanche.report itself (fetch permission blocked), so the current state comes from a mirror (wetter-osttirol.com) and the lawinen.report simple page.\n\nCurrent state: the 29 Dec bulletin (08:00 update) rates the region group including Hinteres Ahrntal Level 3 above about 2,400 m and Level 2 below, with fresh wind slabs plus a persistent weak-layer problem (stability very poor, some danger spots, medium size); tendency for 30 Dec is unchanged. The Level 3 boundary has risen 2,000 -> 2,200 -> 2,400 m since 26 Dec, so the danger is easing slowly, not quickly.\n\nBase rate: Level 3 on 28-36% of season days, Level 4 on 1-8%. But conditional on a basal depth-hoar/faceted layer under a heavy new load, Level 3 runs are long (32 consecutive days from 25 Jan 2026).\n\nWeather to 8 Jan: no long calm spell. About 14 mm of snow on 31 Dec with SW wind, a fast front on the night of 1-2 Jan, light snow on the main ridge with cold north flow on 2-3 Jan, then a GeoSphere-based 14-day forecast for Kasern showing snow showers on 6, 7 and 8 Jan (roughly 5-9 mm each) with temperatures staying well below freezing. Repeated modest loads with wind on a cold, weak old snowpack favour holding Level 3 at altitude. Medium-range models disagree after 4 Jan (ECMWF: W-NW Atlantic storm series 6-13 Jan; others hint at a dry cold spell around 8-9 Jan).\n\nOther side: ten days is long; a few quiet days after 4 Jan with a deep, consolidating snowpack could let forecasters drop to Level 2, hence 23%. Level 4 needs a 50 cm+ Nordstau dump around 6-8 Jan on the weak base; possible in a NW storm pattern but not currently forecast, so about 7%.\n\nWhat would change my mind: a model shift to a stable high from about 3 Jan (raises Level 2), or a strong Nordstau signal for 6-8 Jan (raises Level 4). No prediction market exists for this question.",
+   "key_evidence": [
+    "29 Dec 2026 (08:00 bulletin, via mirror): Hinteres Ahrntal group Level 3 above ~2,400 m, Level 2 below; wind slab plus persistent weak layers (W/N/E above ~2,300 m, S above ~2,600 m); tendency for 30 Dec unchanged.",
+    "28 Dec 2026 (lawinen.report simple page, issued 27 Dec 17:00): main-ridge regions incl. Zillertaler Alpen S, Durreck, Rieserferner at Level 3 above 2,200 m with old-snow problem (poor stability, some spots, large size); tendency 'danger remains'.",
+    "South Tyrol avalanche service blog, 5-18 Dec 2026: basal depth hoar and faceted mid-pack layers, surface hoar buried under wind slabs; whumpfs and remote triggering reported.",
+    "South Tyrol weather service, 29 Dec 2026: eastern main ridge 13.8 mm snow on 31 Dec, 5 mm on 2 Jan, 6.8 mm on 3 Jan with cold north flow; -10 to -17 C at 3,000 m.",
+    "GeoSphere-based 14-day forecast for Kasern (read 29 Dec 2026): snow showers on 6, 7 and 8 Jan (4.7, 8.7, 6.6 mm), highs around 0 C, lows -5 to -8 C.",
+    "Question background: region at Level 3 on 36% and Level 4 on 12 days in 2025/26, with a 32-day Level 3 run from 25 Jan 2026; Level 5 never used in the last two seasons."
+   ],
+   "sources": [
+    "https://www.wetter-osttirol.com/lawinenlagebericht-osttirol-suedtirol",
+    "https://www.lawinen.report/simple/AT-07_de.html",
+    "https://lawinensuedtirol.blogspot.com/feeds/posts/default?alt=rss",
+    "https://suedtirol.orf.at/stories/3385323",
+    "https://wetter.provinz.bz.it/de/bergwetter/oestlicher-alpenhauptkamm",
+    "https://wetter.provinz.bz.it/de/suedtirolwetter",
+    "https://www.unsertirol24.com/2026/12/29/silvester-oben-schnee-unten-regen-und-zu-neujahr-klirrende-kaelte/",
+    "https://www.alpen-guide.de/reisefuehrer/wetter/kasern-39030",
+    "https://www.wetterprognose-wettervorhersage.de/wetter-jahreszeiten/winter/wetter-winter-2026-2027/14047-wetterprognose-schneefall-bis-auf-das-flachland-der-winter-nimmt-anlauf.html",
+    "https://wetter.net/wetter-news/schnee-bis-ins-flachland-ab-4-januar-moeglich-glaette-droht",
+    "https://www.5min.at/oesterreich/5202612280708/kaltfront-zu-silvester-schnee-und-regen-in-oesterreich-erwartet/",
+    "https://www.suedtirolnews.it/chronik/oberhalb-der-waldgrenze-herrscht-erhebliche-lawinengefahr",
+    "https://www.zamg.ac.at/zamgWeb/wetter/prognose/prognosen_navigator_from_db.php/tirol/trend2"
+   ]
+  }
+ ]
+}
