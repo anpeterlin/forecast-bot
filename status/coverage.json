@@ -1052,6 +1052,18 @@
    "tournament": "minibench",
    "type": "numeric",
    "url": "https://www.metaculus.com/questions/47392"
+  },
+  "47638": {
+   "close_time": "2026-12-29T12:52:18+00:00",
+   "first_seen": "2026-12-29T10:14:34+00:00",
+   "open_time": "2026-12-29T09:52:18+00:00",
+   "post_id": 47393,
+   "resolve_time": "2027-01-09T12:00:00+00:00",
+   "status": "waiting",
+   "title": "What will the snow depth at Rein i.T. Tristenboden, South Tyrol, be on 8 January 2027?",
+   "tournament": "minibench",
+   "type": "numeric",
+   "url": "https://www.metaculus.com/questions/47393"
   }
  }
 }
