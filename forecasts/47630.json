@@ -1,0 +1,36 @@
+{
+ "question_id": 47630,
+ "type": "binary",
+ "created_at": "2026-12-29T04:56:11Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "probability_yes_percent": 14,
+   "rationale": "Resolution: the DGBAS December release (8 Jan 2027) must state a 2026 average CPI change of 2.09% or more. The question's arithmetic is slightly too generous. DGBAS's own November tables give a Jan-Nov 2026 average index of 111.77 (monthly indices sum to 1229.46), not about 111.78, and the 2025 average is 109.60 (December 2025 revised to 110.24). DGBAS percentages match ratios of rounded average indices (111.77/109.54 = 2.04%; 109.60/107.81 = 1.66%). So 2.09% needs a 2026 average of at least 111.885, a 12-month sum of at least 1342.62, and a December index of at least about 113.16. That is +0.19% m/m from November's 112.95, or about +2.65% y/y. An unchanged December gives 2.07%, not 2.08%.\n\nBase rate: December m/m over 2021-2025 was -0.20, +0.15, -0.04, -0.02 and +0.07%, so the required move exceeds every one of them. Momentum is stronger this year (November seasonally adjusted +0.17%), but November and December seasonals are both negative.\n\nSpecific evidence: on 8 Dec DGBAS said December y/y should be roughly equal to November's 2.53% (index about 113.03, giving 2.07%) and that the full year would not differ much from 2.07%. The central bank (17 Dec) and Academia Sinica (29 Dec) both forecast 2.07%. Petrol, diesel, LPG and natural gas prices are frozen through December, and post-typhoon vegetable prices are easing (green onion prices collapsed in early December). Dining out is still rising.\n\nYES therefore needs roughly a +0.12pp upside surprise against DGBAS guidance, or about +0.09pp if October/November are revised up by 0.02 as October was. With a one-month error SD of about 0.15pp, that gives roughly 12-20%. I settle on 14%.\n\nWhat would change my mind: a cold-snap spike in vegetables or fruit, a large clothing or tour-fee rebound, or upward revisions to October/November.\n\nGaps: the stat.gov.tw release pages and the central bank PDF could not be opened (permission prompts timed out), so I used the DGBAS PDFs on ws.dgbas.gov.tw and press reports. I found no prediction market or published December CPI consensus.",
+   "key_evidence": [
+    "DGBAS November 2026 tables (released 8 Dec 2026): November index 112.95, Jan-Nov average index 111.77, y/y +2.53%, m/m +0.03%, seasonally adjusted +0.17%; monthly 2026 indices sum to 1229.46.",
+    "DGBAS monthly bulletin: 2025 average index 109.60, December 2025 revised to 110.24. A reported 2.09% needs a December 2026 index of at least about 113.16 (+0.19% m/m, +2.65% y/y); an unchanged December gives 2.07%.",
+    "December m/m changes from the DGBAS index table: 2021 -0.20%, 2022 +0.15%, 2023 -0.04%, 2024 -0.02%, 2025 +0.07%; all below the required +0.19%.",
+    "8 Dec 2026: DGBAS official Tsai Hsiu-hui said December CPI y/y should be about the same as November's 2.53% and the full year not far from 2.07%.",
+    "The central bank (17 Dec 2026) and Academia Sinica (29 Dec 2026) both forecast 2026 CPI at 2.07%, which implies a December index of about 112.92-113.04.",
+    "CPC froze petrol and diesel prices through 28 Dec-3 Jan and froze LPG and natural gas prices for December; green onion farm-gate prices collapsed in early December (8 Dec report)."
+   ],
+   "sources": [
+    "https://ws.dgbas.gov.tw/001/Upload/463/relfile/10980/236918/newstotal11511.pdf",
+    "https://ws.dgbas.gov.tw/001/Upload/463/relfile/10980/236918/news11511.pdf",
+    "https://ws.dgbas.gov.tw/001/Upload/464/relfile/10862/236845/pricebook.pdf",
+    "https://cna.com.tw/news/afe/202612080251.aspx",
+    "https://n.yam.com/Article/20261208946139",
+    "https://ec.ltn.com.tw/article/breakingnews/5666720",
+    "https://n.yam.com/Article/20261222172863",
+    "https://udn.com/news/story/7239/9946577",
+    "https://news.cnyes.com/news/id/6697019",
+    "https://www.knews.com.tw/news/786AC11D582EB1229E0F610245F0A1EF",
+    "https://www.mirrormedia.mg/external/setn_1963290",
+    "https://wantrich.chinatimes.com/news/20261229900286-420501",
+    "https://n.yam.com/Article/20261227634309",
+    "https://www.storm.mg/keyword/%E8%8F%9C%E5%83%B9"
+   ]
+  }
+ ]
+}
