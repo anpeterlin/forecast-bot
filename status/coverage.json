@@ -167,6 +167,29 @@
    "post_id": 47247,
    "posted_at": "2026-12-24T01:06:53+00:00",
    "rebuilt_from_history": true,
+   "resolution": "yes",
+   "resolved_at": "2026-12-29T18:11:00+00:00",
+   "score": {
+    "first_pool": -105.7,
+    "first_two": -99.4,
+    "happened": true,
+    "metaculus": {
+     "baseline_score": -66.46,
+     "coverage": 0.63,
+     "peer_score": -29.05,
+     "relative_legacy_score": -0.42,
+     "spot_baseline_score": -105.67,
+     "spot_peer_score": -46.21,
+     "weighted_coverage": 0.63
+    },
+    "p_yes": 0.2404,
+    "passes": [
+     -132.2,
+     -69.0,
+     -118.4
+    ],
+    "posted": -105.7
+   },
    "status": "posted",
    "title": "Will the Case-Shiller home price index for Tampa rise year over year in October 2026?",
    "tournament": "33121",
@@ -216,6 +239,29 @@
    "post_id": 47249,
    "posted_at": "2026-12-24T07:02:48+00:00",
    "rebuilt_from_history": true,
+   "resolution": "yes",
+   "resolved_at": "2026-12-29T18:11:00+00:00",
+   "score": {
+    "first_pool": 52.0,
+    "first_two": 51.6,
+    "happened": true,
+    "metaculus": {
+     "baseline_score": 33.85,
+     "coverage": 0.65,
+     "peer_score": 30.24,
+     "relative_legacy_score": 0.25,
+     "spot_baseline_score": 51.96,
+     "spot_peer_score": 46.42,
+     "weighted_coverage": 0.65
+    },
+    "p_yes": 0.7168,
+    "passes": [
+     35.6,
+     64.2,
+     52.6
+    ],
+    "posted": 52.0
+   },
    "status": "posted",
    "title": "Will the Case-Shiller home price index for Phoenix fall year over year in October 2026?",
    "tournament": "33121",

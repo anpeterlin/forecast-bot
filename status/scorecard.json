@@ -10,30 +10,41 @@
  },
  "baseline_points_by_type": {
   "binary": {
-   "all_first_passes_pooled": -31.0,
+   "all_first_passes_pooled": -28.23,
    "calibration": [
+    {
+     "count": 1,
+     "mean_posted": 0.24,
+     "posted_between": "10% and 30%",
+     "share_yes": 1.0
+    },
     {
      "count": 1,
      "mean_posted": 0.597,
      "posted_between": "30% and 70%",
      "share_yes": 0.0
+    },
+    {
+     "count": 1,
+     "mean_posted": 0.717,
+     "posted_between": "70% and 90%",
+     "share_yes": 1.0
     }
    ],
-   "count": 1,
-   "first_two_pooled": -28.6,
-   "posted": -31.0,
-   "single_pass": -31.07
+   "count": 3,
+   "first_two_pooled": -25.47,
+   "posted": -28.23,
+   "single_pass": -28.93
   }
  },
  "by_status": {
   "missed": 26,
-  "posted": 53,
-  "waiting": 1
+  "posted": 56
  },
- "checked": "2026-12-29T13:50:35+00:00",
- "closed_answered": 52,
- "closed_questions": 78,
- "coverage_percent": 66.7,
+ "checked": "2026-12-29T19:50:57+00:00",
+ "closed_answered": 55,
+ "closed_questions": 81,
+ "coverage_percent": 67.9,
  "last_resort": {
   "attempts": 4,
   "estimated_usd_in_all": 16.94,
@@ -42,43 +53,43 @@
  },
  "metaculus_scores": {
   "baseline_score": {
-   "count": 1,
-   "mean": -21.16,
-   "sum": -21.2
+   "count": 3,
+   "mean": -17.92,
+   "sum": -53.8
   },
   "coverage": {
-   "count": 1,
-   "mean": 0.68,
-   "sum": 0.7
+   "count": 3,
+   "mean": 0.65,
+   "sum": 2.0
   },
   "peer_score": {
-   "count": 1,
-   "mean": -1.1,
-   "sum": -1.1
+   "count": 3,
+   "mean": 0.03,
+   "sum": 0.1
   },
   "relative_legacy_score": {
-   "count": 1,
-   "mean": -0.04,
-   "sum": -0.0
+   "count": 3,
+   "mean": -0.07,
+   "sum": -0.2
   },
   "spot_baseline_score": {
-   "count": 1,
-   "mean": -31.02,
-   "sum": -31.0
+   "count": 3,
+   "mean": -28.24,
+   "sum": -84.7
   },
   "spot_peer_score": {
-   "count": 1,
-   "mean": -1.57,
-   "sum": -1.6
+   "count": 3,
+   "mean": -0.45,
+   "sum": -1.4
   },
   "weighted_coverage": {
-   "count": 1,
-   "mean": 0.68,
-   "sum": 0.7
+   "count": 3,
+   "mean": 0.65,
+   "sum": 2.0
   }
  },
  "minutes_from_open_to_posted": {
-  "mean": 73.62,
+  "mean": 71.59,
   "worst": 157.0
  },
  "missed_ids": [
@@ -129,7 +140,7 @@
    "share_of_window_gone": 0.52
   }
  ],
- "questions_seen": 80,
- "resolved_and_scored": 1,
- "updated": "2026-12-29T13:50:35+00:00"
+ "questions_seen": 82,
+ "resolved_and_scored": 3,
+ "updated": "2026-12-29T19:50:57+00:00"
 }
