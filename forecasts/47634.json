@@ -1,0 +1,94 @@
+{
+ "question_id": 47634,
+ "type": "numeric",
+ "created_at": "2026-12-29T07:00:56Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "percentiles": [
+    {
+     "percentile": 1,
+     "value": 11780
+    },
+    {
+     "percentile": 5,
+     "value": 12000
+    },
+    {
+     "percentile": 10,
+     "value": 12090
+    },
+    {
+     "percentile": 20,
+     "value": 12200
+    },
+    {
+     "percentile": 30,
+     "value": 12280
+    },
+    {
+     "percentile": 40,
+     "value": 12345
+    },
+    {
+     "percentile": 50,
+     "value": 12405
+    },
+    {
+     "percentile": 60,
+     "value": 12470
+    },
+    {
+     "percentile": 70,
+     "value": 12540
+    },
+    {
+     "percentile": 80,
+     "value": 12635
+    },
+    {
+     "percentile": 90,
+     "value": 12800
+    },
+    {
+     "percentile": 95,
+     "value": 12940
+    },
+    {
+     "percentile": 99,
+     "value": 13300
+    }
+   ],
+   "rationale": "Resolution: first-published ONS provisional count of deaths registered in England and Wales (including non-residents) for week 50, Sat 5 to Fri 11 Dec 2026, in the 8 Jan 2027 release. It is not published anywhere yet.\n\nThree anchors: (1) latest value 11,938; (2) it refers to week 49, ending 4 Dec 2026; (3) the usual one-week move from week 49 to week 50 is a rise of about 2.5-6%. Bulletin figures: 2022 +5.9% (11,694 to 12,389), 2024 +3.8% (11,511 to 11,950). From memory, not re-checked: 2017-2019 about +2.6% to +4%, 2020 about -0.1%. Base rate alone gives about 12,330.\n\nAdjustment, modestly upward: this is a record early flu wave. NHS flu patients in hospital rose from 3,834 a day (week to 29 Nov) to 5,793 (week to 6 Dec) and 5,853 (week to 13 Dec), the highest since records began in 2021/22. Deaths with flu or pneumonia as underlying cause rose from 479 (week 48) to 620 (week 49). Median death-to-registration lag was 8 days in Dec 2024, so week-50 registrations mostly cover deaths from late Nov to about 6 Dec, when the flu burden was well above that behind week 49. Scotland's week 50 (7-13 Dec) had 1,438 deaths, 9% above expected, with flu deaths up from 70 to 94. My build-up: about +175 flu/pneumonia underlying deaths, +100-175 flu-related deaths coded elsewhere, +100 seasonal, giving about 12,400 (roughly 5% above expected).\n\nRestraint: week 49 rose only 0.5% and was 2.5% above expected despite high flu; UKHSA found no England excess signal through week 48; registration lags smooth sharp rises; no significant cold snap in the relevant window (yellow alert, northern regions only, 10-13 Dec).\n\nMedian 12,405, SD about 260, right-skewed. A fall below week 49 is about 3%; above 13,000 about 3-4%.\n\nGaps: I could not read the ONS dashboard or dataset spreadsheets (permission blocked), so the 2025 week-50 figure and 2026 weeks before 48 are missing. No prediction market found.\n\nWould change my mind: evidence of a registration backlog (lower), or a larger E&W excess mirroring Scotland's 9% (higher, about 12,600-12,800).",
+   "key_evidence": [
+    "ONS week 49 (w/e 4 Dec 2026): 11,938 deaths registered, +0.5% on week 48 (11,879), 2.5% above expected; flu/pneumonia underlying deaths 620, up from 479 in week 48.",
+    "Week 49 to week 50 changes from ONS bulletins: 2022 +5.9% (11,694 to 12,389), 2024 +3.8% (11,511 to 11,950); week 50 was 11,960 in 2023 and 12,400 in 2021.",
+    "NHS England flu patients in hospital per day: 3,834 (week to 29 Nov 2026), 5,793 (week to 6 Dec), 5,853 (week to 13 Dec, record since 2021/22), 5,324 (week to 20 Dec).",
+    "UKHSA flu hospital admission rate per 100,000: 12.72 (week 48), about 15.6 (week 49, peak), 14.4 (week 50), 12.6 (week 51); A(H1N1)pdm09 dominant; 85+ rate 104.6 in week 49.",
+    "NRS Scotland week 50 (7-13 Dec 2026): 1,438 deaths, 124 (9%) above expected; deaths mentioning flu 94, up 24 on the previous week.",
+    "UKHSA all-cause mortality report (week 52 report): no high-mortality signal in England through week 48; ONS Dec 2024 bulletin: median death-to-registration delay 8 days."
+   ],
+   "sources": [
+    "https://www.ons.gov.uk/releases/deathsregisteredweeklyinenglandandwalesprovisionalweekending4december2026",
+    "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/deaths/datasets/weeklyprovisionalfiguresondeathsregisteredinenglandandwales",
+    "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/deaths/bulletins/deathsregisteredweeklyinenglandandwalesprovisional/weekending13december2024?hootPostID=28816e09069ecf2adaac0e75ec36d47c",
+    "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/deaths/bulletins/deathsregisteredweeklyinenglandandwalesprovisional/weekending22december2023",
+    "https://ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/deaths/bulletins/deathsregisteredweeklyinenglandandwalesprovisional/weekending23december2022",
+    "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/deaths/bulletins/deathsregisteredweeklyinenglandandwalesprovisional/weekending9december2022",
+    "https://cy.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/deaths/bulletins/deathsregisteredweeklyinenglandandwalesprovisional/weekending24december2021",
+    "https://www.ons.gov.uk/peoplepopulationandcommunity/birthsdeathsandmarriages/deaths/bulletins/deathsregisteredweeklyinenglandandwalesprovisional/weekending17january2025/pdf",
+    "https://www.gov.uk/government/statistics/national-flu-and-covid-19-surveillance-reports-2026-to-2027-season/national-flu-and-covid-19-surveillance-report-24-december-2026-week-52",
+    "https://www.gov.uk/government/statistics/national-flu-and-covid-19-surveillance-reports-2026-to-2027-season/national-flu-and-covid-19-surveillance-report-17-december-2026-week-51",
+    "https://www.gov.uk/government/statistics/national-flu-and-covid-19-surveillance-reports-2026-to-2027-season/national-flu-and-covid-19-surveillance-report-10-december-2026-week-50",
+    "https://www.gov.uk/government/statistics/national-flu-and-covid-19-surveillance-reports-2025-to-2026-season/national-flu-and-covid-19-surveillance-report-18-december-2025-week-51",
+    "https://www.gov.uk/government/statistics/weekly-all-cause-mortality-surveillance-2026-to-2027/weekly-all-cause-mortality-surveillance-week-52-2026-report-up-to-week-48-2026-data",
+    "https://www.nrscotland.gov.uk/publications/deaths-registered-weekly-in-scotland",
+    "https://www.memesita.com/flu-patients-in-english-hospitals-reached-5793-in-the-week-to-6-december/",
+    "https://irishnews.com/news/uk/number-of-flu-patients-in-hospital-falls-but-nhs-still-faces-significant-demand-7A3GDAYUKVOJHMCV6MDU4I3V4I/",
+    "https://www.itv.com/news/2026-12-17/flu-warning-ahead-of-christmas-gatherings-as-virus-continues-to-circulate",
+    "https://www.gov.uk/government/news/ukhsa-issues-first-cold-health-alert-of-winter-202627",
+    "https://news.stv.tv/scotland/flu-deaths-double-in-one-week-figures-show"
+   ]
+  }
+ ]
+}
