@@ -1164,6 +1164,18 @@
    "tournament": "minibench",
    "type": "binary",
    "url": "https://www.metaculus.com/questions/47400"
+  },
+  "47646": {
+   "close_time": "2026-12-29T20:20:53+00:00",
+   "first_seen": "2026-12-29T17:29:54+00:00",
+   "open_time": "2026-12-29T17:20:53+00:00",
+   "post_id": 47401,
+   "resolve_time": "2027-01-09T16:00:00+00:00",
+   "status": "waiting",
+   "title": "Will JMA record at least one counted eruption at Sakurajima's Minamidake crater between 7 and 9 January 2027?",
+   "tournament": "minibench",
+   "type": "binary",
+   "url": "https://www.metaculus.com/questions/47401"
   }
  }
 }
