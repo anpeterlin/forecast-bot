@@ -870,6 +870,30 @@
    "tournament": "minibench",
    "type": "discrete",
    "url": "https://www.metaculus.com/questions/47379"
+  },
+  "47625": {
+   "close_time": "2026-12-29T03:40:51+00:00",
+   "first_seen": "2026-12-29T01:05:17+00:00",
+   "open_time": "2026-12-29T00:40:51+00:00",
+   "post_id": 47380,
+   "resolve_time": "2027-01-08T18:00:00+00:00",
+   "status": "waiting",
+   "title": "Will the number of migrants prevented by French authorities exceed the number of migrants detected arriving by small boat in the week ending 3 January 2027?",
+   "tournament": "minibench",
+   "type": "binary",
+   "url": "https://www.metaculus.com/questions/47380"
+  },
+  "47626": {
+   "close_time": "2026-12-29T03:58:48+00:00",
+   "first_seen": "2026-12-29T01:05:17+00:00",
+   "open_time": "2026-12-29T00:58:48+00:00",
+   "post_id": 47381,
+   "resolve_time": "2027-01-09T00:00:00+00:00",
+   "status": "waiting",
+   "title": "What will the U.S. oil-directed rig count be in the Baker Hughes weekly rig count release on Friday, January 8, 2027?",
+   "tournament": "minibench",
+   "type": "numeric",
+   "url": "https://www.metaculus.com/questions/47381"
   }
  }
 }
