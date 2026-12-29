@@ -1116,6 +1116,18 @@
    "tournament": "minibench",
    "type": "binary",
    "url": "https://www.metaculus.com/questions/47397"
+  },
+  "47643": {
+   "close_time": "2026-12-29T14:27:54+00:00",
+   "first_seen": "2026-12-29T11:29:49+00:00",
+   "open_time": "2026-12-29T11:27:54+00:00",
+   "post_id": 47398,
+   "resolve_time": "2027-01-08T13:00:00+00:00",
+   "status": "waiting",
+   "title": "What will the SOFR rate be for the January 7, 2027 value date?",
+   "tournament": "minibench",
+   "type": "discrete",
+   "url": "https://www.metaculus.com/questions/47398"
   }
  }
 }
