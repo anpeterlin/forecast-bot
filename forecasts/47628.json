@@ -1,0 +1,37 @@
+{
+ "question_id": 47628,
+ "type": "binary",
+ "created_at": "2026-12-29T03:55:11Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "probability_yes_percent": 51,
+   "rationale": "Resolution: Yes if either Arsenal (at Bradford City, League One) or Everton (at Wolves, Championship) fails to advance on Fri 8 Jan 2027; extra time and penalties count, no replays. Neither tie has been played, so this is a pricing exercise: P(Yes) = 1 - P(Arsenal advance) x P(Everton advance), treating the ties as independent.\n\nEverton leg (main driver): best-price 90-minute odds are Wolves 3.00 / draw 3.50 / Everton 2.46, which de-vig to about 32.5% / 28% / 39.5%. Splitting draws roughly evenly through extra time and penalties gives Everton eliminated at about 46%. I nudge this to about 47% because Everton are winless in seven league games (two points since the November break, lost 0-2 at home to Sunderland on 26 Dec), Moyes is under fan pressure, and the schedule is brutal: Man City 29 Dec, Leeds 1 Jan, Villa 5 Jan, Wolves 8 Jan, then a Carabao Cup semi-final first leg against Man City the week of 11 Jan. Heavy rotation is likely. Against that, Wolves' form has cooled (3-1 loss at Norwich, 2-2 with Swansea) and they are also chasing promotion through a congested period. One statistical model on an odds site has Wolves favourites (43/24/33), which would put Everton's elimination near 55%; I weight the market more.\n\nArsenal leg: bet365 has 15.0 / 7.0 / 1.11; best prices are 17-18 / 8 / 1.16; draw-no-bet on Arsenal is 1.01-1.04. That implies Arsenal eliminated at about 7-8%, allowing for a rotated side (Saka out, Brentford at home three days earlier). Bradford lost 0-2 at home to Stockport on 26 Dec.\n\nCombined: 1 - 0.53 x 0.925 = about 51%.\n\nWhat I could not find: a direct \"to qualify\" price for either tie, any prediction market on this exact question, or confirmed team selections. The Wolves v Everton odds may partly pre-date Boxing Day. What would move me: Moyes being sacked, confirmed line-ups, or a clear drift in the Everton price.",
+   "key_evidence": [
+    "Wolves v Everton best-price 1X2 (fetched 29 Dec 2026): Wolves 3.00, draw 3.50, Everton 2.46, implying Everton eliminated about 46% once draws are split.",
+    "Bradford v Arsenal 1X2: bet365 15.0 / 7.0 / 1.11, best prices 17-18 / 8 / 1.16, draw-no-bet Arsenal 1.01-1.04, implying Arsenal eliminated about 7-8%.",
+    "26 Dec 2026: Everton lost 0-2 at home to Sunderland, seven league games without a win, 14th with 18 points from 17; Moyes facing chants to leave.",
+    "Everton schedule: Man City 29 Dec, Leeds 1 Jan, Villa 5 Jan, Wolves 8 Jan, then Carabao Cup semi-final first leg v Man City the week of 11 Jan, so rotation is likely.",
+    "Wolves are 2nd in the Championship under Cesar Peixoto but lost 3-1 at Norwich on 19 Dec (ending a 12-match unbeaten run) and drew 2-2 with Swansea on 26 Dec; Everton beat them 1-0 in the Carabao Cup in Sept 2026.",
+    "Arsenal: Saka listed out, home to Brentford on 5 Jan, eight games in January; Bradford lost 0-2 at home to Stockport on 26 Dec and 0-5 at Man City in the Carabao Cup on 15 Dec."
+   ],
+   "sources": [
+    "https://oddspedia.com/football/bradford-city-arsenal-48316",
+    "https://www.voetbalwedden.net/wedstrijden/arsenal-bradford-city/opstellingen",
+    "https://www.wincomparator.com/predictions/bradford-city-arsenal-8964305/",
+    "https://www.bettingodds.com/football/fa-cup/08-01-2027/bradford-city-vs-arsenal",
+    "https://valuestats.com/fr/match/19914798-wolverhampton-wanderers-vs-everton",
+    "https://www.wincomparator.com/predictions/wolves-everton-8964289/",
+    "https://www.toffeeweb.com/season/26-27/news/fa-cup-3rd-round-opener-switched-to-friday-night-kick-off-at-molineux/",
+    "https://dailycannon.com/2026/12/arsenal-bradford-fa-cup/",
+    "https://karlobag.eu/en/sports/sunderland-beat-everton-2-0-on-boxing-day-as-david-moyes-faces-growing-pressure-a2qgn/",
+    "https://www.squawka.com/ca/news/premier-league/match-preview-everton-vs-manchester-city-29-12-26-premier-league/",
+    "https://readeverton.com/everton-manchester-city-carabao-cup-semi-final-draw/index.md",
+    "https://sportsmole.co.uk/football/wolves/preview/wolves-vs-swansea-prediction-team-news-lineups_611685.html",
+    "https://starting11.com/fixtures/bradford-vs-arsenal",
+    "https://www.footballwebpages.co.uk/fa-cup/20270108",
+    "https://www.sporx.com/wolves-everton-maci-canli-6861549"
+   ]
+  }
+ ]
+}
