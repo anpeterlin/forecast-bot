@@ -1006,6 +1006,18 @@
    "tournament": "minibench",
    "type": "numeric",
    "url": "https://www.metaculus.com/questions/47389"
+  },
+  "47635": {
+   "close_time": "2026-12-29T09:07:44+00:00",
+   "first_seen": "2026-12-29T06:22:49+00:00",
+   "open_time": "2026-12-29T06:07:44+00:00",
+   "post_id": 47390,
+   "resolve_time": "2027-01-08T12:00:00+00:00",
+   "status": "waiting",
+   "title": "Will MediaTek's Q4 2026 revenue land below, within, or above its NT$210.1–221.8bn guidance range?",
+   "tournament": "minibench",
+   "type": "multiple_choice",
+   "url": "https://www.metaculus.com/questions/47390"
   }
  }
 }
