@@ -1,0 +1,75 @@
+{
+ "question_id": 47627,
+ "type": "multiple_choice",
+ "created_at": "2026-12-29T02:51:01Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "options": [
+    {
+     "option": "Austria",
+     "probability_percent": 30
+    },
+    {
+     "option": "Italy",
+     "probability_percent": 31
+    },
+    {
+     "option": "Switzerland",
+     "probability_percent": 6
+    },
+    {
+     "option": "United States",
+     "probability_percent": 13.5
+    },
+    {
+     "option": "Germany",
+     "probability_percent": 9.5
+    },
+    {
+     "option": "Czechia",
+     "probability_percent": 6
+    },
+    {
+     "option": "Any other nation",
+     "probability_percent": 4
+    }
+   ],
+   "rationale": "Resolution: NSA code of the first-placed athlete in the official FIS result for the 9 Jan 2027 Val di Fassa downhill; if the race is not run there that day the question is annulled, so cancellation risk does not shift the split.\n\nNo betting market or odds were found, so this is built from per-athlete win estimates summed by nation.\n\nAustria (30): Hütter is the form skier, winning both Beaver Creek downhills and finishing 2nd in the St. Moritz super-G. But Birds of Prey is her hill (three wins from three), her margins were small (0.12s, 0.22s), and back-to-back wins on one hill are correlated. On La VolatA last March she was 5th and 2nd (by 0.01s). I put her near 21-22%, with Rädler (6th twice here, 4th in the second Beaver Creek race), Haaser, Puchner and Ortlieb adding about 8.\n\nItaly (31): Pirovano won both downhills here last March and is the reigning globe winner (about 13%). Goggia has three straight December podiums but was only 11th in the second race here (about 11-12%). Bassino and Nicol Delago add depth. The Italians trained on the race hill on 21-23 December.\n\nUnited States (13.5): Johnson was 3rd and 4th here last March but only 15th in the second Beaver Creek race. Macuga won the St. Moritz super-G on her comeback. Mollin was cleared after her crash; Wiles and Wright are top-10 regulars.\n\nGermany (9.5): Aicher was 2nd here by 0.01s last March, though only 17th and 7th at Beaver Creek. Weidle-Winkelmann was 4th here.\n\nSwitzerland (6): Suter was 3rd here last March; Blanc is injured.\n\nCzechia (6): Ledecká was 3rd and 2nd at Beaver Creek, but had a virus through late December, was only 14th and 8th here, and a snowboard World Cup race in Scuol falls on the same day.\n\nLa VolatA produces very tight fields (14th was +0.81s last March), which flattens the favourite's edge.\n\nWhat would change this: training runs on 7-8 January, a Ledecká withdrawal, or an injury to Hütter, Goggia or Pirovano.",
+   "key_evidence": [
+    "11-12 Dec 2026: Hütter (AUT) won both Beaver Creek downhills by 0.12s and 0.22s; second race: Ledecká 2nd, Goggia 3rd, Rädler 4th, Pirovano 5th, Suter 6th, Aicher 7th, Johnson 15th, Macuga 16th.",
+    "6-7 Mar 2026, Val di Fassa downhills: Pirovano (ITA) won both by 0.01s. Race 1: Aicher 2nd, Johnson 3rd, Weidle-Winkelmann 4th, Hütter 5th, Rädler 6th, Ledecká 14th at +0.81s. Race 2: Hütter 2nd, Suter 3rd, Johnson 4th, Rädler 6th, Ledecká 8th, Goggia about 11th.",
+    "18 Dec 2026, St. Moritz super-G: Macuga (USA) won, Hütter 2nd, Goggia 3rd, Pirovano 4th, Suter 6th; the 19 Dec super-G was cancelled.",
+    "19-22 Dec 2026: Ledecká had a virus, finished 21st on 18 Dec and withdrew from the next race; earliest return is Val di Fassa, and the Scuol snowboard race is also on 9 Jan.",
+    "21-23 Dec 2026: Goggia, Pirovano and Bassino trained on La VolatA; snow control passed and FIS confirmed the races.",
+    "14 Dec 2026: Mollin (USA) had no injury found after her 12 Dec crash; 28 Dec 2026: Aicher skied out of the Gosau giant slalom with no injury reported."
+   ],
+   "sources": [
+    "https://www.thestar.com.my/sport/others/2026/12/13/alpine-skiing-austrian-huetter-claims-back-to-back-beaver-creek-downhill-wins",
+    "https://www.plattformj.ch/artikel/249421/",
+    "https://www.plattformj.ch/artikel/249425/",
+    "https://www.plattformj.ch/artikel/249634/",
+    "https://skiracing.com/hutter-beaver-creek-downhill-sweep-2026/",
+    "https://www.bluewin.ch/de/sport/ski/koennen-die-schweizerinnen-beim-speed-auftakt-mit-den-schnellsten-mithalten-li.3707926",
+    "https://thestar.com.my/sport/others/2026/12/18/alpine-skiing-macuga-masters-st-moritz-fog-for-emotional-super-g-comeback-win",
+    "https://en.wikipedia.org/wiki/2026%E2%80%9327_FIS_Alpine_Ski_World_Cup",
+    "https://www.neveitalia.it/sport/scialpino/femminile/news/pirovano-goggia-e-bassino-su-la-volata-fino-a-mercoledi-le-big-azzurre-preparano-la-tappa-fassana-del-9-10-gennaio",
+    "https://www.fis-ski.com/alpine-skiing/news/2025-26/double-delight-as-pirovano-grabs-another-dramatic-downhill-title",
+    "https://www.thestar.com.my/sport/others/2026/03/06/alpine-skiing-pirovano-takes-first-downhill-win-as-aicher-closes-in-on-vonn",
+    "https://www.srf.ch/sport/ski-alpin/weltcup-frauen/2-abfahrt-im-val-di-fassa-suter-bei-hundertstel-krimi-auf-podest-pirovano-siegt-erneut",
+    "https://www.weekend.at/sport/damen-abfahrt-val-di-fassa-hutter-sieg",
+    "https://sport.aktualne.cz/ostatni-sporty/ledecka-ztratila-na-vitezku-sjezdu-jen-81-setin-presto-byla-az-ctrnacta/r~aaa29981a1e8526adc618da078594df2/",
+    "https://www.denik.cz/zimni-sporty/ester-ledecka-program-kalendar-2026-2027-kdy-zavodi-kde-sledovat-tv-lyzovani-snowboard/",
+    "https://extrafit.cz/smutna-zprava-pro-cesko-nemoc-skolila-ledeckou-tak-ze-letos-uz-na-start-nevyjede/",
+    "https://www.ceskenoviny.cz/zpravy/zavod-super-g-ve-svatem-morici-byl-zrusen-nemocna-ledecka-neplanovala-jet/2917820",
+    "https://unofficialnetworks.com/allison-mollin-world-cup-podium-crash/",
+    "https://www.wsbtv.com/sports/dent-breezy-johnsons/CWPLB6LIMQZTTAMR4H6NQWHW4Q/",
+    "https://www.sportschau.de/wintersport/ski-alpin/ski-alpin-weltcup-gosau-riesenslalom-zrinka-ljutic-sieg-emma-aicher-lena-duerr-jana-fritz,ski-alpin-riesenslalom-frauen-dachstein-gosau-100.html",
+    "https://www.fanpage.it/sport/live/coppa-mondo-sci-alpino-beaver-creek-femminile-diretta-11-dicembre-2026/",
+    "https://www.hdsports.org/wintersport/val-di-fassa-abfahrt-damen-ski-weltcup",
+    "https://proskilab.de/fis-ski-alpin-weltcup-damen-val-di-fassa/",
+    "https://www.betarena.cz/rubriky/zimni-sporty/alpske-lyzovani/ester-ledecka-snowboard-a-sjezd-program-zavodu-na-dnes_5775.html"
+   ]
+  }
+ ]
+}
