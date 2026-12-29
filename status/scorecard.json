@@ -27,12 +27,13 @@
  },
  "by_status": {
   "missed": 26,
-  "posted": 31
+  "posted": 34,
+  "waiting": 2
  },
- "checked": "2026-12-28T19:30:19+00:00",
- "closed_answered": 29,
- "closed_questions": 55,
- "coverage_percent": 52.7,
+ "checked": "2026-12-29T01:39:24+00:00",
+ "closed_answered": 33,
+ "closed_questions": 59,
+ "coverage_percent": 55.9,
  "last_resort": {
   "attempts": 4,
   "estimated_usd_in_all": 16.94,
@@ -77,7 +78,7 @@
   }
  },
  "minutes_from_open_to_posted": {
-  "mean": 94.86,
+  "mean": 87.84,
   "worst": 157.0
  },
  "missed_ids": [
@@ -128,7 +129,7 @@
    "share_of_window_gone": 0.52
   }
  ],
- "questions_seen": 57,
+ "questions_seen": 62,
  "resolved_and_scored": 1,
- "updated": "2026-12-28T19:30:19+00:00"
+ "updated": "2026-12-29T01:39:24+00:00"
 }
