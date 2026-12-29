@@ -1,13 +1,13 @@
 # Scorecard
 
-Written by the posting job. Last updated 2026-12-29T01:39:24+00:00.
+Written by the posting job. Last updated 2026-12-29T07:50:32+00:00.
 
 ## Coverage
 
-- Questions seen: 62 (missed 26, posted 34, waiting 2)
-- Closed questions answered: 33 of 59 (55.9%)
+- Questions seen: 73 (missed 26, posted 45, waiting 2)
+- Closed questions answered: 41 of 67 (61.2%)
 - Missed question ids: [47501, 47591, 47592, 47593, 47594, 47595, 47596, 47597, 47598, 47599, 47600, 47601, 47602, 47603, 47604, 47605, 47606, 47607, 47608, 47609, 47610, 47611, 47612, 47613, 47614, 47615]
-- Minutes from a question opening to its forecast being posted: mean 87.84, worst 157.0
+- Minutes from a question opening to its forecast being posted: mean 76.94, worst 157.0
 - Last-resort forecasts (the job's own, when no research session answered in time): 4 posted in 4 attempts; estimated API cost $16.94 this month, $16.94 in all
 - API credit, cycle 2026-12-25 to 2027-01-25: estimated $20.27 of $100 used ($3.33 on 2 extra passes, $16.94 on last-resort forecasts)
 
