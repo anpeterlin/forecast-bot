@@ -41,7 +41,7 @@
   "missed": 26,
   "posted": 56
  },
- "checked": "2026-12-30T02:18:32+00:00",
+ "checked": "2026-12-30T08:19:12+00:00",
  "closed_answered": 56,
  "closed_questions": 82,
  "coverage_percent": 68.3,
@@ -128,7 +128,7 @@
    "name": "ACX 2026 Prediction Contest",
    "prize_pool_usd": 10000.0,
    "questions": 33,
-   "share_of_window_gone": 0.99
+   "share_of_window_gone": 1.0
   },
   {
    "bots_ranked": true,
@@ -142,5 +142,5 @@
  ],
  "questions_seen": 82,
  "resolved_and_scored": 3,
- "updated": "2026-12-30T02:18:32+00:00"
+ "updated": "2026-12-30T08:19:12+00:00"
 }
