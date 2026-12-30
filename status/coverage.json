@@ -415,6 +415,18 @@
    "type": "numeric",
    "url": "https://www.metaculus.com/questions/47260"
   },
+  "47507": {
+   "close_time": "2026-12-30T12:00:00+00:00",
+   "first_seen": "2026-12-30T09:15:33+00:00",
+   "open_time": "2026-12-30T09:00:00+00:00",
+   "post_id": 47261,
+   "resolve_time": "2027-01-08T00:00:00+00:00",
+   "status": "waiting",
+   "title": "Will the Ram brand outsell the Jeep brand in the US in Q4 2026 (October–December), according to Stellantis?",
+   "tournament": "33121",
+   "type": "binary",
+   "url": "https://www.metaculus.com/questions/47261"
+  },
   "47587": {
    "close_time": "2026-12-28T03:27:10+00:00",
    "first_seen": "2026-12-28T00:35:29+00:00",
