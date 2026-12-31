@@ -12,6 +12,11 @@ Kept for whoever works on the bot next. Updated 25 December 2026 after the first
 - Record so far: 19 tournament questions seen, 18 answered, 1 missed (47501). No answered
   question has resolved yet. `status/scorecard.md` is rewritten every six hours.
 
+**Between seasons (31 December 2026).** When the latest season question appeared in this credit cycle and more
+than 72 hours ago, the job stops holding credit for the season: each MiniBench question gets one extra pass until
+$30 is left, MiniBench last resorts may use the whole credit, and the daily last-resort limit is $45. It returns to
+normal when a season question appears or a new cycle starts.
+
 ## What the first review changed (pull requests 8 and 9)
 
 1. Discrete questions with 40 outcomes or fewer are answered one outcome at a time. Percentiles

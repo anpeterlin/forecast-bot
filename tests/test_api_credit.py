@@ -105,3 +105,34 @@ def test_a_failed_pass_is_recorded_and_the_forecast_is_still_posted_as_written(w
     assert main.run_extra_passes([("33121", q, None)], [q], set(), set(), now) == 0
     assert committed.pass_count(8) == 3 and "api_passes" not in json.loads(committed.forecast_path(8).read_text())
     assert record.api_cycle_spend(record.load(), now)["extra_passes_usd"] == 0.21
+
+
+def test_the_season_is_quiet_only_in_the_cycle_where_it_stopped():
+    at = lambda *a: datetime(*a, tzinfo=timezone.utc)
+    ledger = {"questions": {"1": {"tournament": "33121", "first_seen": "2026-12-30T09:00:00+00:00"},
+                            "2": {"tournament": "minibench", "first_seen": "2027-01-11T00:00:00+00:00"}}}
+    others = {"minibench", "33131"}
+    assert record.season_quiet(ledger, at(2027, 1, 11), others, 72)
+    assert not record.season_quiet(ledger, at(2027, 1, 1), others, 72)     # seen recently enough
+    assert not record.season_quiet(ledger, at(2027, 1, 26), others, 72)    # new cycle: the next season may start any day
+    assert not record.season_quiet({"questions": {}}, at(2027, 1, 11), others, 72)
+
+
+def test_between_seasons_minibench_gets_the_credit_the_season_will_not_use(workspace, monkeypatch):
+    now = datetime.now(timezone.utc)
+    monkeypatch.setattr(main, "extra_tier", lambda *a, **k: 0)           # the even pace alone would add nothing
+    monkeypatch.setattr(record, "cycle_bounds", lambda *a, **k: (now - timedelta(days=10), now + timedelta(days=20)))
+    ledger = record.load()
+    ledger["questions"]["900"] = {"tournament": "33121", "first_seen": (now - timedelta(days=5)).isoformat(), "status": "posted"}
+    record.save(ledger)
+    mini, season = question(20, 120), question(21, 120)
+    files(20, passes=1, wanted=1)
+    files(21, passes=3)
+    assert main.run_extra_passes([("33121", season, None), ("minibench", mini, None)], [season, mini], set(), set(), now) == 1
+    assert committed.pass_count(20) == 2 and committed.pass_count(21) == 3
+    ledger = record.load()                                                     # only the last-resort hold is left
+    record.note_api_pass(ledger, 1, {"cost_usd": record.API_MONTHLY_USD - main.QUIET_HOLD_USD, "used": True}, now)
+    record.save(ledger)
+    later = question(22, 120)
+    files(22, passes=1, wanted=1)
+    assert main.run_extra_passes([("minibench", later, None)], [later], set(), set(), now) == 0

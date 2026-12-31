@@ -19,7 +19,7 @@ from __future__ import annotations
 import json
 import math
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Iterable, Sequence
 
@@ -126,6 +126,20 @@ def close_out(ledger: dict[str, Any], now: datetime) -> list[tuple[int, dict[str
             entry["status"] = MISSED
             missed.append((int(qid), entry))
     return missed
+
+
+def season_quiet(ledger: dict[str, Any], now: datetime, not_season: set[str], hours: float) -> bool:
+    """True when the season stopped asking during this credit cycle: the rest of its credit has no season use.
+
+    That is, the latest season question appeared in this cycle and more than `hours` ago. A new cycle with no
+    season question yet is not quiet, because the next season may start any day.
+    `not_season` names the tournaments that do not count (MiniBench, Market Pulse, one-off contests).
+    """
+    seen = [
+        when for entry in (ledger.get("questions") or {}).values()
+        if str(entry.get("tournament")).lower() not in not_season and (when := _time(entry.get("first_seen"))) is not None
+    ]
+    return bool(seen) and cycle_bounds(now)[0] <= max(seen) <= now - timedelta(hours=hours)
 
 
 # ------------------------------------------------------------------------------ last-resort forecasts
