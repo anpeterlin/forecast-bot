@@ -1,6 +1,6 @@
 # Working state of the bot
 
-Kept for whoever works on the bot next. Updated 28 December 2026 after the second review (first review: 25 December).
+Kept for whoever works on the bot next. Updated 31 December 2026 after the second review (first review: 25 December).
 
 ## Where things stand
 
@@ -11,6 +11,13 @@ Kept for whoever works on the bot next. Updated 28 December 2026 after the secon
   reads `queue/`, researches, and commits `forecasts/<id>.json`. This job posts them.
 - Record so far: 19 tournament questions seen, 18 answered, 1 missed (47501). No answered
   question has resolved yet. `status/scorecard.md` is rewritten every six hours.
+
+**Between seasons (31 December 2026).** When the latest season question appeared in this credit cycle and more
+than 72 hours ago, the job stops planning credit for the season: every MiniBench question gets an extra pass (two
+when the spend is far under an even pace), down to what is held for last resorts. That hold is what it would cost
+to answer by last resort every question still expected this cycle, at most $30, so it shrinks as the cycle runs
+out. Last resorts may always use the whole credit (see the second review below). It returns to normal when a
+season question appears or a new cycle starts.
 
 ## What the first review changed (pull requests 8 and 9)
 
@@ -109,7 +116,7 @@ Fable, in whatever way most improves coverage and score, not only as a last reso
 - Not yet seen live: the first extra pass on a real question. Check the posting job's log for "Extra passes:".
 - If the cycle is not used up for lack of questions (between seasons), that is expected: there is nothing to forecast.
 
-## Second review, 28 December 2026
+## Second review, 28 to 31 December 2026 (pull request 15)
 
 What the record showed (status/coverage.json, 57 questions): 31 answered, 26 missed. All 200 runs of the
 posting job in the three days before had succeeded. Every miss came from two stretches with no research
@@ -127,22 +134,29 @@ gain, and nothing in the record supports widening or narrowing the numeric range
 Changed:
 
 1. **Credit plan for the fallback** (`forecaster/budget.py`). The flat daily, monthly and MiniBench limits are
-   gone. Each last resort gets the richest pass the credit affords: lean (4 searches, 2 pages), standard
-   (6, 4) or full (10, 8), one pass, or two full ones on a season question when last resorts are rare. The
-   plan reads the record for questions asked per day, the share the sessions failed on lately (recent days
-   count for more, never under 15%) and the credit left. A question goes unanswered only when the credit is
-   used up. Replayed on the record of 28 December (a run every 20 minutes, every pass succeeding), it
-   answers all 29 MiniBench questions that closed by 16:00 UTC and two more still open then: 31 forecasts
-   for about $25 at the estimated pass costs, against 4 answered for $16.94.
+   gone; a $45 daily stop stays as a guard against a fault. Each last resort gets the richest pass the credit
+   affords: lean (4 searches, 2 pages), standard (6, 4) or full (10, 8), one pass, or two full ones on a
+   season question when last resorts are rare. The plan reads the record for questions asked per day, the
+   share the sessions failed on lately (recent days count for more, never under 15%) and the credit left.
+   A question goes unanswered only when the credit is used up. Replayed on the record of 28 December (a run
+   every 20 minutes, every pass succeeding), it answers all 29 MiniBench questions that closed by 16:00 UTC
+   and two more still open then: 31 forecasts for about $18 at the estimated pass costs, against 4 answered
+   for $16.94.
 2. **Outage window.** When no session answered the questions that closed most recently, the job steps in
    with 80 minutes left, not 55: four runs at a question, not two, so a late run of GitHub's schedule does
    not cost the question. Last resorts run four at a time, up to eight a run (three, one after another,
    before). A question is started with as little as 8 minutes left (12 before).
-3. **Cheaper and better API passes.** Tool versions web_search_20260318 and web_fetch_20260318: Claude
-   filters results with code before they reach its context. The API counts `max_uses` per request, so a
-   pass continued over several requests could run past its limits; each request now gets only what the pass
-   has left. If the API refuses the newer versions the pass falls back to the first ones.
-4. **Extra passes** are standard size and wait while the fallback is expected to need the credit.
+3. **Cheaper API passes.** Tool versions web_search_20260318 and web_fetch_20260318: Claude filters results
+   with code before they reach its context. Measured live on 28 December, one pass of each size on test
+   question 43329: lean $0.41 (4 searches, 1 page), standard $0.38 (6, 0), full $0.41 (9, 4); each wrote
+   16,000 to 20,000 tokens to the cache. The first check on 25 December, with the first tool versions, wrote
+   51,000 tokens for 3 searches and 1 page ($0.64), and the six full passes on tournament questions cost
+   $1.21 to $2.53 each. A tournament question may take more than the test question; the record will show.
+   The API counts `max_uses` per request, so a pass continued over several requests could run past its
+   limits; each request now gets only what the pass has left. If the API refuses the newer versions the pass
+   falls back to the first ones.
+4. **Extra passes** are full size (it costs about what a lean one does) and wait while the fallback is
+   expected to need the credit.
 5. **Clamp 2% to 98%** (1% to 99% before): 99% instead of 98% wins 1 point when right and loses 69 when wrong.
 6. **Prompt.** Each pass is told to open the resolving source itself and what to try if it will not open,
    and yes/no passes are given the series' base rate (67% No in Spring 2026, 62% in Summer 2026).
@@ -159,8 +173,10 @@ Decided against, with reasons:
   on 25 December waits for resolved questions, and a season is where the money is.
 - A second hourly research session. It would not have prevented either outage: both were the plan allowance.
 
-Not yet seen live: a lean or standard pass on a tournament question (the cost figures in `budget.py` are
-estimates until three of each are on record), and the outage window.
+Not yet seen live: a pass with the newer tools on a tournament question (the cost figures in `budget.py`
+are estimates until three passes of a size are on record), several last resorts side by side, and the outage
+window. The three live checks of 28 December cost about $1.20 that the record does not show (the check
+workflow does not write the record).
 
 Sources: Metaculus, "FutureEval Summer 2026 results" (1 Dec 2026), "FutureEval Spring results" (9 Sep 2026),
 "Strategy advice from AI forecasting bot makers, Summer 2026" (15 Dec 2026); Claude Platform documentation,

@@ -101,7 +101,7 @@ jobs:
           FB_RESCUE_OUTAGE_AT_MINUTES: ${{ vars.FB_RESCUE_OUTAGE_AT_MINUTES || '80' }} # the window while no research session is answering
           # What each last-resort forecast may cost is worked out from the credit left in the cycle (forecaster/budget.py).
           # This is only a stop against a fault that keeps spending.
-          FB_RESCUE_DAILY_USD: ${{ vars.FB_RESCUE_DAILY_USD || '40' }}
+          FB_RESCUE_DAILY_USD: ${{ vars.FB_RESCUE_DAILY_USD || '45' }}
           FB_EXTRA_TOURNAMENT_ID: ${{ vars.FB_EXTRA_TOURNAMENT_ID }} # other one-off contests that pay bots; the ACX yearly contest is found by itself
           FB_RUN_ACX: ${{ vars.FB_RUN_ACX || 'true' }}
           FB_EXTRA_QUEUE_LIMIT: ${{ vars.FB_EXTRA_QUEUE_LIMIT || '3' }} # how many of a one-off contest's questions wait at once

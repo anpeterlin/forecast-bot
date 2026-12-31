@@ -120,14 +120,20 @@ class Outlook:
         return self.units_left * per_unit
 
 
-def outlook(ledger: dict[str, Any], now: datetime, cycle_end: datetime, skip: Iterable[Any] = ()) -> Outlook:
-    """Expected demand on the fallback from now to the end of the credit cycle, read off the record."""
+def outlook(ledger: dict[str, Any], now: datetime, cycle_end: datetime, skip: Iterable[Any] = (), ended: Iterable[Any] = ()) -> Outlook:
+    """Expected demand on the fallback from now to the end of the credit cycle, read off the record.
+
+    `skip` names tournaments the fallback does not serve. `ended` names tournaments that have stopped
+    asking for this cycle (a season that is over): their questions still count as evidence of how
+    often the sessions fail, but no more of them are expected.
+    """
     entries = _first_forecast_entries(ledger, skip)
+    over = {str(t).lower() for t in ended}
     since = now - timedelta(days=LOOKBACK_DAYS)
     seen = [(t, e) for t, e in ((_time(e.get("first_seen")), e) for e in entries) if t is not None and since <= t <= now]
     earliest = min((t for t, _ in ((_time(e.get("first_seen")), e) for e in entries) if t is not None), default=None)
     span = LOOKBACK_DAYS if earliest is None else max(1.0, min(LOOKBACK_DAYS, (now - earliest).total_seconds() / 86400.0))
-    units_per_day = sum(weight(e.get("tournament")) for _, e in seen) / span
+    units_per_day = sum(weight(e.get("tournament")) for _, e in seen if str(e.get("tournament")).lower() not in over) / span
 
     good = bad = 0.0
     for entry in entries:

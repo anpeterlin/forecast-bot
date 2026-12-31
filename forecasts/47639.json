@@ -1,0 +1,95 @@
+{
+ "question_id": 47639,
+ "type": "numeric",
+ "created_at": "2026-12-29T10:57:12Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "percentiles": [
+    {
+     "percentile": 1,
+     "value": 48.4
+    },
+    {
+     "percentile": 5,
+     "value": 51.0
+    },
+    {
+     "percentile": 10,
+     "value": 52.3
+    },
+    {
+     "percentile": 20,
+     "value": 53.8
+    },
+    {
+     "percentile": 30,
+     "value": 54.9
+    },
+    {
+     "percentile": 40,
+     "value": 55.7
+    },
+    {
+     "percentile": 50,
+     "value": 56.4
+    },
+    {
+     "percentile": 60,
+     "value": 57.1
+    },
+    {
+     "percentile": 70,
+     "value": 58.0
+    },
+    {
+     "percentile": 80,
+     "value": 59.1
+    },
+    {
+     "percentile": 90,
+     "value": 60.7
+    },
+    {
+     "percentile": 95,
+     "value": 62.1
+    },
+    {
+     "percentile": 99,
+     "value": 64.8
+    }
+   ],
+   "rationale": "Resolution: the headline Index of Consumer Sentiment in UMich's preliminary January 2027 table, due Jan 8, 2027 10:00 ET, to one decimal; the preliminary figure governs.\n\nThree anchor numbers. (1) Latest value: 56.4, final December 2026. (2) Reference period: interviews Nov 17 to Dec 14, 2026. (3) Typical move from a final reading to the next preliminary: RMS about 3.1 points on the nine 2026 pairs I could find (+1.1, +0.9, -1.1, -5.7, -1.6, -4.2, -1.8, +3.0, +4.2). December-final to January-prelim moves over the past 20 years, recalled from memory rather than looked up, have a median near 0 and SD near 3.9, with extremes of -7.6 (2019) and +9.1 (2024). I used SD of about 3.3 with fatter tails.\n\nCentre: I kept the median at 56.4, because the evidence pulls both ways.\n\nUpward: the December final was revised up from 55.7, implying the Dec 1-14 interviews ran around 57-58 even as the S&P fell 5.7%. Since then the S&P has rebounded about 7% from the Dec 14 close, gasoline has kept easing ($3.50 on Dec 3 to $3.33 on Dec 28), holiday spending was strong, and a shutdown was averted through March 19.\n\nDownward: the December gain rested on a record +12.9 jump among Democrats and on holiday durable-goods pricing that consumers do not expect to last. After similar 10+ point three-month jumps in expectations, the next month was lower 68% of the time (median -1.8). The Conference Board index fell 10.2 points on a Dec 1-16 sample. The Fed hiked Dec 9, with roughly 85% odds of another in January, and mortgage rates are 7.15%. Hormuz attacks continue, and the US struck Cuba on Dec 28, though markets were calm (S&P -0.1%).\n\nCross-check: a Polymarket market on the final January reading (Dec 25 snapshot, thin and internally inconsistent) has its mode at 55.0-57.9, an implied median near 56. No consensus forecast was found.\n\nWhat would change my mind: energy-price escalation or a renewed equity slide would pull it lower; continued Democratic gains after the new Congress sits Jan 4 would push it higher.\n\nBlocked or failed fetches: the bare sca.isr.umich.edu URL (read via a search-result variant instead), tradingeconomics.com, and the CNBC Dec 28 live page.",
+   "key_evidence": [
+    "Dec 18, 2026: final December UMich sentiment 56.4 (prelim 55.7, November 51.5), interviews Nov 17-Dec 14; the upward revision came from current conditions (50.8 to 52.9) on holiday durable pricing, with expectations 58.7.",
+    "Dec 18, 2026: Democrats' sentiment +12.9 to 52.9 (record monthly gain), Republicans -6.4 to 73.5, Independents +0.6 to 52.0. After similar 10+ point three-month expectations jumps, the next month was lower in 13 of 19 episodes (median -1.8).",
+    "Dec 22, 2026: Conference Board confidence fell 10.2 points to 92.2 (survey Dec 1-16), citing equity losses, Fed hikes, inflation and weaker labor perceptions.",
+    "Dec 14-24, 2026: S&P 500 rebounded about 7% from the Dec 14 close to 7,431; Dec 28 close was -0.1% after a limited US strike on Havana port, with officials saying no further strikes are planned.",
+    "Dec 28, 2026: AAA national gasoline average $3.33, down from $3.50 on Dec 3; Brent near $90 with Hormuz attacks continuing. Fed hiked Dec 9 with about 85% odds of a January hike; 30-year mortgage 7.15%.",
+    "Dec 25, 2026 snapshot: Polymarket market on the final January 2027 reading has its modal bracket at 55.0-57.9 (about 30-35%), then 52.0-54.9 (20-32%) and 58.0-60.9 (16%)."
+   ],
+   "sources": [
+    "https://www.sca.isr.umich.edu/?os=ios",
+    "https://stockanalysis.com/news/michigan-consumer-sentiment-final-december-2026/",
+    "https://investinglive.com/news/us-umich-final-december-consumer-sentiment-vs-55-7-expected/",
+    "https://investinglive.com/news/us-december-umich-prelim-consumer-sentiment-vs-53-0-expected/",
+    "https://pro.thestreet.com/market-commentary/consumer-sentiment-revised-up-to-tentative-10-month-high",
+    "https://www.zerohedge.com/personal-finance/two-americas-umich-sentiment-hits-10-month-high-non-stockholders-current",
+    "https://www.zerohedge.com/personal-finance/democrats-celebrate-republicans-mourn-umich-sentiment-surged-december-inflation",
+    "https://www.advisorperspectives.com/dshort/updates/2026/12/04/consumer-sentiment-university-michigan-december-2026-preliminary-report?topic=smart-beta",
+    "https://www.lines.com/prediction-markets/economy/university-of-michigan-consumer-sentiment-january-2027",
+    "https://www.morningstar.com/news/pr-newswire/20261222ny25571/us-consumer-confidence-retreated-in-december",
+    "https://www.spokesman.com/stories/2026/dec/22/us-consumer-confidence-falls-in-december-as-midter/",
+    "https://gasprices.aaa.com/2026/12/",
+    "https://pro.thestreet.com/market-commentary/a-fourth-straight-gain-erases-the-sp-500s-december-loss-as-megacaps-take-the-lead",
+    "https://www.audacy.com/kdawn/news/business/stocks-markets-oil-rates-trump-b38ea75d49b6660d3d5aabbbf79791b2",
+    "https://abcnews.com/Business/wireStory/major-us-stock-indexes-fared-wednesday-12232026-139154854",
+    "https://www.wcax.com/2026/12/23/inflation-eases-slightly-prices-remain-high-fed-signals-more-rate-hikes/?outputType=amp",
+    "https://www.nerdwallet.com/finance/news/government-shutdown-news",
+    "https://www.cbsnews.com/news/stock-market-today-cuba-strikes-chip-stocks/",
+    "https://www.foxnews.com/live-news/trump-announces-us-precision-strike-against-military-facility-naval-shipyard-in-cuba",
+    "https://financefeeds.com/us-warship-cuba-oil-stocks-bitcoin/"
+   ]
+  }
+ ]
+}

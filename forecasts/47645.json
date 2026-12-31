@@ -1,0 +1,48 @@
+{
+ "question_id": 47645,
+ "type": "binary",
+ "created_at": "2026-12-29T15:07:43Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "probability_yes_percent": 5,
+   "rationale": "Resolution needs credible reporting that Houthi forces control the whole urban area (Al-Qahira, Al-Mudhaffar, Salh) and organised government resistance has ended at 00:00 UTC 9 Jan 2027. Entering the city, holding neighbourhoods, Jabal Sabir or the castle does not count, and Houthi-aligned claims need corroboration. That is a high bar with about 10.4 days left.\n\nCurrent state (29 Dec): Al Jazeera Arabic and Al-Araby both place the fighting on the city's outskirts (eastern front, Mashra'a wa Hadnan), not inside it. CTP-ISW assesses the Houthis hold most of Jabal Sabr. Claims that the castle and southern neighbourhoods fell come from Houthi-aligned or Telegram sources and are uncorroborated. The government still holds the city, has declared general mobilisation, and is running a relief offensive from Lahij with roughly 180-200 coalition air strikes a day.\n\nMarket check: Polymarket's castle-only contract (a much lower bar than this question) is about 18% by 31 Dec, 62% by 31 Jan and 83% by 31 Mar. Interpolating gives roughly 28-33% for the castle by about 5-8 Jan. Full city control within days of the castle falling I put at 15-20%, which gives about 5%. I could not open Polymarket directly (the polymarket.com and gamma-api URLs were blocked), so these prices come from mirror sites.\n\nReference class: encircled, motivated defenders with heavy air support usually hold for weeks to months (Kobani, Marib 2021, Aden 2015, Taiz itself since 2015). Fast collapses (Goma, Sanaa 2014) involved defenders who could flee or cut a deal. Taiz's defenders are encircled, and Majalla's analyst calls a negotiated outcome unlikely.\n\nOther side: the siege is in its third month, supplies are down about 90%, the relief commander was killed on 27 Dec, a deputy foreign minister admits the government cannot break the siege, and CTP-ISW calls the situation dire. A sudden collapse is possible, hence 5% and not lower.\n\nWhat would change my mind: credible confirmation that the castle has fallen and of fighting in the old city, a mass surrender or negotiated evacuation, or coalition air support stopping.",
+   "key_evidence": [
+    "29 Dec 2026: Al Jazeera Arabic reports fighting continuing on the outskirts of Taiz city (eastern front, Mashra'a wa Hadnan), with government advances in Lahij; no report of Houthi control inside the city.",
+    "29 Dec 2026: CTP-ISW (via the warhistory.org tracker) assesses the Houthis now hold most of Jabal Sabr; government forces opened a counteroffensive in Hayfan, Tur al-Bahah and al-Maqatirah on 27-28 Dec to draw Houthis away from the city.",
+    "26-28 Dec 2026: Houthi-aligned and Telegram sources claim Al-Qahira castle and the Al-Harithi, Al-Maghriba and Al-Damgha neighbourhoods were taken; not corroborated by Al Jazeera, Al-Araby or The National. Polymarket's 31 Dec castle contract reportedly spiked to 85% then fell back to about 18%.",
+    "29 Dec 2026: Polymarket 'Houthis capture Taiz by...? (castle)' (castle control only) at about 18% by 31 Dec, 62% by 31 Jan, 83% by 31 Mar, read from mirror sites.",
+    "27-28 Dec 2026: Maj. Gen. Hamdi Shukri, leading the effort to break the siege, was killed by a Houthi missile; Deputy FM Mustafa Noman told SRF the government lacks the force to break the siege and talks are '99%' blocked; STC-linked forces reportedly blocked reinforcements on 25 Dec.",
+    "15 Dec 2026: Majalla analysis says UN-reported food, medicine and water supplies were down 90% and fuel down 97% as of 2 Dec, and that the defenders' resilience is finite, but the city had not been breached and a negotiated outcome is unlikely."
+   ],
+   "sources": [
+    "https://www.aljazeera.com/news/2026/12/27/chk-houthis-launch-14-ballistic-missiles-drones-towards-yemens-taiz",
+    "https://www.aljazeera.com/news/2026/12/27/yemen-govt-forces-launch-air-raids-on-houthi-targets-in-several-provinces",
+    "https://www.aljazeera.com/news/2026/12/28/yemeni-government-forces-advance-in-taiz-lahij-whats-the-latest",
+    "https://www.aljazeera.com/news/2026/12/28/yemeni-army-commander-leading-troops-against-houthis-killed-in-taiz",
+    "https://www.aljazeera.net/news/2026/12/29/%D9%85%D8%B9%D8%A7%D8%B1%D9%83-%D9%85%D8%B3%D8%AA%D9%85%D8%B1%D8%A9-%D8%B9%D9%84%D9%89-%D8%AA%D8%AE%D9%88%D9%85-%D9%85%D8%AF%D9%8A%D9%86%D8%A9-%D8%AA%D8%B9%D8%B2-%D9%88%D8%AA%D9%82%D8%AF%D9%85",
+    "https://www.alaraby.com/news/%D8%AA%D8%B9%D8%B2-%D9%85%D8%AD%D8%A7%D8%B5%D8%B1%D8%A9-%D9%88%D9%85%D8%B9%D8%A7%D8%B1%D9%83-%D8%AA%D8%AF%D9%88%D8%B1-%D8%B4%D8%B1%D9%82%D9%8B%D8%A7-%D9%85%D8%B5%D8%A7%D8%AF%D8%B1-%D8%AA%D8%AA%D8%AD%D8%AF%D8%AB-%D8%B9%D9%86-%D8%AA%D8%AF%D9%85%D9%8A%D8%B1-%D8%BA%D8%B1%D9%81%D8%A9-%D8%B9%D9%85%D9%84%D9%8A%D8%A7%D8%AA-%D9%84%D9%84%D8%AD%D9%88%D8%AB%D9%8A",
+    "https://www.yemenmonitor.com/Details/ArtMID/908/ArticleID/192413",
+    "https://www.thenationalnews.com/news/gulf/2026/12/28/houthis-and-yemen-government-forces-trade-blame-over-deadly-market-strike/",
+    "https://www.criticalthreats.org/analysis/iran-update-december-24-2026",
+    "https://warhistory.org/maps/yemen/2026-12-24/the-houthis-call-on-besieged-taiz-to-surrender-after-announcing-the-capture-of-jabal-al-arous-above-it-isw-reports",
+    "https://warhistory.org/maps/yemen/2026-12-25/taizs-17th-day-over-40-air-strikes-hit-houthi-positions-round-the-city-as-fighting-rages-on-its-southern-edge-and-at-mashraa-and-hadnan-houthi-snipers-drive-hundreds-from-around-the-old-castle",
+    "https://warhistory.org/maps/yemen/2026-12-26/taizs-18th-day-the-army-reports-86-air-strikes-on-the-houthis-and-says-it-held-the-eastern-front-and-mashraa-and-hadnan-it-counts-14-houthi-ballistic-missiles-fired-at-the-city-in-a-day",
+    "https://warhistory.org/maps/yemen/2026-12-29/taizs-20th-day-air-strikes-hit-houthi-gatherings-east-and-west-of-the-city-the-army-says-isw-ctp-assesses-that-the-houthis-now-hold-most-of-jabal-sabr-the-mountain-above-it",
+    "https://polymarkets.co.il/en/market/houthis-capture-taiz-byptptpt-castle/",
+    "https://decrypt.co/predict/houthis-capture-taiz-by-castle--pqdks",
+    "https://predscope.com/event/houthis-capture-taiz-byptptpt-castle",
+    "https://manifold.markets/Shifbru/by-when-will-houthis-control-taizz",
+    "https://hamerintel.com/data/articles/27790",
+    "https://www.khlaasa.net/1563797",
+    "https://sah24.co/show772663516.html",
+    "https://sah24.co/show772668243.html",
+    "https://www.almashhad.news/news/514704",
+    "https://english.aawsat.com/node/5357408",
+    "https://en.majalla.com/node/334782/politics/siege-taiz-and-battle-yemens-republican-heart",
+    "https://en.wikipedia.org/wiki/Siege_of_Taiz",
+    "https://en.wikipedia.org/wiki/2026_Yemen_offensives"
+   ]
+  }
+ ]
+}

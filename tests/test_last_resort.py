@@ -323,3 +323,16 @@ def test_a_failed_last_resort_says_why_and_still_counts_its_cost(job, monkeypatc
 def test_the_posted_comment_says_it_was_a_last_resort(job):
     shown = str(main.build_bot(publish=False, api_config=ApiConfig(api_key="k", model="claude-opus-5-6")).make_llm_dict())
     assert "claude-opus-5-6" in shown and "last-resort" in shown and "gpt-4o" not in shown and "k'" not in shown
+
+
+def test_between_seasons_minibench_last_resorts_may_use_the_whole_credit(job, monkeypatch):
+    seen = fake_rescues(monkeypatch, lambda job: {"cost_usd": 0.5})
+    today = datetime.now(timezone.utc)
+    monkeypatch.setattr(record, "cycle_bounds", lambda *a, **k: (NOW - timedelta(days=10), today + timedelta(days=20)))
+    ledger = record.load()
+    ledger["questions"]["900"] = {"tournament": "33121", "first_seen": (NOW - timedelta(days=5)).isoformat(), "status": "posted"}
+    ledger["api_extra"] = [{"at": today.isoformat(), "question_id": 1, "usd": 70.0, "used": True}]   # far past any ceiling there used to be
+    record.save(ledger)
+    questions = [("minibench", binary(q, 19 + q), None) for q in (1, 2, 3)]
+    assert set(main.run_rescues(questions, set(), set(), NOW, set())) == {1, 2, 3}
+    assert [j.size for j in seen] == ["full"] * 3          # $28 left and no season to plan for: each gets a full pass

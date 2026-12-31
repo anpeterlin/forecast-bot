@@ -1,0 +1,55 @@
+{
+ "question_id": 47642,
+ "type": "binary",
+ "created_at": "2026-12-29T12:09:52Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "probability_yes_percent": 28,
+   "rationale": "Resolution: YES only if section 1's numbered deep low-frequency tremor list in the 8 Jan 2027 JMA report has a label containing 東海. The data window is roughly 4 Dec to about 5-6 Jan. A Tokai slow slip without tremor is listed in section 2 instead (as on 9 Jan 2026) and would resolve NO.\n\nBase rate: JMA's 2025 annual summary lists four Tokai tremor episodes in 2025 (24 Jan-3 Feb, 9-11 Apr, 5-22 Jul, 4-9 Nov). 2026 also had four (Feb-Mar with Kii, 25-26 Jun, 3-4 Sep, 2-18 Oct). That is about four a year, so roughly 7 of 24 monthly windows (29%) contained a new Tokai episode start. About 40% of reports carried a 東海 label once carry-overs are counted, but nothing is carrying over now: the 7 Dec report and its packet through 3 Dec show no listed Tokai episode.\n\nTiming: gaps from the end of one Tokai episode to the next start have run about 1 to 3.4 months, and after large multi-week episodes 2.2 to 3.4 months. The last one ended 18 Oct, so the window covers 1.5 to 2.6 months after it. That is the early part of the usual range: hazard is modestly above average, but the likeliest timing extends past the cutoff.\n\nListing threshold: minor Tokai bursts are common and are not listed. Nagoya observatory's November bulletin shows Tokai tremor on 31 Oct-1 Nov, 9-10 Nov and 26-27 Nov, none of which made the 7 Dec report. Listing appears to require strain-synchronised activity.\n\nDecember state: I found no usable evidence either way. JMA weekly Nankai bulletins No. 49-51 (to 17 Dec) contain only maps and no tremor narrative. JMA daily hypocentre lists for 18 December days show only 1-7 small events a day under Aichi, but those lists appear to exclude low-frequency earthquakes (near-zero western Shikoku counts during the 16-26 Nov episode), so they are uninformative. Hi-net, the GSI index and several JMA pages could not be fetched.\n\nSo the estimate is the base rate with a small timing uplift, offset by the tremorless-slip risk. Evidence of strain-synchronised Tokai tremor since 4 Dec would move this sharply up; a quiet Hi-net tremor map through early January would move it to about 10%.",
+   "key_evidence": [
+    "7 Dec 2026 JMA report listed only western Shikoku (3-7 Nov, 16-26 Nov) and central-western Kii (21-29 Nov); no Tokai episode, none ongoing; next meeting 8 Jan 2027.",
+    "JMA 2025 annual summary: Tokai tremor episodes in 2025 were 24 Jan-3 Feb, 9-11 Apr, 5-10 and 13-22 Jul, 4-9 Nov (four in the year).",
+    "2026 Tokai episodes listed: 8 Feb-16 Mar (central Kii to Tokai), 25-26 Jun, 3-4 Sep, 2-18 Oct (Tokai to northern Kii); last one ended 18 Oct 2026.",
+    "9 Jan 2026 report: Tokai slow slip of 12-13 Dec 2025 had no tremor and was listed under section 2, not section 1, so that kind of event would resolve NO.",
+    "Nagoya observatory November 2026 bulletin: minor Tokai tremor on 31 Oct-1 Nov, 9-10 Nov, 26-27 Nov, none listed as main episodes in the 7 Dec report.",
+    "No December 2026 tremor data obtained: JMA weekly bulletins No. 49-51 (27 Nov-17 Dec) have no tremor narrative, and JMA daily hypocentre lists appear to exclude low-frequency earthquakes."
+   ],
+   "sources": [
+    "https://www.jma.go.jp/jma/press/2612/07a/nt20261207.html",
+    "https://www.data.jma.go.jp/eew/data/nteq/teirei/202612071700_teirei.html",
+    "https://www.jma.go.jp/jma/press/2612/07a/mate02.pdf",
+    "https://www.jma.go.jp/jma/press/2612/08b/2611nankai.pdf",
+    "https://www.jma.go.jp/jma/press/hantei.html",
+    "https://www.jma.go.jp/jma/press/2601/13a/2512jishin2025.pdf",
+    "https://www.jma.go.jp/jma/press/2601/13a/2512nankai.pdf",
+    "https://www.jma.go.jp/jma/press/2601/09a/mate02.pdf",
+    "https://www.data.jma.go.jp/eew/data/nteq/teirei/202601091700_teirei.html",
+    "https://www.data.jma.go.jp/eqev/data/gaikyo/monthly/202512/202512nankai_gaikyo.pdf",
+    "https://www.data.jma.go.jp/eqev/data/gaikyo/monthly/202508/202508nankai_gaikyo.pdf",
+    "https://www.jma.go.jp/jma/press/2602/09a/2601nankai.pdf",
+    "https://www.jma.go.jp/jma/press/2510/08c/2509nankai.pdf",
+    "https://www.jma.go.jp/jma/press/2509/08a/2508nankai.pdf",
+    "https://www.jma.go.jp/jma/press/2609/08c/2608nankai.pdf",
+    "https://www.jma.go.jp/jma/press/2604/07a/nt20260407.html",
+    "https://www.jma.go.jp/jma/press/2605/12a/nt20260512.html",
+    "https://www.jma.go.jp/jma/press/2512/05a/nt20251205.html",
+    "https://www.jma.go.jp/jma/press/2502/07a/nt20250207.html",
+    "https://www.data.jma.go.jp/nagoya/shosai/news/jishingaikyo/jishin_202611.pdf",
+    "https://www.data.jma.go.jp/eqev/data/gaikyo/weekly/nt/nt20261204_49.pdf",
+    "https://www.data.jma.go.jp/eqev/data/gaikyo/weekly/nt/nt20261211_50.pdf",
+    "https://www.data.jma.go.jp/eqev/data/gaikyo/weekly/nt/nt20261218_51.pdf",
+    "https://www.data.jma.go.jp/eqev/data/gaikyo/weekly/nt/nt20251114_46.pdf",
+    "https://www.data.jma.go.jp/eqev/data/daily_map/index.html",
+    "https://www.data.jma.go.jp/eqev/data/daily_map/20261228.html",
+    "https://www.data.jma.go.jp/eqev/data/daily_map/20261227.html",
+    "https://www.data.jma.go.jp/eqev/data/daily_map/20261212.html",
+    "https://www.data.jma.go.jp/eqev/data/daily_map/20261118.html",
+    "https://www.data.jma.go.jp/eqev/data/daily_map/20261120.html",
+    "https://www.data.jma.go.jp/eqev/data/daily_map/20261122.html",
+    "https://note.com/easy_viper7909/n/ne9b0489d5905",
+    "https://blogtag.ameba.jp/news/%E6%B7%B1%E9%83%A8%E4%BD%8E%E5%91%A8%E6%B3%A2%E5%9C%B0%E9%9C%87"
+   ]
+  }
+ ]
+}

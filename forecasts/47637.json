@@ -1,0 +1,92 @@
+{
+ "question_id": 47637,
+ "type": "numeric",
+ "created_at": "2026-12-29T07:57:04Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "percentiles": [
+    {
+     "percentile": 1,
+     "value": 65.5
+    },
+    {
+     "percentile": 5,
+     "value": 71.5
+    },
+    {
+     "percentile": 10,
+     "value": 73.9
+    },
+    {
+     "percentile": 20,
+     "value": 76.5
+    },
+    {
+     "percentile": 30,
+     "value": 78.2
+    },
+    {
+     "percentile": 40,
+     "value": 79.6
+    },
+    {
+     "percentile": 50,
+     "value": 80.7
+    },
+    {
+     "percentile": 60,
+     "value": 81.9
+    },
+    {
+     "percentile": 70,
+     "value": 83.3
+    },
+    {
+     "percentile": 80,
+     "value": 85.2
+    },
+    {
+     "percentile": 90,
+     "value": 88.2
+    },
+    {
+     "percentile": 95,
+     "value": 91.0
+    },
+    {
+     "percentile": 99,
+     "value": 98.5
+    }
+   ],
+   "rationale": "Resolution: the official NYMEX settlement of CLG27 on Fri 8 Jan 2027 (14:30 ET), per Barchart. The Barchart page itself could not be fetched (blocked), so the anchor comes from wire reports.\n\nThree anchor numbers. (1) Latest settlement: $79.89 for CLG27. (2) It refers to Mon 28 Dec 2026 (Bloomberg via Rigzone: Feb WTI -1.3%). In Asian trade on 29 Dec it was about $80.40-80.90 (FXStreet 02:43 UTC; Reuters via Arab News ~05:00 UTC). (3) Typical move over the 8 trading sessions left (29-31 Dec, 4-8 Jan): OVX was 36.8 on 24 Dec, and recent daily settlement changes of $1-3 (76.08 on 15 Dec -> 84.34 on 22 Dec -> 79.89 on 28 Dec) give realised vol near 40%. That implies a one-sigma move of about 7%, or $5.5.\n\nMedian is set at $80.7: no drift for a futures price, centred between the last settlement and the latest quote. The middle follows a roughly 6.5-7% lognormal; tails are widened because 2026 produced extreme gaps (WTI -16.4% on 8 Apr on a ceasefire; Brent -16% in the week to 6 Nov; Brent -6% on 11 Dec).\n\nTwo-sided event risk: Iran has not answered a Vance/Bessent proposal for direct talks, and Araghchi says there is \"no serious negotiating track\". Acceptance or a deal would likely push WTI toward the low $70s, where the mid-December four-month low (~$76) and the 2027 glut narrative sit. Escalation (Hormuz mines and tanker hits continue daily; US blockade; Houthi attack on Riyadh; record-low SPR at 255.7 mb) could lift it to $90+. The US strike on Cuba on 28 Dec was faded by the market. Scheduled catalysts are minor: EIA weekly reports, payrolls on 8 Jan, and possible early-January index rebalancing selling.\n\nNo prediction market matches the 8 Jan date. Kalshi's year-end market on 25 Dec had WTI >= $80 at 62% and >= $90 at 8%, consistent with this spread.\n\nWhat would change my mind: a confirmed US-Iran talks date (shift down $3-6) or strikes on Iranian or Gulf energy infrastructure (shift up $5-15).\n\nPages not read: Barchart CLG27 and Trading Economics (permission-blocked); Nasdaq/Barchart and Investing.com articles (fetch-service rate limit).",
+   "key_evidence": [
+    "28 Dec 2026: Feb WTI (CLG27) settled at $79.89, down 1.3%; Feb Brent $90.15 (Bloomberg via Rigzone).",
+    "29 Dec 2026 Asian trade: WTI about $80.40-80.90, up roughly 1% on new Hormuz tanker strikes (FXStreet 02:43 UTC; Reuters via Arab News).",
+    "OVX closed at 36.79 on 24 Dec 2026 (FRED), implying roughly a 7% one-sigma move over the 8 trading sessions to 8 Jan.",
+    "Recent front-month settlements: $76.08 (15 Dec), $80.91 (17 Dec), $81.67 (21 Dec), $84.34 (22 Dec), $81.29 (23 Dec), $80.93 (24 Dec), $79.89 (28 Dec) - an $8 range in two weeks.",
+    "27-28 Dec 2026: Iran has not answered a Vance/Bessent proposal for direct talks; Araghchi says there is no serious negotiating track; four tankers hit mines on 26 Dec; Trump says no immediate plan to resume strikes on Iran.",
+    "2026 tail precedents: WTI -16.4% on 8 Apr (ceasefire); Brent -16% in the week to 6 Nov; Brent -6% on 11 Dec (OilPrice.com)."
+   ],
+   "sources": [
+    "https://www.rigzone.com/news/wire/crude_falls_as_stronger_dollar_limits_gains-28-dec-2026-185416-article/",
+    "https://www.fxstreet.com/news/wti-climbs-to-near-8050-on-strait-of-hormuz-strikes-stalled-us-iran-talks-202612290243",
+    "https://www.arabnews.com/business/oil-prices-rise-as-hormuz-tanker-attacks-revive-supply-concern-3018119",
+    "https://fred.stlouisfed.org/series/OVXCLS",
+    "https://news.bgov.com/states-of-play/oil-steadies-with-attacks-on-middle-eastern-shipping-in-focus",
+    "https://news.bgov.com/banking-law/oil-near-four-month-low-as-glut-outlook-outweighs-hormuz-risks",
+    "https://www.newsquawk.com/headlines/crude-wrap-wti-f7-settles-usd-032-higher-at-7752bbl",
+    "https://www.garoweonline.com/en/business/markets/brent-eases-near-90-as-us-iran-talks-hopes-offset-fresh-tanker-attacks",
+    "https://investinglive.com/commodities/economic-and-event-calendar-in-asia-tuesday-december-29-2026-all-eyes-on-the-warmonger/",
+    "https://www.fxempire.com/forecasts/article/oil-price-forecast-crude-rebounds-as-hormuz-attacks-fuel-supply-fears-1655867",
+    "https://kalshi.com/category/commodities/wti-crude",
+    "https://public.com/prediction-markets/wti-price-at-year-end-29gv8r0?sourceScreen=markets",
+    "https://oilprice.com/Energy/Crude-Oil/Oils-Wildest-Trading-Days-of-2026.html",
+    "https://mansfield.energy/2026/12/28/the-countdown-to-2027-begins-with-little-relief-at-the-pump/",
+    "https://247wallst.com/investing/2026/12/21/crude-oil-prices-today-whats-driving-wti-and-what-investors-should-watch-next-4/",
+    "https://fortune.com/article/price-of-oil-12-28-2026/",
+    "https://sundayguardianlive.com/trending/brent-crude-oil-price-today-december-29-brent-rises-above-90-wti-crude-near-81-as-strait-of-hormuz-attacks-fuel-global-supply-fears-check-latest-brent-wti-oil-rates-today-342528/"
+   ]
+  }
+ ]
+}

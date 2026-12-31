@@ -137,9 +137,15 @@ RESCUE_CONCURRENCY = max(1, int(os.getenv("FB_RESCUE_CONCURRENCY", "4") or 4))  
 RESCUE_MAX_ATTEMPTS = max(1, int(os.getenv("FB_RESCUE_MAX_ATTEMPTS", "2") or 2))  # failed tries on one question before it is left
 # What a last-resort forecast may cost is set by forecaster/budget.py from the credit left in the
 # cycle. This daily figure is only a stop against a fault that keeps spending: the busiest day on
-# record (28 December 2026, 29 questions needing a last resort) costs about $18 to $32 at the lean
-# and standard sizes.
-RESCUE_DAILY_USD = float(os.getenv("FB_RESCUE_DAILY_USD", "40") or 40)
+# record (28 December 2026, 29 questions needing a last resort) comes to about $13 to $23 at the
+# estimated cost of a lean and of a full pass.
+RESCUE_DAILY_USD = float(os.getenv("FB_RESCUE_DAILY_USD", "45") or 45)
+# Between seasons no season question will need the credit, and what is not used by the 25th expires.
+# Once none has appeared for FB_SEASON_QUIET_HOURS in a cycle, the season stops counting in the credit plan
+# and every MiniBench question gets extra passes, down to what is held for last resorts: enough to answer
+# every question still expected this cycle by last resort, and at most FB_API_QUIET_HOLD_USD.
+SEASON_QUIET_HOURS = float(os.getenv("FB_SEASON_QUIET_HOURS", "72") or 72)
+QUIET_HOLD_USD = float(os.getenv("FB_API_QUIET_HOLD_USD", "30") or 30)
 # The Claude plan's included API credit renews each cycle and what is unused is lost, so the job
 # spends it on purpose: besides last-resort forecasts it adds passes of its own to forecasts the
 # research sessions wrote, paced so the whole credit is used by the end of the cycle
@@ -758,7 +764,7 @@ def run_committed(
     rescued: dict[int, dict[str, Any]] = {}
     if not test and bool(getattr(bot, "publish_reports_to_metaculus", True)):
         try:  # a failed last resort must never cost the queue or the record
-            rescued = run_rescues(open_questions, posted, refresh, now)
+            rescued = run_rescues(open_questions, posted, refresh, now, one_off)
         except Exception as e:
             print(f"::warning title=Last-resort forecast failed::{type(e).__name__}: {str(e)[:200]}")
         posted |= set(rescued)
@@ -884,6 +890,30 @@ def second_look_request(question: MetaculusQuestion, kind: str, now: datetime) -
     return second_look.note(kind, passes, summary, made.strftime("%Y-%m-%d %H:%M UTC")), passes
 
 
+def credit_outlook(ledger: dict[str, Any], now: datetime, refresh: Any = (), one_off: Any = ()) -> tuple[budget.Outlook, bool]:
+    """What the rest of the cycle is expected to ask of the API credit, and whether the season has gone quiet.
+
+    When the season is quiet its questions stay in the record as evidence of how reliable the
+    sessions are, but they are not expected to come again this cycle.
+    """
+    others = {budget.MINIBENCH} | {str(t).lower() for t in set(refresh or ()) | set(one_off or ())}
+    quiet = record.season_quiet(ledger, now, others, SEASON_QUIET_HOURS)
+    ended = {str(e.get("tournament")).lower() for e in (ledger.get("questions") or {}).values()} - others if quiet else set()
+    return budget.outlook(ledger, now, record.cycle_bounds(now)[1], skip=refresh or (), ended=ended), quiet
+
+
+def quiet_hold(ledger: dict[str, Any], look: budget.Outlook) -> float:
+    """Between seasons, the credit kept back from extra passes for last resorts.
+
+    Enough to answer by last resort every question still expected this cycle, and at most
+    QUIET_HOLD_USD. It shrinks as the cycle runs out, so the credit is used and not left to expire.
+    With no questions on record to go by, the whole of QUIET_HOLD_USD is kept.
+    """
+    if look.units_per_day <= 0:
+        return QUIET_HOLD_USD
+    return min(QUIET_HOLD_USD, round(look.units_per_day * look.days_left * budget.expected_cost(ledger, budget.LEAN), 2))
+
+
 def extra_tier(spent: float, now: datetime, start: datetime, end: datetime, credit: float, reserve: float,
                late_reserve: float = 3.0) -> int:
     """How freely the job may add passes of its own, from the credit used so far against an even pace.
@@ -934,6 +964,7 @@ def run_extra_passes(
     cfg = dataclasses.replace(cfg, deadline_s=min(cfg.deadline_s, EXTRA_PASS_SECONDS), max_searches=size.searches,
                               max_fetches=size.fetches, max_fetch_tokens=size.fetch_tokens)
     added = started = 0
+    look, quiet = credit_outlook(ledger, now, refresh, one_off)
     for tournament_id, q, stale_since in open_questions:
         qid = int(q.id_of_question or 0)
         if qid not in waiting or started >= EXTRA_MAX_PER_RUN:
@@ -941,11 +972,13 @@ def run_extra_passes(
         clock = datetime.now(timezone.utc)
         if (clock - began).total_seconds() > EXTRA_RUN_SECONDS:
             break
-        needed = budget.rescue_reserve(ledger, budget.outlook(ledger, clock, end, skip=refresh))  # what the fallback may still need
-        tier = extra_tier(record.api_cycle_spend(ledger, clock)["total_usd"], clock, start, end, record.API_MONTHLY_USD,
-                          max(API_RESERVE_USD, needed), late_reserve=needed)
+        spent = record.api_cycle_spend(ledger, clock)["total_usd"]
+        needed = budget.rescue_reserve(ledger, look)  # what the fallback may still need
+        tier = extra_tier(spent, clock, start, end, record.API_MONTHLY_USD, max(API_RESERVE_USD, needed), late_reserve=needed)
+        if quiet and str(tournament_id).lower() == "minibench" and spent < record.API_MONTHLY_USD - max(needed, quiet_hold(ledger, look)):
+            tier = max(tier, 2)  # between seasons: a pass on every MiniBench question, two when the spend is far under an even pace
         if tier == 0:
-            break
+            continue
         path = committed.forecast_path(qid)
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
@@ -1105,6 +1138,7 @@ def run_rescues(
     posted: set[int],
     refresh: set[Any],
     now: datetime,
+    one_off: set[Any] | None = None,
 ) -> dict[int, dict[str, Any]]:
     """Forecast, from inside the job, the questions about to close with no forecast. Returns the ones posted, by id.
 
@@ -1135,8 +1169,7 @@ def run_rescues(
     candidates.sort(key=lambda c: c[0])
     cfg = api_pass.ApiConfig()
     clock = datetime.now(timezone.utc)
-    _, cycle_end = record.cycle_bounds(clock)
-    look = budget.outlook(ledger, clock, cycle_end, skip=refresh)
+    look, _ = credit_outlook(ledger, clock, refresh, one_off)
     spent_today = record.rescue_spend(ledger, clock)[0]
     credit_left = record.API_MONTHLY_USD - record.api_cycle_spend(ledger, clock)["total_usd"]
     waiting_units = sum(budget.weight(tournament_id) for _, _, _, tournament_id in candidates)
@@ -1367,7 +1400,8 @@ def score_question(question: MetaculusQuestion) -> dict[str, Any] | None:
     return out
 
 
-def update_scores(client: MetaculusClient, tournaments: list[Any], now: datetime | None = None, refresh_ids: Sequence[Any] = ()) -> None:
+def update_scores(client: MetaculusClient, tournaments: list[Any], now: datetime | None = None, refresh_ids: Sequence[Any] = (),
+                  one_off_ids: Sequence[Any] = ()) -> None:
     """Every SCORE_HOURS, look up resolved questions, score the ones the bot answered, and rewrite the scorecard."""
     now = now or datetime.now(timezone.utc)
     card = record.load(record.SCORECARD)
@@ -1403,7 +1437,10 @@ def update_scores(client: MetaculusClient, tournaments: list[Any], now: datetime
                 print(f"Could not score question {q.id_of_question}: {type(e).__name__}: {str(e)[:200]}")
                 entry["score"] = None
             scored += 1
-    summary = record.summarise(ledger, now, skip=refresh_ids)
+    look, quiet = credit_outlook(ledger, now, refresh_ids, one_off_ids)
+    summary = record.summarise(ledger, now, skip=refresh_ids, look=look)
+    if quiet and isinstance(summary.get("fallback"), dict):
+        summary["fallback"]["season_quiet"] = True
     summary["checked"] = now.isoformat(timespec="seconds")
     try:  # prize tournaments the bot is not in, for a work session to read the rules of
         summary["prize_tournaments_not_entered"] = season.prize_tournaments_to_review(
@@ -1458,7 +1495,7 @@ if __name__ == "__main__":
             reports = run_committed(bot, client, targets + kept_fresh, test=False, refresh_ids=kept_fresh, optional_ids=extras)
             if publish:
                 try:  # the scorecard must never fail the run that posts forecasts
-                    update_scores(client, targets + kept_fresh, refresh_ids=kept_fresh)
+                    update_scores(client, targets + kept_fresh, refresh_ids=kept_fresh, one_off_ids=extras)
                 except Exception as e:
                     print(f"::warning title=Scorecard not updated::{type(e).__name__}: {str(e)[:200]}")
         else:

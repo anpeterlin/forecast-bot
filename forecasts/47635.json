@@ -1,0 +1,54 @@
+{
+ "question_id": 47635,
+ "type": "multiple_choice",
+ "created_at": "2026-12-29T07:00:56Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "options": [
+    {
+     "option": "Below NT$210.1bn",
+     "probability_percent": 7
+    },
+    {
+     "option": "Within NT$210.1–221.8bn (inclusive)",
+     "probability_percent": 36
+    },
+    {
+     "option": "Above NT$221.8bn",
+     "probability_percent": 57
+    }
+   ],
+   "rationale": "Mechanics: Q4 = Oct 55,026 + Nov 71,505 + Dec (published 8 Jan 2027). December below NT$83,569m resolves Below; NT$83,569–95,269m Within; above NT$95,269m Above. No December figure or company pre-announcement exists yet.\n\nDecisive evidence is currency. Guidance was struck at NT$31.7/US$, but the NT dollar has weakened: about 32.48 at end-October, 32.95 at end-November and 33.0–33.1 throughout December. MediaTek's revenue is overwhelmingly US$-denominated, and it converts at monthly average rates. Using my estimated monthly averages (Oct ~32.2, Nov ~32.8, Dec ~33.0), the guidance range in constant currency implies December of roughly NT$90–103bn as reported, with the constant-currency midpoint landing near NT$96.5bn, just above the NT$95.3bn upper threshold. So Above needs only about the 40–47th percentile of the company's own range; Below needs a miss of the constant-currency low end by about 3%.\n\nBase rate: MediaTek has not missed a low end in roughly three years and usually lands in the upper part of its range or above it (Q3 2026 beat the high end by about 5%; Q2 2026 and Q4 2025 also above). The Q4 2025 base rate is from memory of earlier guidance ranges, not re-checked. Bernstein's figure of ~US$3bn (~NT$99bn) for December to meet consensus puts consensus near NT$225bn, above the range.\n\nOther side: the quarter is unusually back-loaded. December must rise about 32% month-on-month in US$ for Above, implying accelerator revenue roughly doubling from my estimated November level (my split of ASIC vs other revenue is an inference, not disclosed). A week's slip in a supply-constrained ramp moves NT$5–10bn, so Within keeps substantial weight and Below a real tail. November's 71.5bn was also short of the ~80bn some previews floated.\n\nNot found: any broker's explicit December estimate beyond Bernstein, or any late-December report of shipment delays. EMIB-T yield issues reported concern TPU v9 (2028), not Q4 shipments. Evidence of a December shipment slip would change my mind.",
+   "key_evidence": [
+    "30 Oct 2026: Q4 guidance NT$210.1–221.8bn set at NT$31.7/US$; CEO 'confident of delivering US$2.5bn' accelerator revenue in Q4, 'underpinned by our solid supply outlook'.",
+    "10 Dec 2026: November revenue NT$71,505m (record, +29.95% MoM); Oct+Nov = NT$126,531m, so December needs NT$83,569m (low end) to NT$95,269m (high end).",
+    "USD/TWD closes: ~32.48 on 31 Oct (derived), 32.946 on 30 Nov, 32.979 on 8 Dec, 33.032 on 21 Dec, 33.043 on 24 Dec 2026 — about 4% weaker than the 31.7 guidance rate in December.",
+    "Q3 2026: guided NT$152.2–159.8bn at NT$32/US$ (31 Jul 2026), actual NT$168.06bn at 31.99 — about 5% above the high end; CEO said revenue 'exceeded our guidance range again'.",
+    "10 Dec 2026 (per question background): Bernstein says meeting Q4 consensus needs ~US$3bn (~NT$99bn) of December revenue and MediaTek 'could meet or exceed'; this implies consensus near NT$225bn, above the range.",
+    "22 Dec 2026 (per question background): Third Moment Research puts 70% on Q4 at or above the low end; its 'December needs 17% more than November' framing does not appear to adjust for currency."
+   ],
+   "sources": [
+    "https://www.aiposthub.com/en/mediatek-november-revenue-nt-71-5-billion-up-52-year-on-year-data-center-ai-asic-ramps-significantly-for-the-first-time-how-far-is-q4-guidan-en-4d9b5b/",
+    "https://finance.technews.tw/2026/12/10/mtk-2454-202611-financial-report/",
+    "https://udn.com/news/story/7240/9932705",
+    "https://www.chinatimes.com/realtimenews/20261211002134-260410",
+    "https://uanalyze.com.tw/articles/6705163698",
+    "https://www.vlsi.kr/en/mediatek-nov-revenue-mb-en/",
+    "https://theinference.org/article/google-has-nearly-100-tpu-customers-oracle-will-resell-them-and-mediatek-s-q4-guide-depends-on-it",
+    "https://www.investing.com/news/transcripts/earnings-call-transcript-mediatek-tops-q3-2026-estimates-as-stock-falls-93CH-4989438",
+    "https://earnings.opennash.com/companies/mediatek/2026-q3/",
+    "https://finance.biggo.com/news/52d88181-98bb-4cae-88a1-aa5f58dc5b02",
+    "https://www.aiposthub.com/en/mediatek-2454-q4-ai-asic-revenue-surges-to-us-2-5-billion-nearly-37-of-total-google-s-next-gen-tpu-v9-targets-2028-q1-mass-production-how-do-en-b5e90a/",
+    "https://www.taisounds.com/news/content/76/314521",
+    "https://vocus.cc/article/6b21fcf6fd8978000138c16e",
+    "https://vocus.cc/article/6b2a314cfd8978000153a28a",
+    "https://www.cna.com.tw/news/afe/202612210227.aspx",
+    "https://ec.ltn.com.tw/article/breakingnews/5683078",
+    "https://ctee.com.tw/news/20261201700079-430301",
+    "https://www.businesstoday.com.tw/article/category/183009/post/202611250070/",
+    "https://uanalyze.com.tw/articles/6365952580"
+   ]
+  }
+ ]
+}

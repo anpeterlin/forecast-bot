@@ -1,0 +1,86 @@
+{
+ "question_id": 47624,
+ "type": "discrete",
+ "created_at": "2026-12-28T23:54:00Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "outcomes": [
+    {
+     "value": 36,
+     "probability_percent": 0.2
+    },
+    {
+     "value": 37,
+     "probability_percent": 0.6
+    },
+    {
+     "value": 38,
+     "probability_percent": 2.2
+    },
+    {
+     "value": 39,
+     "probability_percent": 7
+    },
+    {
+     "value": 40,
+     "probability_percent": 15.5
+    },
+    {
+     "value": 41,
+     "probability_percent": 25.6
+    },
+    {
+     "value": 42,
+     "probability_percent": 24.6
+    },
+    {
+     "value": 43,
+     "probability_percent": 15
+    },
+    {
+     "value": 44,
+     "probability_percent": 7
+    },
+    {
+     "value": 45,
+     "probability_percent": 1.8
+    },
+    {
+     "value": 46,
+     "probability_percent": 0.4
+    },
+    {
+     "value": 47,
+     "probability_percent": 0.1
+    }
+   ],
+   "below_range_percent": 0,
+   "above_range_percent": 0,
+   "key_evidence": [
+    "28 Dec 2026 (latest row in Rasmussen's history table, also the dated daily release): Total Approve 41%, Total Disapprove 57%, Strongly Approve 24%, Strongly Disapprove 46%, index -22.",
+    "Recent rows: 44% every day 11-18 Dec, 43% on 21 Dec, 41% on 22 and 23 Dec, 40% on 24 Dec, 'No Polling - Christmas' on 25 Dec, 41% on 28 Dec.",
+    "All 60 published readings from 1 Oct to 28 Dec 2026 fall in 39-44%: 39 once, 40 four times, 41 twenty-one times, 42 fourteen times, 43 thirteen times, 44 seven times; mean 41.9, SD 1.2.",
+    "Change over 7 publishing days in that period (53 pairs, my calculation): mean 0, SD 1.66, range -4 to +3. Starting from 41 (18 cases) the later value was 40 once, 41 four times, 42 eight times, 43 five times.",
+    "Holiday precedent: the table shows 'No Polling - New Years' on 1-2 Jan 2026 and normal rows from 5 Jan 2026, so 1 Jan 2027 will probably be skipped and 7 Jan 2027 (a Thursday) published normally. The 7 Jan five-night window will share no interview nights with the 28 Dec window.",
+    "Other pollsters were at or near second-term lows in December 2026: Emerson 35% (reported 12 Dec), NYT average 36% (11 Dec), Civiqs 33% (24 Dec). Rasmussen's own quarter was flat at about 41-42."
+   ],
+   "rationale": "Resolution: the Total Approve entry for 07-Jan-27 in Rasmussen's second-term history table. 7 January is a normal Thursday publishing day; 1 January will probably be skipped, as 1-2 January were in 2026. If no 7 January row appears, the fallback is the release for that date, then the most recent prior row.\n\nCurrent state: 41% on 28 December, after 40% on 24 December and 44% through 18 December. The headline is a five-night rolling sample of 1,500. By 7 January there will be about seven more releases, so the window is entirely new interviews. The result is in effect a fresh draw around the underlying level.\n\nBase rate: across Q4 2026 the series stayed in 39-44% with mean 41.9. Seven-publishing-day changes had SD about 1.7 and no drift. Readings that started at 41 tended to sit at 42 a week and a half later, but that is in-sample mean reversion in a range-bound quarter and I discount it. Against it, the interview nights of 20-23 December look weak (roughly 39-40 by my back-calculation), and other pollsters show Trump at second-term lows after the midterm losses. Last year's holiday stretch showed no holiday effect (44-45% throughout).\n\nI centre the forecast at about 41.5 with SD about 1.6. That makes 41 and 42 nearly equal modes, 40 and 43 the next tier, and small tails at 38 or lower and 45 or higher. A reading of 38 would be a new second-term low for this series; 45 has not been seen this quarter.\n\nNot found or not read: no prediction market on this specific Rasmussen reading turned up. The RealClearPolling and PollCheck pages were blocked, and the www address of the history table was blocked on the first attempt; I read the same table on the non-www host.\n\nWhat would change my view: readings of 39-40 on 29-31 December would shift weight down, and a major rally or shock event before 7 January would move it either way.",
+   "sources": [
+    "https://rasmussenreports.com/public_content/politics/trump_administration_second_term/trump_approval_index_history_second_term",
+    "https://rasmussenreports.com/public_content/politics/trump_administration/prez_track_dec28",
+    "https://www.rasmussenreports.com/public_content/current_events/politics/prez_track_dec28",
+    "https://www.rasmussenreports.com/public_content/politics/political_updates/prez_track_dec21",
+    "https://www.rasmussenreports.com/public_content/politics/weekly_updates/what_they_told_us_dec13",
+    "https://www.rasmussenreports.com/public_content/archive/weekly_update_archive/what_they_told_us_reviewing_last_week_s_key_polls_week_ending_january_3_2026",
+    "https://www.rasmussenreports.com/public_content/archive/weekly_update_archive/what_they_told_us_dec20",
+    "https://www.rasmussenreports.com/public_content/politics/trump_administration_second_term/",
+    "https://www.rasmussenreports.com/",
+    "https://www.rasmussenreports.com/public_content/archive/trump_approval_index_second_term_month_by_month_archive/(language)/eng-US",
+    "https://newsweek.com/donald-trump-ends-year-record-low-approval-rating-12815638",
+    "https://newsweek.com/donald-trumps-approval-rating-takes-a-turn-among-his-own-voters-12868267",
+    "https://newsweek.com/map-shows-donald-trump-approval-rating-in-every-state-on-christmas-day-12872716"
+   ]
+  }
+ ]
+}

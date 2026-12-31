@@ -1,0 +1,116 @@
+{
+ "question_id": 47643,
+ "type": "discrete",
+ "created_at": "2026-12-29T12:09:52Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "outcomes": [
+    {
+     "value": 4.11,
+     "probability_percent": 0.3
+    },
+    {
+     "value": 4.12,
+     "probability_percent": 0.7
+    },
+    {
+     "value": 4.13,
+     "probability_percent": 3
+    },
+    {
+     "value": 4.14,
+     "probability_percent": 8
+    },
+    {
+     "value": 4.15,
+     "probability_percent": 20
+    },
+    {
+     "value": 4.16,
+     "probability_percent": 24
+    },
+    {
+     "value": 4.17,
+     "probability_percent": 20
+    },
+    {
+     "value": 4.18,
+     "probability_percent": 11
+    },
+    {
+     "value": 4.19,
+     "probability_percent": 5.5
+    },
+    {
+     "value": 4.2,
+     "probability_percent": 3
+    },
+    {
+     "value": 4.21,
+     "probability_percent": 1.5
+    },
+    {
+     "value": 4.22,
+     "probability_percent": 1
+    },
+    {
+     "value": 4.23,
+     "probability_percent": 0.6
+    },
+    {
+     "value": 4.24,
+     "probability_percent": 0.4
+    },
+    {
+     "value": 4.25,
+     "probability_percent": 0.4
+    },
+    {
+     "value": 4.26,
+     "probability_percent": 0.2
+    },
+    {
+     "value": 4.27,
+     "probability_percent": 0.1
+    },
+    {
+     "value": 4.28,
+     "probability_percent": 0.1
+    }
+   ],
+   "below_range_percent": 0.1,
+   "above_range_percent": 0.1,
+   "rationale": "Resolution: the NY Fed SOFR 'Rate (%)' for value date 7 Jan 2027, published 8 Jan. Not yet determined. No FOMC meeting before then, so IORB stays 4.15% and the question is the SOFR-IORB spread on the 4th business day after the year-end turn (Jan 4, 5, 6, 7).\n\nBase rate: on the 4th business day after recent turns the spread was 0bp (6 Oct 2026), +2bp (5 Nov), +1bp (4 Dec) and 0bp (7 Jan 2026, after a +22bp year-end print that decayed +10, +5, +1, 0). That points to 4.15-4.17.\n\nBaseline: clean-period spreads have tightened from about -2bp in October to +1bp on 4-9 Dec; 16-22 Dec ran +2/+3bp with year-end approaching, and 24 Dec printed 4.22. Early January usually prints at or 1-3bp below mid-December levels as balance sheets reopen.\n\nReserves: the TGA fell from $1.032T on 30 Nov to $872.5B on 23 Dec, and reserves were about $2.996T in the week to 16 Dec versus a $2.905T low on 2 Dec. So early-January reserves should be no tighter than early December; the projected TGA climb comes mostly after the 15 Jan tax date. Thursday bill settlements showed no consistent SOFR effect this autumn.\n\nMedian 4.16, with 4.15 and 4.17 close behind. The right tail (4.19 and above, about 12%) covers a disorderly year-end that decays slowly, as after 30 Nov when the first two days ran +12 and +9bp. The left tail (4.14 and below, about 12%) covers a January cash flood like 2026.\n\nWhat I could not get: the NY Fed SOFR page and API were blocked by the fetch tool (as were a FRED CSV and one aggregator URL), so fixings come from FRED and sofrrate.com mirrors. The 28 Dec fixing was not yet published. I found no market or analyst forecast for 7 Jan itself; Kalshi's daily SOFR series lists nothing that far out. Kalshi prices about 80% that year-end SOFR exceeds 4.25.\n\nWhat would change my mind: a 31 Dec print above about 4.40 with heavy standing-repo use and still +8bp or more on 5 Jan would shift mass to 4.18-4.21. A calm turn would shift it to 4.14-4.16.",
+   "key_evidence": [
+    "24 Dec 2026 SOFR was 4.22 (FRED), after 4.19 on 23 Dec and 4.17-4.18 on 16-22 Dec; IORB is 4.15 with no FOMC meeting before 26-27 Jan 2027.",
+    "After the 30 Nov 2026 month-end (SOFR 4.03, IORB 3.90) the spread decayed +12, +9, +3, +1bp over the next four business days (1-4 Dec), then held +1bp on 7-9 Dec.",
+    "After the 2025 year-end (31 Dec 2025 SOFR 3.87, +22bp) the fixings were 3.75, 3.70, 3.66, then 3.65 on 7 Jan 2026 (0bp to IORB) and 3.64 on 8-9 Jan.",
+    "4th-business-day spreads after other 2026 turns: 6 Oct 0bp and 5 Nov +2bp; clean-period baseline ran about -2bp in October, -1.5bp on 6-13 Nov and -1bp on 10-14 Dec.",
+    "TGA was $872.5B on 23 Dec 2026, down from $924B on 16 Dec and a $1.032T peak on 30 Nov; reserves averaged about $2.996T in the week to 16 Dec versus a $2.905T low on 2 Dec.",
+    "Reuters, 18 Dec 2026: analysts expect contained year-end stress (turn repo priced about 4.34%, expected to fade toward 4.25%), about $110B of bill paydowns in coming weeks, and the Fed resumed $10B of reserve-management purchases; Kalshi prices about 80% that year-end SOFR is above 4.25."
+   ],
+   "sources": [
+    "https://fred.stlouisfed.org/series/SOFR",
+    "https://www.sofrrate.com/sofr-rate/2026-12",
+    "https://www.sofrrate.com/sofr-rate/2026-11",
+    "https://www.sofrrate.com/sofr-rate/2026-10",
+    "https://www.sofrrate.com/sofr-rate/2026-09",
+    "https://www.sofrrate.com/sofr-rate/2025-12",
+    "https://ycharts.com/indicators/sofr",
+    "https://alfred.stlouisfed.org/series?seid=SOFR",
+    "https://www.global-rates.com/en/interest-rates/sofr/historical/2026/",
+    "https://www.kitco.com/news/off-the-wire/2026-12-18/us-funding-markets-face-modest-year-end-stress-debt-ceiling-risks-loom",
+    "https://www.zawya.com/en/world/global/us-funding-markets-face-modest-year-end-stress-but-debt-ceiling-risks-loom-3050837",
+    "https://primerates.com/fed-reverse-repo-facility-850-million-sofr-4-19-percent/",
+    "https://martyau79.substack.com/p/28dec2026-traditional-markets-and",
+    "https://theindustryspread.com/sofr-iorb-capped-10bp-year-end-2026-fading-turn-case/",
+    "https://news.ifyouspent.com/en/news/sofr-repo-market-explained-december-2026",
+    "https://kalshi.com/markets/kxsofrd",
+    "https://kalshi.com/markets/kxsofrd/sofr-for-december-24-2026/kxsofrd-26dec28",
+    "https://kalshi.com/markets/kxsofrd/daily-sofr/kxsofrd-26dec17",
+    "https://kalshi.com/events/KXCREDITC-27JAN05"
+   ]
+  }
+ ]
+}

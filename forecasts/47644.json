@@ -1,0 +1,37 @@
+{
+ "question_id": 47644,
+ "type": "binary",
+ "created_at": "2026-12-29T14:53:19Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "probability_yes_percent": 57,
+   "rationale": "Resolution: YES if Sunderland advance on 9 Jan 2027 (90 mins, extra time or penalties; no replays), per the BBC Sport FA Cup page. The tie has not been played and nothing is settled.\n\nMarket anchor: bookmaker 1X2 prices are Sunderland about 2.05-2.20, draw 3.30-3.51, Middlesbrough 3.20-3.41 (Pinnacle 2.16 / 3.51 for home / draw). De-vigged, that is roughly 44% Sunderland in 90 minutes, 27-28% draw, 28% Boro. Splitting the draw about 52/48 to the home side for extra time and penalties gives about 58% for Sunderland to advance. I found no dedicated 'to qualify' price and no prediction-market contract; the oddschecker page was blocked and the valuestats odds are undated.\n\nReference class: Premier League sides at home to Championship sides advance roughly 70% of the time (my recollection, not looked up), but this is a lower-half side against the Championship leaders, so the market's near-60/40 is plausible.\n\nAdjustments: the question's background is slightly stale. Sunderland are now 15th with 17 points from 17 games after winning 2-0 at Everton on 26 Dec, and have 12 points from their last eight. Boro lost 1-0 at Sheffield United on 26 Dec but remain top on 45 points from 23.\n\nThe schedule favours Boro: Sunderland host Liverpool on 5 or 6 Jan (sources differ), about three days before a 12:15 Saturday kick-off, after Man Utd away (30 Dec) and Hull at home (2 Jan). Boro have no match between 1 Jan and the tie, then none until 16 Jan. Sporting Life notes Le Bris has used cups to rest players this season. Sunderland also have several players out or doubtful (Xhaka, Talbi, Browne; Le Fee, Mundle and Ballard near returns), though they carry a Europa League-sized squad. I shade the market down by about a point.\n\nWhat would change my mind: confirmed heavy Sunderland rotation or a full-strength Boro XI (towards 50%), or a clear market move.",
+   "key_evidence": [
+    "Odds (wincomparator page published 16 Dec 2026; valuestats undated): Sunderland 2.05-2.20, draw 3.30-3.51, Middlesbrough 3.20-3.41; Pinnacle 2.16 / 3.51 for home / draw. De-vigged about 44/28/28, so roughly 58% for Sunderland to advance.",
+    "27 Dec 2026: Sunderland 15th in the Premier League with 17 points from 17 games (4W-5D-8L, GD -9), 12 points from the last eight; won 2-0 at Everton on 26 Dec.",
+    "26-28 Dec 2026: Middlesbrough top of the Championship with 45 points from 23 (13W-6D-4L) after losing 1-0 at Sheffield United on 26 Dec; Will Lankshear has 16 league goals.",
+    "Schedule: Sunderland play Man Utd (A) 30 Dec, Hull (H) 2 Jan and Liverpool (H) 5 or 6 Jan, about three days before the 12:15 kick-off on 9 Jan. Boro play at home on 29 Dec and 1 Jan, then nothing until 16 Jan.",
+    "Sporting Life (27 Dec 2026) calls the tie 'tricky' for Sunderland and says Le Bris has treated cup games as a chance to rest players; Sunderland went out of the Carabao Cup at Crystal Palace on 16 Dec.",
+    "Sunderland absences as of 17-20 Dec: Xhaka (calf setback, no return date), Talbi (hamstring, 2-4 weeks), Browne (ankle); Le Fee, Mundle, Ballard and Sadiki close to returning. Boro were missing Peart-Harris, Barron and Pukstas as of 9 Dec."
+   ],
+   "sources": [
+    "https://www.wincomparator.com/predictions/sunderland-middlesbrough-8964282/",
+    "https://valuestats.com/fr/match/19914814-sunderland-vs-middlesbrough",
+    "https://www.bettingodds.com/football/fa-cup/09-01-2027/sunderland-vs-middlesbrough",
+    "https://www.sportytrader.com/resultat-direct/sunderland-middlesbrough-8964282/",
+    "https://www.espn.com/soccer/story/_/id/50716030/fa-cup-draw-biggest-ties-man-united-chelsea-sunderland",
+    "https://www.beloud.com/news/152393298",
+    "https://thefalse9.com/2026/12/sunderland-news-today-20-december-2026.html",
+    "https://www.newsminimalist.com/articles/sunderlands-eight-game-rally-lifts-them-to-15th-in-premier-league-e57e178c",
+    "https://en.wikipedia.org/wiki/2026%E2%80%9327_Middlesbrough_F.C._season",
+    "https://en.wikipedia.org/wiki/2026%E2%80%9327_Sunderland_A.F.C._season",
+    "https://staceywest.net/2026/12/09/middlesbrough-lose-summer-signing-as-injury-adds-to-problems/",
+    "https://www.skysports.com/football/news/12040/13555686/sunderland-premier-league-2026-27-fixtures-and-schedule",
+    "https://www.sportinglife.com/football/news/fa-cup-tips-outright-predictions-best-bets-and-preview-for-202627/236165",
+    "https://www.voetbalkrant.com/engeland/fa-cup/2026-2027/kalender/ronde-3/sunderland/middlesbrough",
+    "https://futboltotal.futbol/partido/sunderland-vs-middlesbrough-fa-cup-2027-01-09"
+   ]
+  }
+ ]
+}

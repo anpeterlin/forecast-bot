@@ -1,0 +1,38 @@
+{
+ "question_id": 47631,
+ "type": "binary",
+ "created_at": "2026-12-29T05:55:37Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "probability_yes_percent": 71,
+   "rationale": "Mechanics: resolves on National Gas's first-published SAP for gas day 7 Jan 2027 (a Thursday, normal working day); Yes if >5.10 p/kWh, which is about 149.5 p/therm.\n\nCurrent state: SAP is just below the line after the Christmas slump: 5.047 (24 Dec), 4.847 (25 Dec), 4.988 (26 Dec), 5.066 (27 Dec). Those readings came in holiday demand with temperatures of 11-12C and strong wind. The 28 Dec SAP was not found; the National Gas portal could not be opened.\n\nDecisive evidence: the market turned up on 28 Dec. TTF rose about 3-4% to EUR 66-67.5 on colder forecasts, and UK front-month gas closed near 160 p/therm (about 5.46 p/kWh), roughly 7% above the threshold. Day-ahead has tracked SAP closely (149.0p day-ahead for 24 Dec vs SAP 5.047 = 147.9p), and prompt traded 5-9% under the January contract only because of mild holiday conditions. UK temperatures are forecast below normal from 30 Dec with a cold, showery start to January, and 7 Jan is a full-demand working day, so prompt should converge towards the January contract level.\n\nSpread: 10-day SAP moves this autumn ranged from -14% to +16% (standard deviation about 10-11%). With a centre of about 5.35-5.45 p/kWh and that spread, P(>5.10) comes out at roughly 65-75%.\n\nOther side: six straight weekly falls, near-record LNG arrivals, and the Met Office outlook has Atlantic lows bringing wind and temperatures recovering towards normal during the week of 4 Jan, which could reopen a prompt discount. A Middle East de-escalation headline could knock several percent off. One algorithmic site projects about 148p for 7 Jan; I give it little weight.\n\nNo prediction market on this exact reading was found. What would change my mind: NBP balance-of-January falling under about 152p, or a clearly mild and windy forecast for 6-8 Jan (lower); a sustained cold signal or a Hormuz incident (higher).\n\nBlocked pages: data.nationalgas.com, tradingeconomics.com/commodity/uk-natural-gas, catalyst-commercial.co.uk/works/ (permission not answered); the Bloomberg 28 Dec article (robots).",
+   "key_evidence": [
+    "SAP daily readings: 24 Dec 5.047, 25 Dec 4.847, 26 Dec 4.988, 27 Dec 5.066 p/kWh; 7-day average 5.178 (businessenergyexpert tracker, to 27 Dec 2026).",
+    "28 Dec 2026: TTF rebounded about 3-4% to EUR 66-67.5/MWh on colder forecasts, after two sessions of losses (ANSA/AzerNews/Trading Economics); 67.5 early on 29 Dec.",
+    "UK natural gas front-month 'yesterday's close' 160.02 p/therm (about 5.46 p/kWh) on a page updated 29 Dec 2026, versus the 149.5 p/therm threshold; Jan-27 had closed at 156.10 on 24 Dec.",
+    "Day-ahead for 24 Dec settled at 149.00 p/therm while Jan-27 was 164.04 (Prestige report, 24 Dec 2026): the prompt discount reflected mild holiday weather; UK temperatures forecast below normal from 30 Dec.",
+    "Met Office long-range outlook for 2-11 Jan (issued 28-29 Dec 2026): cold and showery at first, then Atlantic lows with rain and stronger winds next week, temperatures recovering towards normal.",
+    "10-day SAP changes since late September 2026 ranged from about -14% to +16% (computed from the tracker's daily series), so a 7% cushion is under one standard deviation."
+   ],
+   "sources": [
+    "https://www.businessenergyexpert.com/market-data/wholesale-gas-prices/",
+    "https://www.electricitybills.uk/data/wholesale-prices.html",
+    "https://tradingeconomics.com/commodity/eu-natural-gas",
+    "https://web.matrixnews.in/news/lrjuzquhpf5pu/european-gas-prices-rise-above-66-as-colder-weather-approaches",
+    "https://www.azernews.az/oil_and_gas/270051.html",
+    "https://kalshi.com/markets/kxttfd/dutch-ttf-gas-daily/kxttfd-28dec261659",
+    "https://www.catalyst-commercial.co.uk/works/uk-energy-market-report-22-december-2026/",
+    "https://www.catalyst-commercial.co.uk/wholesale-gas-prices/",
+    "https://www.prestigebusiness.energy/marketreports/energy-market-update24-dec2026",
+    "https://poundf.co.uk/uk-natural-gas",
+    "https://weather.metoffice.gov.uk/long-range-forecast",
+    "https://uk.news.yahoo.com/scotland-ice-over-11c-9-040523007.html",
+    "https://aktualita.co/en/weather/uk-january-weather-forecast-2027",
+    "https://britbrief.co.uk/weather/forecast/uk-weather-temperatures-to-plunge-to-10c-in-freezing-start.html",
+    "https://www.severe-weather.eu/long-range-2/january-2027-forecast-stratospheric-warming-polar-vortex-disruption-cold-signals-united-states-canada-europe-fa/",
+    "https://tradingeconomics.com/commodity/uk-natural-gas/news/517462"
+   ]
+  }
+ ]
+}

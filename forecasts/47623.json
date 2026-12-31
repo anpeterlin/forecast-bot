@@ -1,0 +1,94 @@
+{
+  "question_id": 47623,
+  "type": "numeric",
+  "created_at": "2026-12-28T22:56:20Z",
+  "written_by": "scheduled research session",
+  "passes": [
+    {
+      "percentiles": [
+        {
+          "percentile": 1,
+          "value": 190000000
+        },
+        {
+          "percentile": 5,
+          "value": 303000000
+        },
+        {
+          "percentile": 10,
+          "value": 336000000
+        },
+        {
+          "percentile": 20,
+          "value": 361000000
+        },
+        {
+          "percentile": 30,
+          "value": 377000000
+        },
+        {
+          "percentile": 40,
+          "value": 391000000
+        },
+        {
+          "percentile": 50,
+          "value": 404000000
+        },
+        {
+          "percentile": 60,
+          "value": 417000000
+        },
+        {
+          "percentile": 70,
+          "value": 431000000
+        },
+        {
+          "percentile": 80,
+          "value": 449000000
+        },
+        {
+          "percentile": 90,
+          "value": 478000000
+        },
+        {
+          "percentile": 95,
+          "value": 508000000
+        },
+        {
+          "percentile": 99,
+          "value": 610000000
+        }
+      ],
+      "rationale": "Resolution: `tvl` of DefiLlama's Stable record dated 2027-01-07 00:00 UTC, read after that day ends, so the horizon is about 9-10 days. The resolving API endpoint (api.llama.fi/v2/historicalChainTvl/Stable) was blocked for me; I used the DefiLlama chain page instead.\n\nThree anchors: latest value $403.74m (DefiLlama live figure, Dec 28, 2026, -1.42% in 24h; Dec 26 daily record $409.57m). Typical move over the remaining stretch: about +/-10% (1 sigma), almost all from ETH price.\n\nDecisive finding: the TVL is mostly ETH-priced collateral, not stablecoins. Morpho's PYUSD/weETH market on Stable holds about 203.8k weETH (about $352m, roughly 87% of chain TVL). Two addresses hold 99% of it: 157.5k weETH against 98.6m PYUSD borrowed (health 2.39) and 45k weETH against 39.8m PYUSD (health 1.69). The remaining ~$51m is unborrowed PYUSD and the Concrete/Gauntlet vault markets. So TVL is roughly 203.8k x weETH price + $51m, an elasticity to ETH of about 0.87.\n\nThe collateral count looks unchanged since about Dec 18-21: TVL readings on Dec 21, 24, 26 and 28 reconcile with ETH price alone (my inference from Fortune's daily ETH prices, not a direct read of the series). ETH is about $1,545 after a 4% drop on Dec 28, with daily moves of 3-4% this month, giving a 9-10 day sigma of about 11.5%. Price alone gives roughly $355m-$460m for the 10th-90th percentiles.\n\nI then mixed in flow scenarios: about 16% for new collateral (the chain quadrupled from Nov 22 to Dec 18), about 9% for a moderate withdrawal, about 5% for a major whale unwind, and about 2% for a DefiLlama pricing or adapter glitch. Both whales are far from liquidation (the weaker one needs roughly ETH -40%). Low LTVs suggest sticky institutional borrowers, and a repayment would partly return PYUSD to the market as counted liquidity. The low tail reflects the larger whale exiting.\n\nWhat would change my mind: on-chain evidence of weETH collateral moving, the Merkl lending incentive (3.87% of the 7.06% APY) ending and lenders leaving, or a sharp ETH move. I could not find an end date for that incentive, nor the borrowers' identities.",
+      "key_evidence": [
+        "Dec 28, 2026: DefiLlama chain page shows Stable DeFi TVL $403.74m (-1.42% 24h); Morpho Blue $401.57m (-2.33% 1d, +7.57% 7d); stablecoin mcap $45.78m.",
+        "Dec 28, 2026 (page undated; vault activity shown to Dec 28): Morpho PYUSD/weETH 86% LLTV market on Stable has about 203.8k weETH collateral (about $352m), 139.55m PYUSD borrowed, 89.6% utilization.",
+        "Same page: two borrowers hold 99% of the collateral - 157.5k weETH ($272m, health 2.39) and 45k weETH ($77.75m, health 1.69).",
+        "Dec 28, 2026: Galaxy StableEarn Prime PYUSD vault has $165.1m deposits; 7.06% APY, of which 3.87% is a Merkl incentive; no end date found.",
+        "ETH price: $1,457 (Dec 14), $1,428 (Dec 17), $1,488 (Dec 21), $1,561 (Dec 24), about $1,545 on Dec 28 after a 4% daily drop; Fear & Greed index 13.",
+        "Dec 28, 2026: Castle Labs reports Morpho on Stable at $552.6m deposits, $154.4m borrowed, $398.1m TVL, confirming TVL is mostly collateral net of loans."
+      ],
+      "sources": [
+        "https://defillama.com/chain/stable",
+        "https://defillama.com/chain/Stable",
+        "https://defillama.com/protocol/morpho",
+        "https://app.morpho.org/stable/variable/0x37ffcad57010980d3f5a3af6013b0aca69d6803564817807294c733ae27d91ff/pyusd-weeth",
+        "https://app.morpho.org/stable/vault/0x8c3250F028a2C8D29319eb3Ee3214b90462394ba/stableearn-prime-pyusd",
+        "https://castlelabs.io/research/morpho",
+        "https://cryptonews.net/news/analytics/33929271/",
+        "https://www.crypto-news-flash.com/stable-price-rebounds-token/",
+        "https://coinmarketcap.com/top-stories/6b0dd6cd7c23a5620deb4257/",
+        "https://cryptobriefing.com/stable-pyusd-lending-vault-morpho-galaxy/",
+        "https://cryptobriefing.com/stable-monad-tvl-growth-aave/",
+        "https://exchange.news/news/etherfi-weeth-collateral-pyusd-borrowing-stable-morpho-vault/",
+        "https://www.binance.com/en/square/post/398305958342079",
+        "https://fortune.com/article/price-of-ethereum-12-14-2026/",
+        "https://fortune.com/article/price-of-ethereum-12-17-2026/",
+        "https://fortune.com/article/price-of-ethereum-12-21-2026/",
+        "https://fortune.com/article/price-of-ethereum-12-24-2026/",
+        "https://www.cryptotimes.io/2026/12/28/why-is-ethereum-price-down-trumps-china-chip-law-drags-eth-to-1532/",
+        "https://www.coinglass.com/currencies/ETH"
+      ]
+    }
+  ]
+}

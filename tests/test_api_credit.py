@@ -6,7 +6,7 @@ import pytest
 from forecasting_tools import BinaryQuestion
 
 import main
-from forecaster import api_pass, committed, prompts, record
+from forecaster import api_pass, budget, committed, prompts, record
 
 PASS = {"probability_yes_percent": 30, "rationale": "because", "sources": ["https://example.test/a"]}
 
@@ -140,3 +140,60 @@ def test_extra_passes_are_full_size_and_wait_while_the_fallback_needs_the_credit
     assert main.run_extra_passes([("33121", q2, None)], [q2], set(), set(), now) == 0
     reserve, late = handed[-1]
     assert reserve == late and reserve > main.API_RESERVE_USD
+
+
+def test_the_season_is_quiet_only_in_the_cycle_where_it_stopped():
+    at = lambda *a: datetime(*a, tzinfo=timezone.utc)
+    ledger = {"questions": {"1": {"tournament": "33121", "first_seen": "2026-12-30T09:00:00+00:00"},
+                            "2": {"tournament": "minibench", "first_seen": "2027-01-11T00:00:00+00:00"}}}
+    others = {"minibench", "33131"}
+    assert record.season_quiet(ledger, at(2027, 1, 11), others, 72)
+    assert not record.season_quiet(ledger, at(2027, 1, 1), others, 72)     # seen recently enough
+    assert not record.season_quiet(ledger, at(2027, 1, 26), others, 72)    # new cycle: the next season may start any day
+    assert not record.season_quiet({"questions": {}}, at(2027, 1, 11), others, 72)
+
+
+def test_between_seasons_minibench_gets_the_credit_the_season_will_not_use(workspace, monkeypatch):
+    now = datetime.now(timezone.utc)
+    monkeypatch.setattr(main, "extra_tier", lambda *a, **k: 0)           # the even pace alone would add nothing
+    monkeypatch.setattr(record, "cycle_bounds", lambda *a, **k: (now - timedelta(days=10), now + timedelta(days=20)))
+    ledger = record.load()
+    ledger["questions"]["900"] = {"tournament": "33121", "first_seen": (now - timedelta(days=5)).isoformat(), "status": "posted"}
+    record.save(ledger)
+    mini, season = question(20, 120), question(21, 120)
+    files(20, passes=1, wanted=1)
+    files(21, passes=3)
+    assert main.run_extra_passes([("33121", season, None), ("minibench", mini, None)], [season, mini], set(), set(), now) == 1
+    assert committed.pass_count(20) == 2 and committed.pass_count(21) == 3
+    ledger = record.load()                                                     # only the last-resort hold is left
+    record.note_api_pass(ledger, 1, {"cost_usd": record.API_MONTHLY_USD - main.QUIET_HOLD_USD, "used": True}, now)
+    record.save(ledger)
+    later = question(22, 120)
+    files(22, passes=1, wanted=1)
+    assert main.run_extra_passes([("minibench", later, None)], [later], set(), set(), now) == 0
+
+
+def test_the_hold_between_seasons_is_what_last_resorts_could_need_and_no_more():
+    nothing = {"questions": {}}
+    assert main.quiet_hold(nothing, budget.Outlook(share=0.15, units_per_day=0, days_left=20, units_left=0)) == main.QUIET_HOLD_USD   # nothing to go by
+    assert main.quiet_hold(nothing, budget.Outlook(share=0.15, units_per_day=5, days_left=20, units_left=15)) == main.QUIET_HOLD_USD  # 100 questions to come: the cap
+    assert main.quiet_hold(nothing, budget.Outlook(share=0.15, units_per_day=5, days_left=4, units_left=3)) == 9.0                     # 20 questions at a lean pass each
+    assert main.quiet_hold(nothing, budget.Outlook(share=0.15, units_per_day=5, days_left=0.5, units_left=0.4)) == pytest.approx(1.12, abs=0.01)
+
+
+def test_a_quiet_season_is_left_out_of_the_demand_but_not_out_of_the_evidence(monkeypatch):
+    now = datetime.now(timezone.utc)
+    monkeypatch.setattr(record, "cycle_bounds", lambda *a, **k: (now - timedelta(days=10), now + timedelta(days=20)))
+    hours = lambda h: (now - timedelta(hours=h)).isoformat()
+    ledger = {"questions": {}}
+    for i in range(10):      # a season that stopped five days ago, every question answered by a session
+        ledger["questions"][str(100 + i)] = {"tournament": "33121", "status": "posted", "first_seen": hours(123 + 3 * i), "close_time": hours(120 + 3 * i)}
+    for i in range(6):       # MiniBench still asking, two of the six missed
+        ledger["questions"][str(200 + i)] = {"tournament": "minibench", "status": "missed" if i < 2 else "posted", "first_seen": hours(13 + 3 * i), "close_time": hours(10 + 3 * i)}
+    look, quiet = main.credit_outlook(ledger, now, refresh={"33131"}, one_off=set())
+    assert quiet
+    counting_all = budget.outlook(ledger, now, now + timedelta(days=20), skip={"33131"})
+    assert look.share == counting_all.share                                  # the season's answered questions still say the sessions work
+    assert look.units_per_day == pytest.approx(counting_all.units_per_day * 6 / 26, rel=0.001)   # 6 MiniBench units of 6 + 10 x 2
+    ledger["questions"]["300"] = {"tournament": "33121", "status": "waiting", "first_seen": hours(1), "close_time": hours(-2)}
+    assert main.credit_outlook(ledger, now, {"33131"}, set())[1] is False     # a season question appears: back to normal

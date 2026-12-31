@@ -1,0 +1,90 @@
+{
+ "question_id": 47632,
+ "type": "numeric",
+ "created_at": "2026-12-29T05:56:05Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "key_evidence": [
+    "Home Office daily page (updated 28 Dec 2026): 0 arrivals every day 21-27 Dec 2026; no arrivals since 8 Dec 2026. 28 Dec figure not yet published.",
+    "Home Office weekly page (updated 28 Dec 2026) still shows week ending 13 Dec 2026: 405 arrived / 463 prevented / 19 events; weeks ending 20 and 27 Dec not yet published (due 29 Dec and 4 Jan).",
+    "Zero-arrival weeks Dec 2025-Dec 2026 (boatwatch.uk copy of Home Office series): migrants prevented = 0 in 8 of 12 (incl. w/e 4 Jan 2026, 22 Feb, 17 May, 7 Jun, 19 Jul, 18 Oct, 25 Oct, 22 Nov 2026); others 46, 50, 83 and 438 (w/e 7 Dec 2025). W/e 28 Dec 2025: 17 arrived / 0 prevented.",
+    "Met Office inshore waters, North Foreland to Selsey Bill, issued 18:00 UTC 28 Dec 2026: NW 3-5 backing W/SW 4-6, strong wind warning; issued 00:01 UTC 29 Dec: W/SW 4-6 increasing 6-7, then SW 6-7 perhaps gale 8 on 30 Dec, sea becoming rough.",
+    "Shipping forecast 05:05 UTC 29 Dec 2026: Dover W 4-6 backing SW 5-7, possible gale 8; new low 'Bailey' 979 hPa.",
+    "Met Office Dover Harbour forecast (29 Dec 2026): max gusts 38/41/32/41/33/26 mph for 29 Dec-3 Jan; sustained 15-18 mph on 2-3 Jan - no evident crossing window in the target week."
+   ],
+   "percentiles": [
+    {
+     "percentile": 1,
+     "value": 0.05
+    },
+    {
+     "percentile": 5,
+     "value": 0.25
+    },
+    {
+     "percentile": 10,
+     "value": 0.5
+    },
+    {
+     "percentile": 20,
+     "value": 1.0
+    },
+    {
+     "percentile": 30,
+     "value": 1.5
+    },
+    {
+     "percentile": 40,
+     "value": 2.0
+    },
+    {
+     "percentile": 50,
+     "value": 2.5
+    },
+    {
+     "percentile": 60,
+     "value": 3.0
+    },
+    {
+     "percentile": 70,
+     "value": 40
+    },
+    {
+     "percentile": 80,
+     "value": 75
+    },
+    {
+     "percentile": 90,
+     "value": 180
+    },
+    {
+     "percentile": 95,
+     "value": 380
+    },
+    {
+     "percentile": 99,
+     "value": 900
+    }
+   ],
+   "rationale": "Resolution: 'migrants prevented' for week ending 3 Jan 2027 (Mon 28 Dec-Sun 3 Jan) as first published in the Home Office weekly summary due 8 Jan 2027.\n\nThree numbers: latest published value 463 (week ending 13 Dec 2026); weeks ending 20 and 27 Dec are unpublished but had zero UK arrivals; week-to-week this figure swings from 0 to 1,500+, driven almost entirely by whether weather allows launch attempts.\n\nBase rate: in the 12 zero-arrival weeks from Dec 2025 to Dec 2026, preventions were exactly 0 in 8, 46-83 in 3, and 438 once. Low-arrival weeks (1-100 arrivals) gave 0, 25, 92, 140, 276. The comparable week last year (w/e 4 Jan 2026) was 0/0, and w/e 28 Dec 2025 was 17/0.\n\nDecisive evidence: weather. Arrivals were zero through 27 Dec. Monday 28 Dec had NW force 3-5 with a strong wind warning (poor/marginal); 29-30 Dec bring force 6-7, possibly gale 8 (low 'Bailey'); Dover gusts 32-41 mph through 1 Jan and sustained ~16 mph winds on 2-3 Jan. I put roughly 85-88% on a zero-arrival week. Conditional on that and on solidly bad weather plus a holiday week, I put about 70% on a reported 0, giving about 60-63% overall at exactly 0 (the near-zero percentiles through the 60th represent a point mass at 0). The remainder is small beach interceptions (40-100) and a tail for a late-week window after a 3.5-week backlog, when attempts and preventions can be large (1,578 in w/e 1 Nov 2026 after a hiatus; 438 with zero arrivals in Dec 2025).\n\nNot found: the 28 Dec daily figure (not yet published), the weeks ending 20/27 Dec preventions, and the full ODS history (the ODS asset and the datahub CSV were blocked; history taken from boatwatch.uk and the question text).\n\nWould change my mind: arrivals reported for 28 Dec, a forecast calm window on 2-3 Jan, or large preventions in the w/e 20 or 27 Dec releases despite zero arrivals.",
+   "sources": [
+    "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats/weekly-summary-of-small-boat-arrivals-and-preventions",
+    "https://www.gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats/migrants-detected-crossing-the-english-channel-in-small-boats-last-7-days",
+    "https://gov.uk/government/publications/migrants-detected-crossing-the-english-channel-in-small-boats",
+    "https://boatwatch.uk/weekly",
+    "https://boatwatch.uk/daily",
+    "https://boatwatch.uk/page/about-the-data",
+    "https://www.preparedbritain.co.uk/trackers/small-boats",
+    "https://weather.metoffice.gov.uk/specialist-forecasts/coast-and-sea/inshore-waters-forecast",
+    "https://weather.metoffice.gov.uk/specialist-forecasts/coast-and-sea/print/inshore-waters-forecast",
+    "https://weather.metoffice.gov.uk/forecast/u10fvfm1g",
+    "https://weather.metoffice.gov.uk/forecast/u10fvgptv",
+    "https://tgftp.nws.noaa.gov/data/raw/fp/fpuk71.egrr..txt",
+    "https://marine.meteoconsult.fr/meteo-marine/meteo-abords-du-port/manche/previsions-meteo-calais-289-14.php",
+    "https://uk.news.yahoo.com/more-25-000-migrants-crossed-053000776.html",
+    "https://datahub.io/core/uk-small-boat-arrivals"
+   ]
+  }
+ ]
+}

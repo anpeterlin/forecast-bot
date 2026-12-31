@@ -1,0 +1,87 @@
+{
+ "question_id": 47638,
+ "type": "numeric",
+ "created_at": "2026-12-29T10:57:12Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "percentiles": [
+    {
+     "percentile": 1,
+     "value": 126
+    },
+    {
+     "percentile": 5,
+     "value": 134
+    },
+    {
+     "percentile": 10,
+     "value": 138.5
+    },
+    {
+     "percentile": 20,
+     "value": 144
+    },
+    {
+     "percentile": 30,
+     "value": 148
+    },
+    {
+     "percentile": 40,
+     "value": 151
+    },
+    {
+     "percentile": 50,
+     "value": 154
+    },
+    {
+     "percentile": 60,
+     "value": 157.5
+    },
+    {
+     "percentile": 70,
+     "value": 161.5
+    },
+    {
+     "percentile": 80,
+     "value": 167
+    },
+    {
+     "percentile": 90,
+     "value": 175
+    },
+    {
+     "percentile": 95,
+     "value": 183
+    },
+    {
+     "percentile": 99,
+     "value": 202
+    }
+   ],
+   "rationale": "Resolution: SnowSure's entry dated 2027-01-08 (last reading of that UTC day) for station 54100SF. Both SnowSure URLs and the Province open-data API were blocked by the fetch tool, so I used the upstream Province of Bolzano station page; I have no SnowSure values for 27-28 Dec.\n\nThree anchors: (1) latest value 151 cm; (2) it refers to 29 Dec 08:40 local; (3) typical movement over the 10.6 days left: settlement of roughly 15-25 cm absent new snow, offset by roughly 10-40 cm of retained new snow, net spread about 13 cm (1 sd).\n\nSettlement: 182.1 (25 Dec) -> 168.9 (26 Dec) -> 154 (28 Dec 19:10) -> 151 (29 Dec 08:40), still about 5 cm/day. An exponential fit gives about 130 cm by 8 Jan with no new snow, a log fit about 116, and a density-based estimate 133-139. I use about 133 +/- 6; colder air after 1 Jan slows settling.\n\nNew snow: the Province forecast has precipitation on the night of 30 Dec and on 31 Dec (snow line 800-1000 m), a fast front Friday night, light snow on the main ridge on 2 Jan, and an uncertain snowy north-foehn pattern on 3 Jan. Point forecasts at village level give about 9-17 cm on 31 Dec, 12-14 cm on 2-3 Jan and about 15 cm on 6-8 Jan (40-48 cm total). The ECMWF ensemble (PeakVisor) is lower: 35-44 cm median over 29 Dec-11 Jan, so about 30 cm by 8 Jan by my scaling. I take about 33-36 cm new snow as the median; after settling, about 60-65% of it remains as depth on 8 Jan, i.e. about 21 cm. Median is therefore about 154 cm.\n\nTails: low end is fast settlement plus under 10 cm of new snow (about 126-135); high end is 60-90 cm of new snow, especially if it falls on 6-8 Jan (about 185-200).\n\nWhat would change my mind: actual SnowSure readings for 27-29 Dec showing slower or faster settling, or a material shift in the 31 Dec and 2-3 Jan snowfall forecasts.",
+   "key_evidence": [
+    "29 Dec 2026 08:40 local: Province of Bolzano station page shows HS 151 cm at Rein i.T. Tristenboden, air temperature -5.5 C.",
+    "28 Dec 2026 19:10 local: HS 154 cm, so about 3 cm of settling in 13.5 hours; question background gives 182.1 cm (25 Dec) and 168.9 cm (26 Dec).",
+    "Neighbouring stations are settling at similar rates: Pfunders Stutzenalm 124.5 (26 Dec) -> 113 (28 Dec) -> 107 (29 Dec); Weissenbach Fadner Alm 119 -> 109 -> 104.",
+    "Province forecast issued 29 Dec 11:30: high pressure 29 Dec; precipitation night of 30 Dec and on 31 Dec with snow line 800-1000 m; fast front Friday night; light snow on main ridge 2 Jan; uncertain snowy north-foehn pattern 3 Jan.",
+    "PeakVisor ECMWF ensemble (29 Dec, window 29 Dec-11 Jan): Upper Ahr Valley median 44 cm (1-in-10 run 69 cm, 38% chance of 50 cm+); Durreck Range 35 cm (1-in-10 run 58 cm); second, less certain round 5-8 Jan.",
+    "Village-level point forecasts (29 Dec): snow-forecast.com about 17 cm on 30-31 Dec and 14 cm on 2-3 Jan at 1835 m; OpenSnow 7 in for 29 Dec-2 Jan and 10 in for 3-7 Jan; schneehoehen.de about 15 mm precipitation 5-8 Jan; cold throughout."
+   ],
+   "sources": [
+    "https://weather.province.bz.it/en/weather-stations-mountain/54100SF",
+    "https://weather.province.bz.it/en/weather-stations-mountain",
+    "https://wetter.provinz.bz.it/de/suedtirolwetter",
+    "https://weather.province.bz.it/en/mountain-weather",
+    "https://static-wetter.provinz.bz.it/web-data/pdf-forecast/bulletin-de.pdf",
+    "https://peakvisor.com/snow-report/south-tyrol",
+    "https://peakvisor.com/de/snow-report/south-tyrol",
+    "https://www.snow-forecast.com/resorts/Rein-in-Taufers/snow-report",
+    "https://se.snow-forecast.com/resorts/Rein-in-Taufers/6day/top",
+    "https://opensnow.com/location/itreinintaufers/snow-summary",
+    "https://www.schneehoehen.de/skigebiete/wetter/rein-in-taufers-39032",
+    "https://nachrichten.jetzt/2026/12/tirol-koennte-zu-silvester-ab-800-metern-10-bis-15-cm-neuschnee-bekommen/"
+   ]
+  }
+ ]
+}

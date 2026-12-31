@@ -19,7 +19,7 @@ from __future__ import annotations
 import json
 import math
 import os
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Iterable, Sequence
 
@@ -128,6 +128,20 @@ def close_out(ledger: dict[str, Any], now: datetime) -> list[tuple[int, dict[str
             entry["status"] = MISSED
             missed.append((int(qid), entry))
     return missed
+
+
+def season_quiet(ledger: dict[str, Any], now: datetime, not_season: set[str], hours: float) -> bool:
+    """True when the season stopped asking during this credit cycle: the rest of its credit has no season use.
+
+    That is, the latest season question appeared in this cycle and more than `hours` ago. A new cycle with no
+    season question yet is not quiet, because the next season may start any day.
+    `not_season` names the tournaments that do not count (MiniBench, Market Pulse, one-off contests).
+    """
+    seen = [
+        when for entry in (ledger.get("questions") or {}).values()
+        if str(entry.get("tournament")).lower() not in not_season and (when := _time(entry.get("first_seen"))) is not None
+    ]
+    return bool(seen) and cycle_bounds(now)[0] <= max(seen) <= now - timedelta(hours=hours)
 
 
 # ------------------------------------------------------------------------------ last-resort forecasts
@@ -318,10 +332,10 @@ def _mean(values: Iterable[float]) -> float | None:
     return round(sum(values) / len(values), 2) if values else None
 
 
-def fallback_plan(ledger: dict[str, Any], now: datetime, skip: Iterable[Any] = ()) -> dict[str, Any]:
+def fallback_plan(ledger: dict[str, Any], now: datetime, skip: Iterable[Any] = (), look: budget.Outlook | None = None) -> dict[str, Any]:
     """Where the fallback stands: how often the sessions failed lately and what a last resort gets now."""
     _, end = cycle_bounds(now)
-    look = budget.outlook(ledger, now, end, skip=skip)
+    look = look or budget.outlook(ledger, now, end, skip=skip)
     left = API_MONTHLY_USD - api_cycle_spend(ledger, now)["total_usd"]
     plans = {}
     for label, tournament in (("minibench", budget.MINIBENCH), ("season", "season")):
@@ -338,10 +352,11 @@ def fallback_plan(ledger: dict[str, Any], now: datetime, skip: Iterable[Any] = (
     }
 
 
-def summarise(ledger: dict[str, Any], now: datetime, skip: Iterable[Any] = ()) -> dict[str, Any]:
+def summarise(ledger: dict[str, Any], now: datetime, skip: Iterable[Any] = (), look: budget.Outlook | None = None) -> dict[str, Any]:
     """Totals over the ledger. Everything here is recomputed from the entries each time.
 
     `skip` names the tournaments whose forecasts are refreshed; the fallback does not serve them.
+    `look` is the credit outlook the job worked out, when it has one.
     """
     entries = list(ledger["questions"].values())
     by_status: dict[str, int] = {}
@@ -373,7 +388,7 @@ def summarise(ledger: dict[str, Any], now: datetime, skip: Iterable[Any] = ()) -
     if attempts or ledger.get("api_extra"):
         out["api_credit"] = api_cycle_spend(ledger, now)
         try:
-            out["fallback"] = fallback_plan(ledger, now, skip)
+            out["fallback"] = fallback_plan(ledger, now, skip, look)
         except Exception:  # a notice only: never lose the scorecard over it
             pass
     kinds: dict[str, Any] = {}
@@ -470,6 +485,7 @@ def scorecard_text(summary: dict[str, Any]) -> str:
         lines.append(
             f"- Fallback: the sessions failed on about {plan['share_sessions_failed_recently']:.0%} of recent questions"
             + (" and look to be down now" if plan.get("sessions_down_now") else "")
+            + (" (the season is quiet, so only MiniBench is planned for)" if plan.get("season_quiet") else "")
             + f"; about {plan['last_resorts_expected_this_cycle']:.0f} more last resorts are expected this cycle; ${plan['held_for_last_resorts_usd']:.2f} "
             f"of the ${plan['credit_left_usd']:.2f} left is held for them. A last resort now gets: MiniBench {gets.get('minibench')}, season {gets.get('season')}."
         )

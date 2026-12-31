@@ -136,7 +136,8 @@ Variables (same page → Variables tab), all optional:
 | `FB_RESCUE_MIN_MINUTES` | `8` | With fewer minutes left than this a question is not started |
 | `FB_RESCUE_MAX_PER_RUN`, `FB_RESCUE_CONCURRENCY` | `8`, `4` | Most last resorts started in one run, and how many are researched side by side |
 | `FB_RESCUE_MAX_ATTEMPTS` | `2` | Paid tries on one question that may fail before it is left |
-| `FB_RESCUE_DAILY_USD` | `40` | A stop against a fault that keeps spending; the size of each forecast is set by `forecaster/budget.py` |
+| `FB_RESCUE_DAILY_USD` | `45` | A stop against a fault that keeps spending; the size of each forecast is set by `forecaster/budget.py` |
+| `FB_SEASON_QUIET_HOURS`, `FB_API_QUIET_HOLD_USD` | `72`, `30` | Between seasons: after this many hours with no season question in a cycle, MiniBench questions get extra passes down to the hold kept for last resorts (at most this much) |
 | `FB_BUDGET_SEASON_WEIGHT` | `2` | A season question may cost this many MiniBench questions |
 | `FB_BUDGET_MIN_SHARE` | `0.15` | The smallest share of questions the plan assumes the sessions will fail to answer |
 | `FB_BUDGET_HALF_LIFE_DAYS` | `3` | How fast a past outage stops counting |

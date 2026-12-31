@@ -1,0 +1,49 @@
+{
+ "question_id": 47633,
+ "type": "multiple_choice",
+ "created_at": "2026-12-29T07:00:56Z",
+ "written_by": "scheduled research session",
+ "passes": [
+  {
+   "options": [
+    {
+     "option": "Final",
+     "probability_percent": 9
+    },
+    {
+     "option": "Last Call",
+     "probability_percent": 87
+    },
+    {
+     "option": "Review",
+     "probability_percent": 2.5
+    },
+    {
+     "option": "Any other status, or EIP-8560 no longer listed on eips.ethereum.org",
+     "probability_percent": 1.5
+    }
+   ],
+   "rationale": "Resolution: the `status:` value in EIPS/eip-8560.md on master at 12:00 UTC on 9 Jan 2027. Today it is Last Call (deadline 2027-01-06); the last change to the file was 23 Dec. Nothing changes the status automatically, so Final needs someone to open a status PR and an editor to approve it, all between roughly 6 Jan and noon on 9 Jan (a Saturday).\n\nBase rate: the eips.ethereum.org Core list shows about 17 Glamsterdam EIPs (7732, 7928, 7708, 8037 and others) still in Last Call with a 2026-11-01 deadline, eight weeks overdue. EIP-7523 and EIP-7610 have sat in Last Call since 2024. The working convention is that fork EIPs go Final only after mainnet activation, usually in a batch. EIP-8560 is now listed in EIP-7773 as a Glamsterdam EIP, so the natural path is batch finalisation after Gloas on 26 Jan.\n\nThe author's motive for Last Call was to satisfy the EIP-7773 listing requirement, not to reach Final. That need is met, and nothing forces Final until EIP-7773 itself goes Final after the fork. I found no mention of a planned Final PR in PR #13006 or the EF post-quantum tracker.\n\nCase for Final: the pause goes live on mainnet on 7 Jan 06:27 UTC, about 53 hours before the cutoff. The author is fast and process-aware (Draft to Last Call in a week), and editor approval took about a day last time. A prompt PR on 6–7 Jan could merge in time. I put about 15–20% on a PR being opened in the window and about 60% on it merging in time, so about 9%.\n\nReview and other: a normative change (PR #13022) was already merged during Last Call without a status change, so a revert to Review is unlikely even if epochs shift. Client readiness is good, so withdrawal or delay is remote.\n\nGaps: I could not read the file's commit history, the EIP-7773 page or PR #13023 directly (fetch blocked or rate-limited by the fetch service); current status comes from the rendered EIP page and the EF tracker. I found no prediction market on this.\n\nWhat would change my mind: an open \"Move to Final\" PR for EIP-8560, or a batch PR finalising Glamsterdam EIPs before the fork.",
+   "key_evidence": [
+    "29 Dec 2026: eips.ethereum.org/EIPS/eip-8560 shows Status Last Call, Last Call Deadline 2027-01-06; mainnet activation epoch 501248 (7 Jan 2027 06:27:35 UTC).",
+    "29 Dec 2026: the eips.ethereum.org Core list shows about 17 Glamsterdam EIPs (7732, 7928, 7708 and others) still in Last Call with a 2026-11-01 deadline, eight weeks overdue; EIP-7523 and EIP-7610 have been in Last Call since 2024.",
+    "22–23 Dec 2026: PR #13006 (Draft to Last Call) says the move was made so EIP-8560 can be listed in EIP-7773; the author first aligned the deadline with EIP-7773's, then set 2027-01-06; editor jochem-brouwer approved about a day after opening; no mention of Final.",
+    "28 Dec 2026 15:31 UTC: PR #13023 merged, adding EIP-8560 to EIP-7773's Scheduled for Inclusion list, so the stated purpose of Last Call is met (per the EF pq-website sync PR #170).",
+    "28 Dec 2026: the EF post-quantum tracker says EIP-8560 was last changed 23 Dec, remains in Last Call, and mentions no Final PR.",
+    "25–28 Dec 2026: Lighthouse v9.0.0, Lodestar v2.1.1, Teku 26.12.1 and Nimbus v26.12.1 are released with the pause; Caplin and Grandine have merged support, so a delay or normative change is unlikely."
+   ],
+   "sources": [
+    "https://eips.ethereum.org/EIPS/eip-8560",
+    "https://eips.ethereum.org/core",
+    "https://eips.ethereum.org/EIPS/eip-7928",
+    "https://github.com/ethereum/EIPs/pull/13006",
+    "https://github.com/ethereum/pq-website/pull/170",
+    "https://pq.ethereum.org/briefs/eip8560/",
+    "https://cryptoslate.com/ethereum-plans-to-suspend-a-key-staking-penalty-in-its-jan-26-upgrade/",
+    "https://www.ad-hoc-news.de/boerse/news/marktberichte/ethereum-price-eip-8560-enters-last-call-before-gloas/70698766",
+    "https://www.tradingview.com/news/coindar:b059b9c68094b:0-ethereum-to-activate-eip-8560-soft-fork-on-january-7/",
+    "https://github.com/ethereum/EIPs/blob/master/EIPS/eip-7607.md/"
+   ]
+  }
+ ]
+}
