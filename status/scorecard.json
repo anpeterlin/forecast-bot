@@ -41,7 +41,7 @@
   "missed": 26,
   "posted": 57
  },
- "checked": "2026-12-30T20:30:18+00:00",
+ "checked": "2026-12-31T02:32:14+00:00",
  "closed_answered": 57,
  "closed_questions": 83,
  "coverage_percent": 68.7,
@@ -137,10 +137,10 @@
    "name": "Animal Futures Tournament",
    "prize_pool_usd": 3400.0,
    "questions": 21,
-   "share_of_window_gone": 0.52
+   "share_of_window_gone": 0.53
   }
  ],
  "questions_seen": 83,
  "resolved_and_scored": 3,
- "updated": "2026-12-30T20:30:18+00:00"
+ "updated": "2026-12-31T02:32:14+00:00"
 }
