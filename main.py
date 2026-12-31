@@ -131,6 +131,12 @@ RESCUE_MINIBENCH_SEARCHES = int(os.getenv("FB_RESCUE_MINIBENCH_SEARCHES", "5") o
 RESCUE_MINIBENCH_FETCHES = int(os.getenv("FB_RESCUE_MINIBENCH_FETCHES", "3") or 3)
 RESCUE_MINIBENCH_FETCH_TOKENS = int(os.getenv("FB_RESCUE_MINIBENCH_FETCH_TOKENS", "8000") or 8000)
 RESCUE_MINIBENCH_CYCLE_USD = float(os.getenv("FB_RESCUE_MINIBENCH_CYCLE_USD", "50") or 50)
+# Between seasons no season question will need the credit, and what is not used by the 25th expires.
+# Once none has appeared for FB_SEASON_QUIET_HOURS, MiniBench gets one extra pass a question until only
+# FB_API_QUIET_HOLD_USD is left, and its last resorts may use the whole credit.
+SEASON_QUIET_HOURS = float(os.getenv("FB_SEASON_QUIET_HOURS", "72") or 72)
+QUIET_HOLD_USD = float(os.getenv("FB_API_QUIET_HOLD_USD", "30") or 30)
+QUIET_DAILY_USD = float(os.getenv("FB_RESCUE_QUIET_DAILY_USD", "45") or 45)
 # The Claude plan's included API credit renews each cycle and what is unused is lost, so the job
 # spends it on purpose: besides last-resort forecasts it adds passes of its own to forecasts the
 # research sessions wrote, paced so the whole credit is used by the end of the cycle
@@ -748,7 +754,7 @@ def run_committed(
     rescued: dict[int, dict[str, Any]] = {}
     if not test and bool(getattr(bot, "publish_reports_to_metaculus", True)):
         try:  # a failed last resort must never cost the queue or the record
-            rescued = run_rescues(open_questions, posted, refresh, now)
+            rescued = run_rescues(open_questions, posted, refresh, now, one_off)
         except Exception as e:
             print(f"::warning title=Last-resort forecast failed::{type(e).__name__}: {str(e)[:200]}")
         posted |= set(rescued)
@@ -920,6 +926,7 @@ def run_extra_passes(
     cfg = api_pass.ApiConfig()
     cfg = __import__("dataclasses").replace(cfg, deadline_s=min(cfg.deadline_s, EXTRA_PASS_SECONDS))
     added = started = 0
+    quiet = record.season_quiet(ledger, now, {"minibench"} | {str(t).lower() for t in refresh | one_off}, SEASON_QUIET_HOURS)
     for tournament_id, q, stale_since in open_questions:
         qid = int(q.id_of_question or 0)
         if qid not in waiting or started >= EXTRA_MAX_PER_RUN:
@@ -927,9 +934,12 @@ def run_extra_passes(
         clock = datetime.now(timezone.utc)
         if (clock - began).total_seconds() > EXTRA_RUN_SECONDS:
             break
-        tier = extra_tier(record.api_cycle_spend(ledger, clock)["total_usd"], clock, start, end, record.API_MONTHLY_USD, API_RESERVE_USD)
+        spent = record.api_cycle_spend(ledger, clock)["total_usd"]
+        tier = extra_tier(spent, clock, start, end, record.API_MONTHLY_USD, API_RESERVE_USD)
+        if quiet and str(tournament_id).lower() == "minibench" and spent < record.API_MONTHLY_USD - QUIET_HOLD_USD:
+            tier = 2  # one pass on every MiniBench question rather than two on the first few
         if tier == 0:
-            break
+            continue
         path = committed.forecast_path(qid)
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
@@ -1036,6 +1046,7 @@ def run_rescues(
     posted: set[int],
     refresh: set[Any],
     now: datetime,
+    one_off: set[Any] | None = None,
 ) -> dict[int, dict[str, Any]]:
     """Forecast, from inside the job, the questions about to close with no forecast. Returns the ones posted, by id.
 
@@ -1062,6 +1073,10 @@ def run_rescues(
     ledger = record.load()
     done: dict[int, dict[str, Any]] = {}
     taken = 0
+    others = {"minibench"} | {str(t).lower() for t in refresh | (one_off or set())}
+    quiet = record.season_quiet(ledger, now, others, SEASON_QUIET_HOURS)
+    daily_limit = max(RESCUE_DAILY_USD, QUIET_DAILY_USD) if quiet else RESCUE_DAILY_USD
+    ceiling = record.API_MONTHLY_USD if quiet else RESCUE_MINIBENCH_CYCLE_USD
     for _, q, kind, minibench in sorted(candidates, key=lambda c: c[0]):
         if taken >= RESCUE_MAX_PER_RUN:
             break
@@ -1069,10 +1084,10 @@ def run_rescues(
         clock = datetime.now(timezone.utc)
         day, month = record.rescue_spend(ledger, clock)
         cycle = record.api_cycle_spend(ledger, clock)["total_usd"]
-        if day >= RESCUE_DAILY_USD or month >= RESCUE_MONTHLY_USD or cycle >= record.API_MONTHLY_USD:
+        if day >= daily_limit or month >= RESCUE_MONTHLY_USD or cycle >= record.API_MONTHLY_USD:
             print(f"::warning title=Last-resort budget reached::Estimated spend is ${day:.2f} today and ${month:.2f} this month; question {qid} is left unanswered.")
             break
-        if minibench and cycle >= RESCUE_MINIBENCH_CYCLE_USD:
+        if minibench and cycle >= ceiling:
             print(f"::warning title=MiniBench last-resort ceiling::Estimated API spend is ${cycle:.2f} this cycle; MiniBench question {qid} is left, the rest of the credit is for the season.")
             continue
         left = minutes_left(q, clock) or 0.0
