@@ -11,6 +11,18 @@
  "baseline_points_by_type": {
   "binary": {
    "all_first_passes_pooled": -28.23,
+   "by_outcome": {
+    "no": {
+     "count": 1,
+     "mean_p_yes": 0.6,
+     "posted": -31.0
+    },
+    "yes": {
+     "count": 2,
+     "mean_p_yes": 0.48,
+     "posted": -26.85
+    }
+   },
    "calibration": [
     {
      "count": 1,
@@ -35,16 +47,41 @@
    "first_two_pooled": -25.47,
    "posted": -28.23,
    "single_pass": -28.93
+  },
+  "numeric": {
+   "all_first_passes_pooled": 30.4,
+   "count": 2,
+   "first_two_pooled": 20.9,
+   "posted": 30.3,
+   "result_inside_10_to_90": "1 of 2 (well calibrated: about 80%)",
+   "result_inside_1_to_99": "2 of 2 (well calibrated: about 98%)",
+   "single_pass": 29.19
   }
  },
  "by_status": {
   "missed": 26,
   "posted": 57
  },
- "checked": "2026-12-31T08:50:29+00:00",
+ "checked": "2026-12-31T14:50:47+00:00",
  "closed_answered": 57,
  "closed_questions": 83,
  "coverage_percent": 68.7,
+ "fallback": {
+  "a_last_resort_gets": {
+   "minibench": "1 standard (about $0.60)",
+   "season": "1 full (about $0.80)"
+  },
+  "cost_per_pass_usd": {
+   "full": 0.8,
+   "lean": 0.45,
+   "standard": 0.6
+  },
+  "credit_left_usd": 79.73,
+  "held_for_last_resorts_usd": 67.15,
+  "last_resorts_expected_this_cycle": 111.9,
+  "sessions_down_now": false,
+  "share_sessions_failed_recently": 0.3722
+ },
  "last_resort": {
   "attempts": 4,
   "estimated_usd_in_all": 16.94,
@@ -53,39 +90,39 @@
  },
  "metaculus_scores": {
   "baseline_score": {
-   "count": 3,
-   "mean": -17.92,
-   "sum": -53.8
+   "count": 5,
+   "mean": -4.66,
+   "sum": -23.3
   },
   "coverage": {
-   "count": 3,
-   "mean": 0.65,
-   "sum": 2.0
+   "count": 5,
+   "mean": 0.59,
+   "sum": 3.0
   },
   "peer_score": {
-   "count": 3,
-   "mean": 0.03,
-   "sum": 0.1
+   "count": 5,
+   "mean": 4.3,
+   "sum": 21.5
   },
   "relative_legacy_score": {
-   "count": 3,
-   "mean": -0.07,
-   "sum": -0.2
+   "count": 5,
+   "mean": 0.03,
+   "sum": 0.2
   },
   "spot_baseline_score": {
-   "count": 3,
-   "mean": -28.24,
-   "sum": -84.7
+   "count": 5,
+   "mean": -2.72,
+   "sum": -13.6
   },
   "spot_peer_score": {
-   "count": 3,
-   "mean": -0.45,
-   "sum": -1.4
+   "count": 5,
+   "mean": 6.85,
+   "sum": 34.3
   },
   "weighted_coverage": {
-   "count": 3,
-   "mean": 0.65,
-   "sum": 2.0
+   "count": 5,
+   "mean": 0.59,
+   "sum": 3.0
   }
  },
  "minutes_from_open_to_posted": {
@@ -141,6 +178,6 @@
   }
  ],
  "questions_seen": 83,
- "resolved_and_scored": 3,
- "updated": "2026-12-31T08:50:29+00:00"
+ "resolved_and_scored": 5,
+ "updated": "2026-12-31T14:50:47+00:00"
 }

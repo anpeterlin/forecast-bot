@@ -1,6 +1,6 @@
 # Scorecard
 
-Written by the posting job. Last updated 2026-12-31T08:50:29+00:00.
+Written by the posting job. Last updated 2026-12-31T14:50:47+00:00.
 
 ## Coverage
 
@@ -10,6 +10,7 @@ Written by the posting job. Last updated 2026-12-31T08:50:29+00:00.
 - Minutes from a question opening to its forecast being posted: mean 71.4, worst 157.0
 - Last-resort forecasts (the job's own, when no research session answered in time): 4 posted in 4 attempts; estimated API cost $16.94 this month, $16.94 in all
 - API credit, cycle 2026-12-25 to 2027-01-25: estimated $20.27 of $100 used ($3.33 on 2 extra passes, $16.94 on last-resort forecasts)
+- Fallback: the sessions failed on about 37% of recent questions; about 112 more last resorts are expected this cycle; $67.15 of the $79.73 left is held for them. A last resort now gets: MiniBench 1 standard (about $0.60), season 1 full (about $0.80).
 
 ## Scores on resolved questions
 
@@ -19,6 +20,11 @@ second looks help; the tournament itself ranks on peer scores, shown further dow
 | Type | Resolved | Posted | One pass alone | First two pooled | First passes pooled |
 |---|---|---|---|---|---|
 | binary | 3 | -28.23 | -28.93 | -25.47 | -28.23 |
+| numeric | 2 | 30.3 | 29.19 | 20.9 | 30.4 |
+
+Yes/no questions that resolved Yes: 2, mean posted 48% Yes, mean score -26.85.
+
+Yes/no questions that resolved No: 1, mean posted 60% Yes, mean score -31.0.
 
 Posted between 10% and 30%: 1 questions, mean posted 24%, resolved Yes 100%.
 
@@ -26,17 +32,21 @@ Posted between 30% and 70%: 1 questions, mean posted 60%, resolved Yes 0%.
 
 Posted between 70% and 90%: 1 questions, mean posted 72%, resolved Yes 100%.
 
+numeric, result inside 10 to 90: 1 of 2 (well calibrated: about 80%)
+
+numeric, result inside 1 to 99: 2 of 2 (well calibrated: about 98%)
+
 ## Scores from Metaculus
 
 | Score | Questions | Mean | Sum |
 |---|---|---|---|
-| baseline_score | 3 | -17.92 | -53.8 |
-| coverage | 3 | 0.65 | 2.0 |
-| peer_score | 3 | 0.03 | 0.1 |
-| relative_legacy_score | 3 | -0.07 | -0.2 |
-| spot_baseline_score | 3 | -28.24 | -84.7 |
-| spot_peer_score | 3 | -0.45 | -1.4 |
-| weighted_coverage | 3 | 0.65 | 2.0 |
+| baseline_score | 5 | -4.66 | -23.3 |
+| coverage | 5 | 0.59 | 3.0 |
+| peer_score | 5 | 4.3 | 21.5 |
+| relative_legacy_score | 5 | 0.03 | 0.2 |
+| spot_baseline_score | 5 | -2.72 | -13.6 |
+| spot_peer_score | 5 | 6.85 | 34.3 |
+| weighted_coverage | 5 | 0.59 | 3.0 |
 
 ## Prize tournaments the bot is not in
 

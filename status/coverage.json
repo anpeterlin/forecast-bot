@@ -339,6 +339,8 @@
    "open_time": "2026-12-25T00:00:00+00:00",
    "post_id": 47255,
    "rebuilt_from_history": true,
+   "resolution": "None",
+   "resolved_at": "2026-12-31T14:05:00+00:00",
    "status": "missed",
    "title": "How many entries into Romania by Ukrainian citizens will the Romanian Border Police record on December 29, 2026?",
    "tournament": "33121",
@@ -353,6 +355,29 @@
    "post_id": 47256,
    "posted_at": "2026-12-25T12:58:34+00:00",
    "rebuilt_from_history": true,
+   "resolution": "33.11",
+   "resolved_at": "2026-12-31T14:01:00+00:00",
+   "score": {
+    "cumulative": 0.0903,
+    "first_pool": 15.9,
+    "first_two": -3.4,
+    "metaculus": {
+     "baseline_score": 14.14,
+     "coverage": 0.68,
+     "peer_score": 19.07,
+     "relative_legacy_score": 0.31,
+     "spot_baseline_score": 20.95,
+     "spot_peer_score": 28.42,
+     "weighted_coverage": 0.68
+    },
+    "passes": [
+     -29.1,
+     13.5,
+     40.7
+    ],
+    "pool_cumulative": 0.0887,
+    "posted": 15.7
+   },
    "status": "posted",
    "title": "What will voter turnout be in the first round of Serbia’s December 2026 presidential election?",
    "tournament": "33121",
@@ -394,7 +419,31 @@
    "passes": 4,
    "post_id": 47259,
    "posted_at": "2026-12-26T04:59:19+00:00",
+   "resolution": "73.6",
    "resolve_time": "2026-12-31T00:00:00+00:00",
+   "resolved_at": "2026-12-31T14:21:00+00:00",
+   "score": {
+    "cumulative": 0.2191,
+    "first_pool": 44.9,
+    "first_two": 45.2,
+    "metaculus": {
+     "baseline_score": 16.31,
+     "coverage": 0.32,
+     "peer_score": 2.35,
+     "relative_legacy_score": 0.05,
+     "spot_baseline_score": 50.18,
+     "spot_peer_score": 7.2,
+     "weighted_coverage": 0.32
+    },
+    "passes": [
+     41.3,
+     48.9,
+     47.7,
+     41.3
+    ],
+    "pool_cumulative": 0.2191,
+    "posted": 44.9
+   },
    "status": "posted",
    "title": "What will South Korea's Manufacturing Average Capacity Utilization Rate be for November 2026, as first published by the Ministry of Data and Statistics?",
    "tournament": "33121",
