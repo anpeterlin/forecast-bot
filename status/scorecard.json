@@ -10,12 +10,12 @@
  },
  "baseline_points_by_type": {
   "binary": {
-   "all_first_passes_pooled": -28.23,
+   "all_first_passes_pooled": 2.63,
    "by_outcome": {
     "no": {
-     "count": 1,
-     "mean_p_yes": 0.6,
-     "posted": -31.0
+     "count": 2,
+     "mean_p_yes": 0.31,
+     "posted": 32.1
     },
     "yes": {
      "count": 2,
@@ -24,6 +24,12 @@
     }
    },
    "calibration": [
+    {
+     "count": 1,
+     "mean_posted": 0.033,
+     "posted_between": "0% and 10%",
+     "share_yes": 0.0
+    },
     {
      "count": 1,
      "mean_posted": 0.24,
@@ -43,26 +49,26 @@
      "share_yes": 1.0
     }
    ],
-   "count": 3,
-   "first_two_pooled": -25.47,
-   "posted": -28.23,
-   "single_pass": -28.93
+   "count": 4,
+   "first_two_pooled": 4.8,
+   "posted": 2.63,
+   "single_pass": 2.08
   },
   "numeric": {
-   "all_first_passes_pooled": 30.4,
-   "count": 2,
-   "first_two_pooled": 20.9,
-   "posted": 30.3,
-   "result_inside_10_to_90": "1 of 2 (well calibrated: about 80%)",
-   "result_inside_1_to_99": "2 of 2 (well calibrated: about 98%)",
-   "single_pass": 29.19
+   "all_first_passes_pooled": 45.3,
+   "count": 4,
+   "first_two_pooled": 40.77,
+   "posted": 45.28,
+   "result_inside_10_to_90": "3 of 4 (well calibrated: about 80%)",
+   "result_inside_1_to_99": "4 of 4 (well calibrated: about 98%)",
+   "single_pass": 44.42
   }
  },
  "by_status": {
   "missed": 26,
   "posted": 57
  },
- "checked": "2026-12-31T14:50:47+00:00",
+ "checked": "2026-12-31T21:12:41+00:00",
  "closed_answered": 57,
  "closed_questions": 83,
  "coverage_percent": 68.7,
@@ -77,10 +83,10 @@
    "standard": 0.6
   },
   "credit_left_usd": 79.73,
-  "held_for_last_resorts_usd": 67.15,
-  "last_resorts_expected_this_cycle": 111.9,
+  "held_for_last_resorts_usd": 64.36,
+  "last_resorts_expected_this_cycle": 107.3,
   "sessions_down_now": false,
-  "share_sessions_failed_recently": 0.3722
+  "share_sessions_failed_recently": 0.3718
  },
  "last_resort": {
   "attempts": 4,
@@ -90,39 +96,39 @@
  },
  "metaculus_scores": {
   "baseline_score": {
-   "count": 5,
-   "mean": -4.66,
-   "sum": -23.3
+   "count": 8,
+   "mean": 16.6,
+   "sum": 132.8
   },
   "coverage": {
-   "count": 5,
-   "mean": 0.59,
-   "sum": 3.0
+   "count": 8,
+   "mean": 0.63,
+   "sum": 5.0
   },
   "peer_score": {
-   "count": 5,
-   "mean": 4.3,
-   "sum": 21.5
+   "count": 8,
+   "mean": 6.77,
+   "sum": 54.2
   },
   "relative_legacy_score": {
-   "count": 5,
-   "mean": 0.03,
-   "sum": 0.2
+   "count": 8,
+   "mean": 0.08,
+   "sum": 0.7
   },
   "spot_baseline_score": {
-   "count": 5,
-   "mean": -2.72,
-   "sum": -13.6
+   "count": 8,
+   "mean": 26.58,
+   "sum": 212.7
   },
   "spot_peer_score": {
-   "count": 5,
-   "mean": 6.85,
-   "sum": 34.3
+   "count": 8,
+   "mean": 10.27,
+   "sum": 82.2
   },
   "weighted_coverage": {
-   "count": 5,
-   "mean": 0.59,
-   "sum": 3.0
+   "count": 8,
+   "mean": 0.63,
+   "sum": 5.0
   }
  },
  "minutes_from_open_to_posted": {
@@ -178,6 +184,6 @@
   }
  ],
  "questions_seen": 83,
- "resolved_and_scored": 5,
- "updated": "2026-12-31T14:50:47+00:00"
+ "resolved_and_scored": 8,
+ "updated": "2026-12-31T21:12:41+00:00"
 }

@@ -301,6 +301,29 @@
    "post_id": 47252,
    "posted_at": "2026-12-24T15:55:20+00:00",
    "rebuilt_from_history": true,
+   "resolution": "324.71",
+   "resolved_at": "2026-12-31T16:32:00+00:00",
+   "score": {
+    "cumulative": 0.2034,
+    "first_pool": 63.7,
+    "first_two": 63.4,
+    "metaculus": {
+     "baseline_score": 47.89,
+     "coverage": 0.69,
+     "peer_score": 12.88,
+     "relative_legacy_score": 0.33,
+     "spot_baseline_score": 69.1,
+     "spot_peer_score": 18.87,
+     "weighted_coverage": 0.69
+    },
+    "passes": [
+     59.7,
+     66.9,
+     64.3
+    ],
+    "pool_cumulative": 0.2135,
+    "posted": 63.8
+   },
    "status": "posted",
    "title": "What will be the closing price of Praxis Precision Medicines (NASDAQ: PRAX) stock on December 29, 2026?",
    "tournament": "33121",
@@ -405,7 +428,31 @@
    "passes": 3,
    "post_id": 47258,
    "posted_at": "2026-12-25T18:54:55+00:00",
+   "resolution": "no",
    "resolve_time": "2027-01-01T00:00:00+00:00",
+   "resolved_at": "2026-12-31T19:11:00+00:00",
+   "score": {
+    "first_pool": 95.2,
+    "first_two": 95.6,
+    "happened": false,
+    "metaculus": {
+     "baseline_score": 65.98,
+     "coverage": 0.69,
+     "peer_score": 10.66,
+     "relative_legacy_score": 0.06,
+     "spot_baseline_score": 95.15,
+     "spot_peer_score": 15.77,
+     "weighted_coverage": 0.69
+    },
+    "p_yes": 0.033,
+    "passes": [
+     95.6,
+     95.6,
+     94.1
+    ],
+    "pool_p_yes": 0.033,
+    "posted": 95.2
+   },
    "status": "posted",
    "title": "Will South Korea’s National Assembly pass at least 20 bills in the last six days of 2026?",
    "tournament": "33121",
@@ -457,7 +504,31 @@
    "passes": 4,
    "post_id": 47260,
    "posted_at": "2026-12-26T09:56:14+00:00",
+   "resolution": "49.2",
    "resolve_time": "2027-01-02T00:00:00+00:00",
+   "resolved_at": "2026-12-31T19:11:00+00:00",
+   "score": {
+    "cumulative": 0.8408,
+    "first_pool": 56.7,
+    "first_two": 57.9,
+    "metaculus": {
+     "baseline_score": 42.25,
+     "coverage": 0.68,
+     "peer_score": 9.1,
+     "relative_legacy_score": 0.12,
+     "spot_baseline_score": 62.02,
+     "spot_peer_score": 13.26,
+     "weighted_coverage": 0.68
+    },
+    "passes": [
+     57.4,
+     58.3,
+     52.7,
+     58.3
+    ],
+    "pool_cumulative": 0.8408,
+    "posted": 56.7
+   },
    "status": "posted",
    "title": "What labour force participation rate for Saudi nationals will GASTAT report for Q3 2026?",
    "tournament": "33121",
