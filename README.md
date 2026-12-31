@@ -25,7 +25,7 @@ An autonomous forecasting bot for the Metaculus FutureEval bot tournaments
    discrete question with 40 outcomes or fewer, a probability for each outcome. Each pass also
    gives its rationale, key evidence and sources. `tools/check_forecast.py` checks a committed forecast file
    before it is pushed, including that numeric answers are on the question's scale.
-4. **Pooling.** Yes/no forecasts are pooled as the mean of log-odds and clamped to 1%–99%.
+4. **Pooling.** Yes/no forecasts are pooled as the mean of log-odds and clamped to 2%–98%.
    Multiple-choice forecasts get a 0.5% floor per option and are renormalised. Numeric and date
    forecasts are converted to 201-point distributions and averaged point by point, so the pooled
    distribution keeps the probability each pass put on its own answer. The average is posted as it
@@ -54,11 +54,17 @@ An autonomous forecasting bot for the Metaculus FutureEval bot tournaments
 9. **Last resort.** Research sessions share one Claude plan allowance with everything else on the
    account, and when it is used up none of them can work. So if a question has 55 minutes or less
    left and no forecast has been committed for it, and the repository has a Claude API key
-   (`ANTHROPIC_API_KEY`), the job forecasts the question itself: two passes through the Claude API
-   with the same research method, Anthropic's web search and web fetch tools, and the same pooling.
-   The passes are kept in `forecasts/` like any others, and the posted comment says it was a last
-   resort and names the model. Estimated spend stops at a daily and a monthly limit, and the API
-   answers nothing once the account's API credit is used up, so it cannot overspend.
+   (`ANTHROPIC_API_KEY`), the job forecasts the question itself through the Claude API, with the
+   same research method, Anthropic's web search and web fetch tools, and the same pooling. When no
+   session answered the questions that closed most recently, the sessions are taken to be down and
+   the job steps in with 80 minutes left. All the questions in the window are taken, several at a
+   time. What each forecast may cost is worked out by `forecaster/budget.py` from the credit left
+   in the cycle, the number of questions the tournaments have been asking, and the share of them
+   the sessions failed to answer lately: one or two full passes when last resorts are rare, a
+   standard or lean pass (fewer searches and pages) when they are many, so that a question is left
+   unanswered only when the credit itself is used up. The passes are kept in `forecasts/` like any
+   others, and the posted comment says it was a last resort and names the model. The API answers
+   nothing once the account's API credit is used up, so it cannot overspend.
 
 10. **The bot's own record.** The job keeps `status/coverage.json`: every question it has seen, when
    it was queued and posted, and any question that closed with no forecast (also shown as a warning
@@ -111,7 +117,7 @@ Variables (same page → Variables tab), all optional:
 | `FB_EXTRA_RUNS` | `2` | Passes per question of a one-off contest such as ACX |
 | `FB_API_EXTRA` | `true` | The posting job adds passes of its own, through the Claude API, to forecasts the sessions wrote, so the plan's monthly API credit is used and not lost |
 | `FB_API_MONTHLY_USD` / `FB_API_CYCLE_DAY` | `100` / `25` | The credit and the day of the month it renews. Spending is paced evenly over the cycle: one pass per new season question when on pace, more kinds of question and two passes each when behind |
-| `FB_API_RESERVE_USD` | `10` | Held back for last-resort forecasts until the last two days of the cycle |
+| `FB_API_RESERVE_USD` | `10` | Least held back for last-resort forecasts until the last two days of the cycle; the job holds back more when the record says the fallback will need it |
 | `FB_REFRESH_LIMIT` | `10` in the workflow | Most Market Pulse questions to take on at once (`0` = all) |
 | `FB_REFRESH_TOURNAMENT_ID` | (auto) | Force the refreshed tournament ids, comma-separated |
 | `FB_SECOND_LOOK` | `true` | Ask for one more pass when the passes of a question disagree widely |
@@ -125,11 +131,18 @@ Variables (same page → Variables tab), all optional:
 | `FB_SCORE_HOURS` | `6` | How often resolved questions are looked up and scored |
 | `FB_RESCUE` | `true` | Make last-resort forecasts when an API key is set |
 | `FB_RESCUE_MODEL` | `claude-fable-5-2` | Model for last-resort passes |
-| `FB_RESCUE_RUNS` | `2` | Passes per last-resort forecast |
 | `FB_RESCUE_AT_MINUTES` | `55` | A question with this many minutes or fewer left and no forecast is taken on |
-| `FB_RESCUE_DAILY_USD`, `FB_RESCUE_MONTHLY_USD` | `25`, `80` | Estimated spend at which last-resort forecasts stop for the day and the month |
-| `FB_RESCUE_MINIBENCH_RUNS`, `_SEARCHES`, `_FETCHES`, `_FETCH_TOKENS` | `1`, `5`, `3`, `8000` | The cheaper pass used for a MiniBench last resort |
-| `FB_RESCUE_MINIBENCH_CYCLE_USD` | `50` | MiniBench last resorts stop once the cycle's API spend reaches this, leaving the rest for the season |
+| `FB_RESCUE_OUTAGE_AT_MINUTES` | `80` | The same, while no research session is answering |
+| `FB_RESCUE_MIN_MINUTES` | `8` | With fewer minutes left than this a question is not started |
+| `FB_RESCUE_MAX_PER_RUN`, `FB_RESCUE_CONCURRENCY` | `8`, `4` | Most last resorts started in one run, and how many are researched side by side |
+| `FB_RESCUE_MAX_ATTEMPTS` | `2` | Paid tries on one question that may fail before it is left |
+| `FB_RESCUE_DAILY_USD` | `45` | A stop against a fault that keeps spending; the size of each forecast is set by `forecaster/budget.py` |
+| `FB_SEASON_QUIET_HOURS`, `FB_API_QUIET_HOLD_USD` | `72`, `30` | Between seasons: after this many hours with no season question in a cycle, MiniBench questions get extra passes down to the hold kept for last resorts (at most this much) |
+| `FB_BUDGET_SEASON_WEIGHT` | `2` | A season question may cost this many MiniBench questions |
+| `FB_BUDGET_MIN_SHARE` | `0.15` | The smallest share of questions the plan assumes the sessions will fail to answer |
+| `FB_BUDGET_HALF_LIFE_DAYS` | `3` | How fast a past outage stops counting |
+| `FB_API_SEARCH_TOOL`, `FB_API_FETCH_TOOL` | `web_search_20260318`, `web_fetch_20260318` | Tool versions for API passes; a refused request falls back to the first versions |
+| `FB_MIN_PROB`, `FB_MAX_PROB` | `0.02`, `0.98` | No yes/no forecast is posted outside these |
 | `AIB_TOURNAMENT_ID` | (auto) | Force specific tournament ids, comma-separated |
 
 ## Run and test
@@ -153,6 +166,7 @@ The workflow "Check last-resort forecaster" runs that last command with the repo
   `forecaster/second_look.py`: decides when passes disagree and writes the second-look prompt.
   `forecaster/record.py`: the coverage record and the scorecard.
   `forecaster/api_pass.py`: one research pass through the Claude API, for last-resort forecasts.
+  `forecaster/budget.py`: what a last-resort forecast may cost, from the credit left and the record.
 - `queue/`: open questions waiting for a forecast (written by the job). `forecasts/`: forecast files
   (written by research sessions); `forecasts/first/`: the first passes of questions that got a
   second look (moved there by the job). `status/`: the coverage record and scorecard (written by the

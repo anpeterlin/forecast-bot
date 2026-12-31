@@ -235,6 +235,7 @@ def test_resolved_questions_are_scored_per_pass_and_pooled(tmp_path, monkeypatch
     assert len(s["passes"]) == 3 and s["passes"][0] > s["passes"][2]
     assert s["first_pool"] > s["passes"][2] and "first_two" in s and "second_look" not in s
     assert s["metaculus"] == {"spot_peer_score": 12.5, "coverage": 1.0}
+    assert s["pool_p_yes"] == pytest.approx(0.7595, abs=0.0005)        # the passes' own pooled answer, kept apart from what was posted
 
     # a second look: the first passes are in forecasts/first/, the second look in forecasts/
     _write_forecast(tmp_path / "forecasts" / "first", 32, "binary", [{"probability_yes_percent": v, "rationale": "r"} for v in (20, 90)])
@@ -256,6 +257,7 @@ def test_resolved_questions_are_scored_per_pass_and_pooled(tmp_path, monkeypatch
     number.api_json = {"question": {"my_forecasts": {"latest": {"forecast_values": posted}}}}
     s = main.score_question(number)
     assert s["passes"][0] > 50 > 0 > s["passes"][1] and s["posted"] == s["passes"][0] and 0.5 < s["cumulative"] < 0.7
+    assert 0.25 < s["pool_cumulative"] < 0.45 and s["pool_cumulative"] != s["cumulative"]     # where the result fell in the two passes pooled
 
     annulled = BinaryQuestion(question_text="b", id_of_question=35, resolution_string="annulled", api_json={})
     assert main.score_question(annulled) is None
@@ -275,10 +277,12 @@ def test_scorecard_totals_and_text():
     b = s["baseline_points_by_type"]["binary"]
     assert b["count"] == 2 and b["posted"] == 10.0 and b["single_pass"] == 16.0 and b["second_look"]["count"] == 1
     assert b["calibration"][0]["count"] == 2 and b["calibration"][0]["share_yes"] == 0.5
+    assert b["by_outcome"] == {"yes": {"count": 1, "posted": 60.0, "mean_p_yes": 0.8}, "no": {"count": 1, "posted": -40.0, "mean_p_yes": 0.75}}
     assert s["baseline_points_by_type"]["numeric"]["result_inside_10_to_90"].startswith("0 of 1")
     assert s["metaculus_scores"]["spot_peer_score"] == {"count": 2, "mean": -5.0, "sum": -10.0}
     text = record.scorecard_text(s)
     assert "Closed questions answered: 3 of 4 (75.0%)" in text and "| binary | 2 | 10.0 |" in text and "spot_peer_score" in text
+    assert "Yes/no questions that resolved No: 1, mean posted 75% Yes, mean score -40.0." in text
     assert "No question the bot answered has resolved yet." in record.scorecard_text(record.summarise({"questions": {}}, NOW))
 
 
