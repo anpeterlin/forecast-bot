@@ -929,7 +929,7 @@ def run_extra_passes(
     ledger = record.load()
     start, end = record.cycle_bounds(now)
     began = datetime.now(timezone.utc)
-    size = budget.STANDARD  # a second opinion from another search service; the session has done the deep reading
+    size = budget.FULL  # an independent pass through another search service; measured, a full pass costs about what a lean one does
     cfg = api_pass.ApiConfig()
     cfg = dataclasses.replace(cfg, deadline_s=min(cfg.deadline_s, EXTRA_PASS_SECONDS), max_searches=size.searches,
                               max_fetches=size.fetches, max_fetch_tokens=size.fetch_tokens)

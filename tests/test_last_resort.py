@@ -226,7 +226,7 @@ def test_spending_stops_at_the_daily_stop_when_the_credit_is_gone_and_when_the_a
     seen = fake_rescues(monkeypatch, lambda job: {"cost_usd": 9.0})
     monkeypatch.setattr(main, "RESCUE_DAILY_USD", 15.0)
     questions = [("season", binary(q, 20 + q), None) for q in (1, 2, 3)]
-    assert set(main.run_rescues(questions, set(), set(), NOW)) == {1, 2, 3}     # planned at about $4 each, so all three fit under the stop
+    assert set(main.run_rescues(questions, set(), set(), NOW)) == {1, 2, 3}     # planned at $1.60 each (two full passes), so all three fit under the stop
     assert main.run_rescues([("season", binary(4, 30), None)], set(), set(), NOW) == {}     # $27 on record today: over the stop
     assert "Last-resort daily stop" in capsys.readouterr().out and [j.question.id_of_question for j in seen] == [1, 2, 3]
 

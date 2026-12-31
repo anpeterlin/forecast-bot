@@ -111,7 +111,7 @@ def test_a_failed_pass_is_recorded_and_the_forecast_is_still_posted_as_written(w
     assert record.api_cycle_spend(record.load(), now)["extra_passes_usd"] == 0.21
 
 
-def test_extra_passes_are_standard_size_and_wait_while_the_fallback_needs_the_credit(workspace, monkeypatch):
+def test_extra_passes_are_full_size_and_wait_while_the_fallback_needs_the_credit(workspace, monkeypatch):
     seen = []
     def fake(prompt, schema, cfg=None, post=None, sleep=None):
         seen.append((cfg.max_searches, cfg.max_fetches, cfg.max_fetch_tokens))
@@ -122,9 +122,9 @@ def test_extra_passes_are_standard_size_and_wait_while_the_fallback_needs_the_cr
     q = question(11, 120)
     files(11, passes=3)
     assert main.run_extra_passes([("33121", q, None)], [q], set(), set(), now) == 1
-    assert seen == [(6, 4, 8000)]
+    assert seen == [(10, 8, 12000)]
     row = record.load()["api_extra"][-1]
-    assert row["size"] == "standard" and row["tools"] == "current"
+    assert row["size"] == "full" and row["tools"] == "current"
     assert row["work"] == {"tokens_in": 70000, "tokens_cached": 0, "tokens_out": 3000, "searches": 5, "fetches": 0}
 
     # the reserve handed to the pace is what the fallback is expected to need, never less than the set minimum

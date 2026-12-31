@@ -41,13 +41,17 @@ class Size:
     usd: float  # used until the record holds enough real passes of this size
 
 
-# The expected costs come from the record of 25 to 28 December 2026: six passes at the full
-# limits cost $1.21 to $2.53 each (median about $2.05). Nearly all of it is the search results and
-# pages read, so a pass that may read less costs less in proportion. The lean and standard figures
-# are estimates until the first such passes are on record; `expected_cost` then uses the real ones.
-LEAN = Size("lean", 4, 2, 6000, 0.60)
-STANDARD = Size("standard", 6, 4, 8000, 1.10)
-FULL = Size("full", 10, 8, 12000, 2.10)
+# What a pass costs. Measured on 28 December 2026 with the tool versions the passes now use
+# (web_search_20260318 and web_fetch_20260318, which keep search results and pages out of the
+# model's context unless it picks them out with code), one pass of each size on test question 43329:
+# lean $0.41 (4 searches, 1 page), standard $0.38 (6 searches, no page), full $0.41 (9 searches,
+# 4 pages). With the first tool versions the six full passes on record (25 to 28 December) cost
+# $1.21 to $2.53 each. The figures below allow for tournament questions taking more reasoning than
+# a test question; they are used only until three real passes of a size are on record, and then
+# `expected_cost` goes by the record.
+LEAN = Size("lean", 4, 2, 6000, 0.45)
+STANDARD = Size("standard", 6, 4, 8000, 0.60)
+FULL = Size("full", 10, 8, 12000, 0.80)
 SIZES = {s.name: s for s in (LEAN, STANDARD, FULL)}
 
 LOOKBACK_DAYS = float(os.getenv("FB_BUDGET_LOOKBACK_DAYS", "14") or 14)
@@ -143,14 +147,18 @@ def outlook(ledger: dict[str, Any], now: datetime, cycle_end: datetime, skip: It
 
 
 def expected_cost(ledger: dict[str, Any], size: Size) -> float:
-    """What one pass of this size is expected to cost: the record's recent median once it has three, else the size's estimate."""
+    """What one pass of this size is expected to cost: the record's recent median once it has three, else the size's estimate.
+
+    Only passes recorded with their size count. Rows written before sizes were recorded were made
+    with the first tool versions, which cost several times as much.
+    """
     costs: list[float] = []
     for row in ledger.get("last_resort") or []:
         passes = int(row.get("passes") or 0)
-        if row.get("posted") and passes > 0 and str(row.get("size") or FULL.name) == size.name:
+        if row.get("posted") and passes > 0 and row.get("size") == size.name:
             costs.append(float(row.get("usd") or 0.0) / passes)
     for row in ledger.get("api_extra") or []:
-        if row.get("used") and str(row.get("size") or FULL.name) == size.name:
+        if row.get("used") and row.get("size") == size.name:
             costs.append(float(row.get("usd") or 0.0))
     costs = [c for c in costs if math.isfinite(c) and c > 0][-12:]
     return round(statistics.median(costs), 4) if len(costs) >= 3 else size.usd
