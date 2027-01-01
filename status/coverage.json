@@ -288,6 +288,30 @@
    "post_id": 47251,
    "posted_at": "2026-12-24T13:04:10+00:00",
    "rebuilt_from_history": true,
+   "resolution": "yes",
+   "resolved_at": "2027-01-01T20:21:00+00:00",
+   "score": {
+    "first_pool": 38.3,
+    "first_two": 43.6,
+    "happened": true,
+    "metaculus": {
+     "baseline_score": 24.63,
+     "coverage": 0.64,
+     "peer_score": 18.78,
+     "relative_legacy_score": 0.19,
+     "spot_baseline_score": 38.25,
+     "spot_peer_score": 29.39,
+     "weighted_coverage": 0.64
+    },
+    "p_yes": 0.6518,
+    "passes": [
+     60.4,
+     21.4,
+     26.3
+    ],
+    "pool_p_yes": 0.6518,
+    "posted": 38.3
+   },
    "status": "posted",
    "title": "Will a Met Office snow or ice warning be in force anywhere in the UK on New Year’s Day 2027?",
    "tournament": "33121",

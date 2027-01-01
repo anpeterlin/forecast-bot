@@ -10,7 +10,7 @@
  },
  "baseline_points_by_type": {
   "binary": {
-   "all_first_passes_pooled": 2.63,
+   "all_first_passes_pooled": 9.76,
    "by_outcome": {
     "no": {
      "count": 2,
@@ -18,9 +18,9 @@
      "posted": 32.1
     },
     "yes": {
-     "count": 2,
-     "mean_p_yes": 0.48,
-     "posted": -26.85
+     "count": 3,
+     "mean_p_yes": 0.54,
+     "posted": -5.13
     }
    },
    "calibration": [
@@ -37,10 +37,10 @@
      "share_yes": 1.0
     },
     {
-     "count": 1,
-     "mean_posted": 0.597,
+     "count": 2,
+     "mean_posted": 0.624,
      "posted_between": "30% and 70%",
-     "share_yes": 0.0
+     "share_yes": 0.5
     },
     {
      "count": 1,
@@ -49,10 +49,10 @@
      "share_yes": 1.0
     }
    ],
-   "count": 4,
-   "first_two_pooled": 4.8,
-   "posted": 2.63,
-   "single_pass": 2.08
+   "count": 5,
+   "first_two_pooled": 12.56,
+   "posted": 9.76,
+   "single_pass": 8.87
   },
   "numeric": {
    "all_first_passes_pooled": 45.3,
@@ -68,7 +68,7 @@
   "missed": 26,
   "posted": 57
  },
- "checked": "2027-01-01T15:30:27+00:00",
+ "checked": "2027-01-01T21:50:26+00:00",
  "closed_answered": 57,
  "closed_questions": 83,
  "coverage_percent": 68.7,
@@ -83,10 +83,10 @@
    "standard": 0.6
   },
   "credit_left_usd": 79.73,
-  "held_for_last_resorts_usd": 57.2,
-  "last_resorts_expected_this_cycle": 95.3,
+  "held_for_last_resorts_usd": 54.97,
+  "last_resorts_expected_this_cycle": 91.6,
   "sessions_down_now": false,
-  "share_sessions_failed_recently": 0.3706
+  "share_sessions_failed_recently": 0.3701
  },
  "last_resort": {
   "attempts": 4,
@@ -96,39 +96,39 @@
  },
  "metaculus_scores": {
   "baseline_score": {
-   "count": 8,
-   "mean": 16.6,
-   "sum": 132.8
+   "count": 9,
+   "mean": 17.49,
+   "sum": 157.4
   },
   "coverage": {
-   "count": 8,
+   "count": 9,
    "mean": 0.63,
-   "sum": 5.0
+   "sum": 5.7
   },
   "peer_score": {
-   "count": 8,
-   "mean": 6.77,
-   "sum": 54.2
+   "count": 9,
+   "mean": 8.1,
+   "sum": 72.9
   },
   "relative_legacy_score": {
-   "count": 8,
-   "mean": 0.08,
-   "sum": 0.7
+   "count": 9,
+   "mean": 0.09,
+   "sum": 0.9
   },
   "spot_baseline_score": {
-   "count": 8,
-   "mean": 26.58,
-   "sum": 212.7
+   "count": 9,
+   "mean": 27.88,
+   "sum": 250.9
   },
   "spot_peer_score": {
-   "count": 8,
-   "mean": 10.27,
-   "sum": 82.2
+   "count": 9,
+   "mean": 12.39,
+   "sum": 111.6
   },
   "weighted_coverage": {
-   "count": 8,
+   "count": 9,
    "mean": 0.63,
-   "sum": 5.0
+   "sum": 5.7
   }
  },
  "minutes_from_open_to_posted": {
@@ -175,6 +175,6 @@
   }
  ],
  "questions_seen": 83,
- "resolved_and_scored": 8,
- "updated": "2027-01-01T15:30:27+00:00"
+ "resolved_and_scored": 9,
+ "updated": "2027-01-01T21:50:26+00:00"
 }

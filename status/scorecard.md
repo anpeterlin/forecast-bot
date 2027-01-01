@@ -1,6 +1,6 @@
 # Scorecard
 
-Written by the posting job. Last updated 2027-01-01T15:30:27+00:00.
+Written by the posting job. Last updated 2027-01-01T21:50:26+00:00.
 
 ## Coverage
 
@@ -10,7 +10,7 @@ Written by the posting job. Last updated 2027-01-01T15:30:27+00:00.
 - Minutes from a question opening to its forecast being posted: mean 71.4, worst 157.0
 - Last-resort forecasts (the job's own, when no research session answered in time): 4 posted in 4 attempts; estimated API cost $0.00 this month, $16.94 in all
 - API credit, cycle 2026-12-25 to 2027-01-25: estimated $20.27 of $100 used ($3.33 on 2 extra passes, $16.94 on last-resort forecasts)
-- Fallback: the sessions failed on about 37% of recent questions; about 95 more last resorts are expected this cycle; $57.20 of the $79.73 left is held for them. A last resort now gets: MiniBench 1 full (about $0.80), season 2 full (about $1.60).
+- Fallback: the sessions failed on about 37% of recent questions; about 92 more last resorts are expected this cycle; $54.97 of the $79.73 left is held for them. A last resort now gets: MiniBench 1 full (about $0.80), season 2 full (about $1.60).
 
 ## Scores on resolved questions
 
@@ -19,10 +19,10 @@ second looks help; the tournament itself ranks on peer scores, shown further dow
 
 | Type | Resolved | Posted | One pass alone | First two pooled | First passes pooled |
 |---|---|---|---|---|---|
-| binary | 4 | 2.63 | 2.08 | 4.8 | 2.63 |
+| binary | 5 | 9.76 | 8.87 | 12.56 | 9.76 |
 | numeric | 4 | 45.28 | 44.42 | 40.77 | 45.3 |
 
-Yes/no questions that resolved Yes: 2, mean posted 48% Yes, mean score -26.85.
+Yes/no questions that resolved Yes: 3, mean posted 54% Yes, mean score -5.13.
 
 Yes/no questions that resolved No: 2, mean posted 31% Yes, mean score 32.1.
 
@@ -30,7 +30,7 @@ Posted between 0% and 10%: 1 questions, mean posted 3%, resolved Yes 0%.
 
 Posted between 10% and 30%: 1 questions, mean posted 24%, resolved Yes 100%.
 
-Posted between 30% and 70%: 1 questions, mean posted 60%, resolved Yes 0%.
+Posted between 30% and 70%: 2 questions, mean posted 62%, resolved Yes 50%.
 
 Posted between 70% and 90%: 1 questions, mean posted 72%, resolved Yes 100%.
 
@@ -42,13 +42,13 @@ numeric, result inside 1 to 99: 4 of 4 (well calibrated: about 98%)
 
 | Score | Questions | Mean | Sum |
 |---|---|---|---|
-| baseline_score | 8 | 16.6 | 132.8 |
-| coverage | 8 | 0.63 | 5.0 |
-| peer_score | 8 | 6.77 | 54.2 |
-| relative_legacy_score | 8 | 0.08 | 0.7 |
-| spot_baseline_score | 8 | 26.58 | 212.7 |
-| spot_peer_score | 8 | 10.27 | 82.2 |
-| weighted_coverage | 8 | 0.63 | 5.0 |
+| baseline_score | 9 | 17.49 | 157.4 |
+| coverage | 9 | 0.63 | 5.7 |
+| peer_score | 9 | 8.1 | 72.9 |
+| relative_legacy_score | 9 | 0.09 | 0.9 |
+| spot_baseline_score | 9 | 27.88 | 250.9 |
+| spot_peer_score | 9 | 12.39 | 111.6 |
+| weighted_coverage | 9 | 0.63 | 5.7 |
 
 ## Prize tournaments the bot is not in
 
