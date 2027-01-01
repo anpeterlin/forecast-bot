@@ -1,6 +1,6 @@
 # Scorecard
 
-Written by the posting job. Last updated 2026-12-31T21:12:41+00:00.
+Written by the posting job. Last updated 2027-01-01T03:18:32+00:00.
 
 ## Coverage
 
@@ -8,9 +8,9 @@ Written by the posting job. Last updated 2026-12-31T21:12:41+00:00.
 - Closed questions answered: 57 of 83 (68.7%)
 - Missed question ids: [47501, 47591, 47592, 47593, 47594, 47595, 47596, 47597, 47598, 47599, 47600, 47601, 47602, 47603, 47604, 47605, 47606, 47607, 47608, 47609, 47610, 47611, 47612, 47613, 47614, 47615]
 - Minutes from a question opening to its forecast being posted: mean 71.4, worst 157.0
-- Last-resort forecasts (the job's own, when no research session answered in time): 4 posted in 4 attempts; estimated API cost $16.94 this month, $16.94 in all
+- Last-resort forecasts (the job's own, when no research session answered in time): 4 posted in 4 attempts; estimated API cost $0.00 this month, $16.94 in all
 - API credit, cycle 2026-12-25 to 2027-01-25: estimated $20.27 of $100 used ($3.33 on 2 extra passes, $16.94 on last-resort forecasts)
-- Fallback: the sessions failed on about 37% of recent questions; about 107 more last resorts are expected this cycle; $64.36 of the $79.73 left is held for them. A last resort now gets: MiniBench 1 standard (about $0.60), season 1 full (about $0.80).
+- Fallback: the sessions failed on about 37% of recent questions; about 103 more last resorts are expected this cycle; $61.84 of the $79.73 left is held for them. A last resort now gets: MiniBench 1 standard (about $0.60), season 1 full (about $0.80).
 
 ## Scores on resolved questions
 
@@ -56,5 +56,4 @@ Open now on Metaculus with prize money. Read each one's rules before entering: w
 
 | Id | Tournament | Prize pool | Bots ranked | Forecasting ends | Share of its window gone | Questions |
 |---|---|---|---|---|---|---|
-| 32880 | ACX 2026 Prediction Contest | $10,000 | no | 2027-01-01 | 100% | 33 |
 | 33016 | Animal Futures Tournament | $3,400 | yes | 2027-07-01 | 53% | 21 |
