@@ -68,14 +68,14 @@
   "missed": 26,
   "posted": 57
  },
- "checked": "2027-01-01T09:30:23+00:00",
+ "checked": "2027-01-01T15:30:27+00:00",
  "closed_answered": 57,
  "closed_questions": 83,
  "coverage_percent": 68.7,
  "fallback": {
   "a_last_resort_gets": {
-   "minibench": "1 standard (about $0.60)",
-   "season": "1 full (about $0.80)"
+   "minibench": "1 full (about $0.80)",
+   "season": "2 full (about $1.60)"
   },
   "cost_per_pass_usd": {
    "full": 0.8,
@@ -83,10 +83,10 @@
    "standard": 0.6
   },
   "credit_left_usd": 79.73,
-  "held_for_last_resorts_usd": 59.42,
-  "last_resorts_expected_this_cycle": 99.0,
+  "held_for_last_resorts_usd": 57.2,
+  "last_resorts_expected_this_cycle": 95.3,
   "sessions_down_now": false,
-  "share_sessions_failed_recently": 0.371
+  "share_sessions_failed_recently": 0.3706
  },
  "last_resort": {
   "attempts": 4,
@@ -176,5 +176,5 @@
  ],
  "questions_seen": 83,
  "resolved_and_scored": 8,
- "updated": "2027-01-01T09:30:23+00:00"
+ "updated": "2027-01-01T15:30:27+00:00"
 }
