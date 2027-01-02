@@ -1,6 +1,6 @@
 # Scorecard
 
-Written by the posting job. Last updated 2027-01-01T21:50:26+00:00.
+Written by the posting job. Last updated 2027-01-02T03:50:44+00:00.
 
 ## Coverage
 
@@ -10,7 +10,7 @@ Written by the posting job. Last updated 2027-01-01T21:50:26+00:00.
 - Minutes from a question opening to its forecast being posted: mean 71.4, worst 157.0
 - Last-resort forecasts (the job's own, when no research session answered in time): 4 posted in 4 attempts; estimated API cost $0.00 this month, $16.94 in all
 - API credit, cycle 2026-12-25 to 2027-01-25: estimated $20.27 of $100 used ($3.33 on 2 extra passes, $16.94 on last-resort forecasts)
-- Fallback: the sessions failed on about 37% of recent questions; about 92 more last resorts are expected this cycle; $54.97 of the $79.73 left is held for them. A last resort now gets: MiniBench 1 full (about $0.80), season 2 full (about $1.60).
+- Fallback: the sessions failed on about 37% of recent questions; about 88 more last resorts are expected this cycle; $52.96 of the $79.73 left is held for them. A last resort now gets: MiniBench 1 full (about $0.80), season 2 full (about $1.60).
 
 ## Scores on resolved questions
 

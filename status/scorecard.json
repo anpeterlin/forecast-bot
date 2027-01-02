@@ -68,7 +68,7 @@
   "missed": 26,
   "posted": 57
  },
- "checked": "2027-01-01T21:50:26+00:00",
+ "checked": "2027-01-02T03:50:44+00:00",
  "closed_answered": 57,
  "closed_questions": 83,
  "coverage_percent": 68.7,
@@ -83,10 +83,10 @@
    "standard": 0.6
   },
   "credit_left_usd": 79.73,
-  "held_for_last_resorts_usd": 54.97,
-  "last_resorts_expected_this_cycle": 91.6,
+  "held_for_last_resorts_usd": 52.96,
+  "last_resorts_expected_this_cycle": 88.3,
   "sessions_down_now": false,
-  "share_sessions_failed_recently": 0.3701
+  "share_sessions_failed_recently": 0.3696
  },
  "last_resort": {
   "attempts": 4,
@@ -176,5 +176,5 @@
  ],
  "questions_seen": 83,
  "resolved_and_scored": 9,
- "updated": "2027-01-01T21:50:26+00:00"
+ "updated": "2027-01-02T03:50:44+00:00"
 }
